@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Nenalezeno · {{ config.title }}{% endblock title %}
+{% block content %}
+<section class="py-16 text-center">
+  <h1 class="mb-4 text-7xl font-extrabold tracking-tight text-primary-600 dark:text-primary-500">404</h1>
+  <p class="mb-4 text-3xl font-bold">Tenhle stánek tu nestojí.</p>
+  <p class="mb-6 text-lg text-gray-500 dark:text-gray-400">Možná ho někdo zapálil. Řetězem, samozřejmě.</p>
+  <a href="{{ config.extra.base_path }}" class="inline-flex px-5 py-2.5 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300">Zpět na ceník</a>
+</section>
+{% endblock content %}

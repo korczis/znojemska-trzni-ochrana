@@ -1,0 +1,73 @@
+// @feature cenik
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { writeFileSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { argRoot, invariants, loadCenik, readToml, ROOT } from '../../scripts/lib.mjs';
+import { tempRepo } from './helpers.mjs';
+
+test('the price list is 50:50 and derived in order', () => {
+  const c = loadCenik();
+  assert.equal(c.counts.bordel, c.counts.klid);
+  assert.equal(c.counts.total, c.services.length);
+  for (const side of ['bordel', 'klid']) {
+    const list = c.sides[side];
+    assert.equal(list[0].kind, 'klasika', `${side} starts with its classic`);
+    const advent = list.filter((s) => s.kind === 'advent').map((s) => s.price);
+    assert.deepEqual(
+      advent,
+      [...advent].sort((a, b) => a - b),
+      `${side} advent by price`,
+    );
+  }
+  assert.equal(c.premium.id, 'zapal-stanek');
+  assert.equal(c.premium.price, 999);
+  assert.equal(c.byPage['zapal-stanek'].id, 'zapal-stanek');
+  assert.equal(c.sides.bordel.at(-1).kind, 'noc', 'the night premium closes its side');
+  const [dvojka] = c.bundles;
+  assert.equal(dvojka.full, 500);
+  assert.ok(dvojka.price < dvojka.full);
+});
+
+test('invariants name every broken rule', () => {
+  const raw = readToml(ROOT, 'data/services.toml');
+  assert.deepEqual(invariants(raw), []);
+  const broken = structuredClone(raw);
+  broken.service.push({ ...broken.service[0] });
+  broken.service.push({ id: 'Bad_Id', side: 'nikde', kind: 'zadny', price: 0 });
+  broken.service.push({ id: 'druha-klasika', side: 'klid', kind: 'klasika', price: 10 });
+  broken.service.push({ id: 'navic', side: 'bordel', kind: 'advent', price: 5 });
+  broken.bundle[0].includes.push('neexistuje');
+  const problems = invariants(broken).join('\n');
+  for (const text of [
+    'duplicate id vanocni-bordel',
+    'not kebab-case',
+    'unknown side nikde',
+    'unknown kind zadny',
+    'price 0',
+    'not 50:50',
+    'bordel has 2 classics',
+    'klid has 2 classics',
+    'includes unknown neexistuje',
+  ]) {
+    assert.match(problems, new RegExp(text));
+  }
+});
+
+test('a price list that is not 50:50 does not build', () => {
+  const root = tempRepo();
+  const file = join(root, 'data/services.toml');
+  writeFileSync(
+    file,
+    readFileSync(file, 'utf8').replace(
+      'side = "klid"\nkind = "advent"\nprice = 250',
+      'side = "bordel"\nkind = "advent"\nprice = 250',
+    ),
+  );
+  assert.throws(() => loadCenik(root), /not 50:50: 8 bordel, 6 klid/);
+});
+
+test('--root picks the root, else the repository', () => {
+  assert.equal(argRoot(['node', 'x']), ROOT);
+  assert.equal(argRoot(['node', 'x', '--root', '/tmp']), '/tmp');
+});

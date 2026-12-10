@@ -1,0 +1,12 @@
+public/
+node_modules/
+static/js/vendor/
+static/api/
+static/css/
+coverage/
+.serve/
+test-results/
+docs/
+templates/
+content/
+*.md

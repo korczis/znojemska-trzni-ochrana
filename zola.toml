@@ -1,0 +1,16 @@
+base_url = "https://korczis.github.io/znojemska-trzni-ochrana/"
+title = "Znojemská tržní ochrana"
+description = "Fiktivní ceník adventních služeb Znojemské tržní ochrany: bordel, nebo klid. Platba pouze imaginární kartou."
+default_language = "cs"
+compile_sass = false
+build_search_index = false
+generate_sitemap = true
+generate_robots_txt = true
+
+[extra]
+# Links are written against the site's path, so the very build that is tested deploys
+# (the e2e server serves public/ under this prefix).
+base_path = "/znojemska-trzni-ochrana/"
+# The same without the trailing slash, for paths that start with one (/api/v1/...).
+site_root = "/znojemska-trzni-ochrana"
+repo = "https://github.com/korczis/znojemska-trzni-ochrana"

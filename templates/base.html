@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+{%- set cenik = load_data(path="static/api/v1/cenik.json") -%}
+{%- set revision = load_data(path="static/revision.txt", format="plain") | trim -%}
+{%- set bp = config.extra.base_path -%}
+{%- block vars %}{% endblock vars -%}
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#111827">
+  {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
+  <link rel="icon" href="{{ bp }}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ bp }}css/app.css">
+  <script>
+    // Flowbite anti-flash: the remembered theme, else the system one, before the first paint.
+    if (localStorage.getItem('color-theme') === 'dark'
+      || (!('color-theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <script type="module" src="{{ bp }}js/site.mjs"></script>
+  {% block head %}{% endblock head %}
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white antialiased">
+  {%- set here = current_path | default(value="/") -%}
+  {%- set links = [
+    ["", "Ceník"], ["#objednavka", "Objednávka"], ["zapal-stanek/", "Zapal stánek"],
+    ["api/", "API a MCP"], ["projekt/", "Projekt"]
+  ] -%}
+  <nav class="fixed top-0 z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+    <div class="flex flex-wrap items-center justify-between max-w-screen-xl p-4 mx-auto">
+      <a href="{{ bp }}" class="flex items-center space-x-3">
+        <svg class="w-8 h-8" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2 4 6v9c0 7.5 5.2 13 12 15 6.8-2 12-7.5 12-15V6z" class="fill-gray-900 dark:fill-white"/>
+          <path d="M16 6v20c-4.6-1.8-8-5.8-8-11V9z" class="fill-red-600"/>
+          <path d="M16 6v20c4.6-1.8 8-5.8 8-11V9z" class="fill-primary-600"/>
+        </svg>
+        <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">{{ config.title }}</span>
+      </a>
+      <div class="flex items-center gap-1 md:order-2">
+        <button id="theme-toggle" type="button" aria-label="Přepnout tmavý režim" aria-pressed="false"
+          class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+          <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+        </button>
+        <button data-collapse-toggle="navbar-main" type="button" aria-controls="navbar-main" aria-expanded="false"
+          class="inline-flex items-center justify-center w-10 h-10 p-2 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+          <span class="sr-only">Otevřít menu</span>
+          <svg class="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg>
+        </button>
+      </div>
+      <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-main">
+        <ul class="flex flex-col p-4 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:p-0 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-800 dark:border-gray-700">
+          {%- for link in links %}
+          {%- set active = ("/" ~ link[0]) == here %}
+          <li>
+            <a href="{{ bp }}{{ link[0] }}"{% if active %} aria-current="page"{% endif %}
+              class="block px-3 py-2 rounded-sm md:p-0 {% if active %}text-white bg-primary-700 md:bg-transparent md:text-primary-700 md:dark:text-primary-500{% else %}text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-700 dark:text-white md:dark:hover:text-primary-500 dark:hover:bg-gray-700 md:dark:hover:bg-transparent{% endif %}">{{ link[1] }}</a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-screen-xl px-4 pt-24 pb-8 mx-auto">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+    <div class="w-full max-w-screen-xl p-4 mx-auto md:flex md:items-center md:justify-between">
+      <span class="text-sm text-gray-500 dark:text-gray-400">
+        {{ cenik.meta.disclaimer }} {{ cenik.meta.motto }}
+      </span>
+      <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 md:mt-0 gap-4">
+        <li><a href="{{ bp }}api/" class="hover:underline">API</a></li>
+        <li><a href="{{ bp }}projekt/" class="hover:underline">Matice existence</a></li>
+        <li><a href="{{ config.extra.repo }}" class="hover:underline">GitHub</a></li>
+        <li><a href="{{ config.extra.repo }}/commit/{{ revision }}" class="font-mono hover:underline" data-revision>{{ revision | truncate(length=7, end="") }}</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="{{ bp }}js/vendor/flowbite.min.js" defer></script>
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>

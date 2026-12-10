@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+{%- set api = load_data(path="static/api/openapi.json") -%}
+{%- set mcp = load_data(path="static/api/v1/mcp-tools.json") -%}
+{%- set bp = config.extra.base_path -%}
+<h1 class="mb-2 text-3xl font-extrabold">{{ page.title }}</h1>
+<p class="max-w-3xl mb-8 text-gray-500 dark:text-gray-400" data-explains="api-mcp">
+  Ceník je k dispozici i strojům. Statické JSON soubory se generují při každém buildu ze
+  souboru <code>data/services.toml</code> a popisuje je dokument OpenAPI. Výpočty (kalkulace,
+  dorovnání) dělá stdio MCP server v repozitáři, protože statický web nemá kam poslat POST.
+</p>
+
+<section class="mb-8 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" aria-label="Endpointy">
+  <h2 class="p-4 text-xl font-bold border-b border-gray-200 sm:px-6 dark:border-gray-700">JSON API · OpenAPI {{ api.openapi }}</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr><th scope="col" class="px-4 py-3">Cesta</th><th scope="col" class="px-4 py-3">Operace</th><th scope="col" class="px-4 py-3">Popis</th></tr>
+      </thead>
+      <tbody>
+        {%- for path, item in api.paths %}
+        <tr class="border-b border-gray-200 dark:border-gray-700" data-endpoint="{{ path }}">
+          <th scope="row" class="px-4 py-3 font-mono font-medium text-gray-900 dark:text-white"><a href="{{ config.extra.site_root }}{{ path }}" class="hover:underline">GET {{ path }}</a></th>
+          <td class="px-4 py-3 font-mono">{{ item.get.operationId }}</td>
+          <td class="px-4 py-3">{{ item.get.summary }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <pre class="p-4 m-4 overflow-x-auto text-xs text-gray-100 bg-gray-900 rounded-lg sm:mx-6"><code>curl -s {{ api.servers[0].url }}/api/v1/cenik.json | jq '.sides.klid[].name'</code></pre>
+</section>
+
+<section class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" aria-label="MCP">
+  <h2 class="p-4 text-xl font-bold border-b border-gray-200 sm:px-6 dark:border-gray-700">MCP server (stdio)</h2>
+  <pre class="p-4 m-4 overflow-x-auto text-xs text-gray-100 bg-gray-900 rounded-lg sm:mx-6"><code>git clone {{ config.extra.repo }}.git && cd znojemska-trzni-ochrana && yarn install
+claude mcp add znojemska-trzni-ochrana -- {{ mcp.server | replace(from="mcp/", to="$PWD/mcp/") }}</code></pre>
+  <ul class="px-4 pb-4 space-y-3 sm:px-6">
+    {%- for tool in mcp.tools %}
+    <li data-tool="{{ tool.name }}"><span class="font-mono font-semibold text-gray-900 dark:text-white">{{ tool.name }}</span>
+      <span class="text-gray-500 dark:text-gray-400">· {{ tool.description }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endblock content %}

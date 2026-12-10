@@ -1,0 +1,12 @@
+#!/bin/sh
+# The local Zola is the pinned one (the tested build is the deployed build), the code is
+# formatted, and the derived README is current.
+set -eu
+pin="$(tr -d '[:space:]' < .zola-version)"
+have="$(zola --version 2>/dev/null | awk '{print $2}')"
+if [ "$pin" != "$have" ]; then
+  echo "pre-commit: zola ${have:-missing}, but .zola-version pins $pin" >&2
+  exit 1
+fi
+yarn -s lint
+yarn -s readme:check

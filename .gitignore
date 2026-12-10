@@ -1,0 +1,11 @@
+node_modules/
+public/
+.serve/
+coverage/
+test-results/
+playwright-report/
+static/css/app.css
+static/js/vendor/
+static/api/
+static/revision.txt
+.DS_Store

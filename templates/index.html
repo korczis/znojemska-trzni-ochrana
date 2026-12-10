@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set cenik = load_data(path="static/api/v1/cenik.json") -%}
+{%- set bp = config.extra.base_path -%}
+{%- set noc = cenik.premium -%}
+
+<section class="mb-10 text-center">
+  <span class="inline-flex items-center px-3 py-1 mb-4 text-sm font-medium rounded-full bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-300">
+    Adventní ceník · {{ cenik.counts.total }} služeb · fiktivní
+  </span>
+  <h1 class="mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl lg:text-6xl">
+    {{ cenik.meta.name }}
+  </h1>
+  <p class="mb-2 text-2xl font-bold" data-counts>
+    <span class="text-red-600 dark:text-red-500">{{ cenik.counts.bordel }}× {{ cenik.labels.sides.bordel.label | lower }}</span>,
+    <span class="text-primary-700 dark:text-primary-500">{{ cenik.counts.klid }}× {{ cenik.labels.sides.klid.label | lower }}</span>
+  </p>
+  <p class="max-w-2xl mx-auto mb-6 text-lg text-gray-500 dark:text-gray-400" data-explains="cenik">
+    Vánoční trh potřebuje rovnováhu. Někde je moc ticho, jinde moc lidí. Vyberte si stranu,
+    poskládejte objednávku a podívejte se, kam se trh nakloní. {{ cenik.meta.motto }}
+  </p>
+  <div class="flex flex-col gap-3 sm:flex-row sm:justify-center">
+    <a href="#objednavka" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">Sestavit objednávku</a>
+    <a href="{{ bp }}{{ noc.page }}/" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">{{ noc.name }} · {{ noc.price }} Kč</a>
+  </div>
+</section>
+
+<section id="cenik" class="grid gap-6 mb-6 lg:grid-cols-2" data-interactive="cenik" aria-label="Ceník">
+  {%- for side in ["bordel", "klid"] %}
+  {{ <side_card cenik={cenik} side={side} bp={bp} /> }}
+  {%- endfor %}
+</section>
+
+<section class="grid gap-6 mb-10 md:grid-cols-2">
+  <a href="{{ bp }}{{ noc.page }}/" class="block p-6 text-white bg-gray-900 border border-gray-700 rounded-lg shadow-sm hover:bg-gray-800 dark:bg-black" data-premium>
+    <span class="text-xs font-semibold tracking-widest text-yellow-300 uppercase">{{ cenik.labels.kinds[noc.kind] }}</span>
+    <h2 class="mt-1 mb-2 text-2xl font-bold">{{ noc.name }} · {{ noc.price }} Kč / {{ noc.unit }}</h2>
+    <p class="text-gray-300">{{ noc.tagline | join(sep=" ") }}</p>
+    <span class="inline-flex items-center mt-3 text-sm font-medium text-yellow-300">Linorytový leták &rarr;</span>
+  </a>
+  {%- for b in cenik.bundles %}
+  <div class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" data-bundle-card="{{ b.id }}">
+    <span class="text-xs font-semibold tracking-widest text-green-700 uppercase dark:text-green-400">Balíček</span>
+    <h2 class="mt-1 mb-2 text-2xl font-bold">{{ b.name }} · {{ b.price }} Kč</h2>
+    <p class="text-gray-500 dark:text-gray-400">{{ b.description }}</p>
+    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+      Místo {{ b.full }} Kč. Sleva {{ b.full - b.price }} Kč se v objednávce započte sama za každý pár.
+    </p>
+  </div>
+  {%- endfor %}
+</section>
+
+<section id="objednavka" class="grid gap-6 mb-10 lg:grid-cols-5" aria-label="Objednávka">
+  <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm lg:col-span-2 sm:p-6 dark:bg-gray-800 dark:border-gray-700" data-interactive="kalkulace">
+    <h2 class="mb-1 text-xl font-bold">Objednávka</h2>
+    <p class="mb-4 text-sm text-gray-500 dark:text-gray-400" data-explains="kalkulace">
+      Tlačítkem + v ceníku nebo kliknutím na sloupec grafu přidáte službu. Objednávka žije v adrese,
+      takže odkaz níže otevře přesně tuto objednávku.
+    </p>
+    <table class="w-full text-sm text-left">
+      <tbody id="order-lines"></tbody>
+    </table>
+    <p id="order-empty" class="py-4 text-sm text-center text-gray-500 dark:text-gray-400">Zatím prázdná. Trh čeká.</p>
+    <dl class="pt-3 mt-3 space-y-1 text-sm border-t border-gray-200 dark:border-gray-700">
+      <div class="flex justify-between"><dt>Mezisoučet</dt><dd id="order-gross" class="tabular-nums">0&nbsp;Kč</dd></div>
+      <div class="flex justify-between"><dt>Slevy balíčků</dt><dd id="order-discount" class="tabular-nums">0&nbsp;Kč</dd></div>
+      <div class="flex justify-between text-lg font-bold"><dt>Celkem</dt><dd id="order-total" class="tabular-nums">0&nbsp;Kč</dd></div>
+    </dl>
+    <div class="mt-4" data-interactive="dorovnani">
+      <div class="flex justify-between mb-1 text-sm font-medium">
+        <span id="balance-label" data-verdict="prazdne">Zatím nic. Trh čeká.</span>
+        <span id="balance-share" class="text-gray-500 tabular-nums dark:text-gray-400"></span>
+      </div>
+      <div class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full dark:bg-gray-700" role="img" aria-label="Poměr bordel a klid v objednávce">
+        <div id="balance-bordel" class="h-3 bg-red-600 dark:bg-red-500" style="width: 50%"></div>
+        <div id="balance-klid" class="h-3 bg-primary-600 dark:bg-primary-500" style="width: 50%"></div>
+      </div>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" data-explains="dorovnani">
+        Trh je v rovnováze, když bordel tvoří 50 % ± 5 % objednávky. Dorovnání přidá služby slabší
+        strany: vždy tu nejdražší, která se ještě vejde do rozdílu.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-4">
+      <button id="order-balance" type="button" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Dorovnat na 50:50</button>
+      <button id="order-clear" type="button" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700">Vyprázdnit</button>
+    </div>
+    <label for="order-link" class="block mt-4 mb-1 text-sm font-medium">Odkaz na objednávku</label>
+    <input id="order-link" type="text" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+  </div>
+
+  <div id="chart-frame" class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm lg:col-span-3 sm:p-6 dark:bg-gray-800 dark:border-gray-700">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2" id="pretahovana">
+      <div>
+        <h2 class="text-xl font-bold">Přetahovaná</h2>
+        <p id="chart-caption" class="text-sm text-gray-500 dark:text-gray-400"></p>
+      </div>
+      <div class="flex gap-2" data-interactive="pretahovana">
+        <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Metrika grafu">
+          <button type="button" data-metric="cena" aria-pressed="true" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-s-lg hover:bg-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-primary-400">Ceník</button>
+          <button type="button" data-metric="objednavka" aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-e-lg hover:bg-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-primary-400">Objednávka</button>
+        </div>
+        <button type="button" data-frame-max aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700">Maximalizovat</button>
+      </div>
+    </div>
+    <div id="chart" data-chart-box class="w-full h-[26rem]" role="img"
+      aria-label="Přetahovaná: služby bordelu táhnou doleva, služby klidu doprava, po pořadí ceny."></div>
+    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" data-explains="pretahovana">
+      Bordel táhne doleva, klid doprava, v každém řádku služby stejného pořadí. Přepněte na
+      objednávku a uvidíte, kdo přetahovanou vyhrává. Klik na sloupec přidá službu, Escape graf obnoví.
+    </p>
+  </div>
+</section>
+
+<script type="application/json" id="cenik-data">{{ cenik | json_encode() | safe }}</script>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ config.extra.base_path }}js/vendor/echarts.min.js"></script>
+<script type="module" src="{{ config.extra.base_path }}js/app.mjs"></script>
+{% endblock scripts %}

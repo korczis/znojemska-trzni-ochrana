@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+// Everything Zola copies from static/ that is derived, never committed:
+//   static/js/vendor/   flowbite.min.js and echarts.min.js from node_modules (locked versions)
+//   static/api/v1/cenik.json, static/api/v1/matrix.json, static/api/openapi.json
+//   static/revision.txt the commit this build is of (GITHUB_SHA in CI, else git HEAD)
+// usage: node scripts/prebuild.mjs [--root <dir>]
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { argRoot, loadCenik, openapi, readToml } from './lib.mjs';
+import { computeMatrix } from './matrix.mjs';
+import { TOOLS } from '../mcp/tools.mjs';
+
+const VENDOR = {
+  'flowbite.min.js': 'node_modules/flowbite/dist/flowbite.min.js',
+  'echarts.min.js': 'node_modules/echarts/dist/echarts.min.js',
+};
+
+function write(root, file, data) {
+  mkdirSync(dirname(join(root, file)), { recursive: true });
+  writeFileSync(
+    join(root, file),
+    typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`,
+  );
+}
+
+const root = argRoot(process.argv);
+const baseUrl = readToml(root, 'zola.toml').base_url;
+mkdirSync(join(root, 'static/js/vendor'), { recursive: true });
+for (const [name, from] of Object.entries(VENDOR)) {
+  copyFileSync(join(root, from), join(root, 'static/js/vendor', name));
+}
+const cenik = loadCenik(root);
+write(root, 'static/api/v1/cenik.json', cenik);
+write(root, 'static/api/openapi.json', openapi(cenik, baseUrl));
+const tools = TOOLS.map(({ name, description, inputSchema }) => ({
+  name,
+  description,
+  inputSchema,
+}));
+write(root, 'static/api/v1/mcp-tools.json', { server: 'node mcp/server.mjs', tools });
+const matrix = computeMatrix(root);
+write(root, 'static/api/v1/matrix.json', matrix);
+const sha =
+  process.env.GITHUB_SHA ||
+  execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+write(root, 'static/revision.txt', `${sha}\n`);
+console.log(
+  `prebuild: ${cenik.counts.total} services, ` +
+    `${matrix.features.length} features, ${matrix.gaps} gaps`,
+);

@@ -1,0 +1,162 @@
+# The one source of truth for the price list. Everything else (the site, the JSON API, the
+# OpenAPI document, the README tables and figure, the MCP server) is derived from this file.
+# Order is derived too: classic first, then advent specials by price, the night premium last.
+
+[meta]
+name = "Znojemská tržní ochrana"
+motto = "Jedna vesta, dvě strany."
+disclaimer = "Fiktivní ceník. Platba pouze imaginární kartou."
+currency = "Kč"
+
+[sides.bordel]
+label = "Bordel"
+lead = "Když je u stánku moc ticho."
+
+[sides.klid]
+label = "Klid"
+lead = "Když je u stánku moc lidí."
+
+[kinds]
+klasika = "Klasika"
+advent = "Adventní speciál"
+noc = "Noční prémie"
+
+# Bordel
+
+[[service]]
+id = "vanocni-bordel"
+name = "Vánoční bordel"
+side = "bordel"
+kind = "klasika"
+price = 200
+unit = "stánek"
+description = "U vedlejšího stánku rozjedeme nekonečnou debatu o tom, jestli je svařák veganský."
+
+[[service]]
+id = "fronta-na-prani"
+name = "Fronta na přání"
+side = "bordel"
+kind = "advent"
+price = 350
+unit = "15 min"
+description = "Tři komparzisté se před vaším stánkem ptají, kdo je poslední. Jeden si i něco koupí."
+
+[[service]]
+id = "koleda-na-miru"
+name = "Koleda na míru"
+side = "bordel"
+kind = "advent"
+price = 400
+unit = "sloka"
+description = "Složíme a zazpíváme koledu o vašem zboží. Za druhou sloku platíte, i když už ji zpívá půl náměstí."
+
+[[service]]
+id = "svarakovy-somelier"
+name = "Svařákový someliér"
+side = "bordel"
+kind = "advent"
+price = 450
+unit = "degustace"
+description = "Slavnostně zhodnotíme vůni hřebíčku, pevnou strukturu a dlouhý dozvuk kelímku."
+
+[[service]]
+id = "mikulasska-reklamace"
+name = "Mikulášská reklamace"
+side = "bordel"
+kind = "advent"
+price = 500
+unit = "výstup"
+description = "Čert přijde reklamovat uhlí. Účtenku samozřejmě sežral."
+
+[[service]]
+id = "zivy-betlem-bez-scenare"
+name = "Živý betlém bez scénáře"
+side = "bordel"
+kind = "advent"
+price = 700
+unit = "výstup"
+description = "Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák."
+
+[[service]]
+id = "zapal-stanek"
+name = "Zapal stánek"
+side = "bordel"
+kind = "noc"
+price = 999
+unit = "stánek"
+description = "Noční prémiová služba. Pod rouškou noci rozsvítíme vánoční řetěz. Stánek zůstává."
+tagline = ["Pod rouškou noci.", "Rozsvítíme řetěz.", "Stánek zůstává."]
+subtitle = "noční prémiová služba Znojemské tržní ochrany"
+page = "zapal-stanek"
+
+# Klid
+
+[[service]]
+id = "svaty-klid"
+name = "Svatý klid"
+side = "klid"
+kind = "klasika"
+price = 300
+unit = "stánek"
+description = "Hovorného hosta převezmeme. Od té chvíle je hrášek v salátu náš problém."
+
+[[service]]
+id = "ticha-noc"
+name = "Tichá noc"
+side = "klid"
+kind = "advent"
+price = 650
+unit = "vystoupení"
+description = "Sbor nastoupí, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší."
+
+[[service]]
+id = "jeziskuv-audit"
+name = "Ježíškův audit"
+side = "klid"
+kind = "advent"
+price = 550
+unit = "stánek"
+description = "Přijdeme s deskami, třikrát vážně přikývneme a vystavíme diplom „Ježíšek neshledal závady“."
+
+[[service]]
+id = "adventni-zazrak"
+name = "Adventní zázrak"
+side = "klid"
+kind = "advent"
+price = 750
+unit = "zázrak"
+description = "Zákazník ví, co chce, zaplatí přesně a poděkuje. Celý stánek je svědkem."
+
+[[service]]
+id = "hraskove-primeri"
+name = "Hráškové příměří"
+side = "klid"
+kind = "advent"
+price = 390
+unit = "spor"
+description = "Přineseme dvě misky. Jednu s hráškem, druhou bez. Obě strany podepíšou, že snědly svoji."
+
+[[service]]
+id = "koledova-karantena"
+name = "Koledová karanténa"
+side = "klid"
+kind = "advent"
+price = 490
+unit = "refrén"
+description = "Když se u vás rozjede čtvrtá sloka, odvedeme zpěváky na čaj a necháme je tam dozpívat."
+
+[[service]]
+id = "pauza-na-svarak"
+name = "Pauza na svařák"
+side = "klid"
+kind = "advent"
+price = 250
+unit = "10 min"
+description = "Pohlídáme ceduli „Hned jsem zpátky“ a každému vysvětlíme, že hned je vánoční jednotka času."
+
+[[bundle]]
+id = "vanocni-dvojka"
+name = "Vánoční dvojka"
+price = 450
+includes = ["vanocni-bordel", "svaty-klid"]
+description = "Vánoční bordel + Svatý klid. Jedna vesta, dvě strany."

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+{%- set matrix = load_data(path="static/api/v1/matrix.json") -%}
+{%- set bp = config.extra.base_path -%}
+<h1 class="mb-2 text-3xl font-extrabold">{{ page.title }}: matice existence</h1>
+<p class="max-w-3xl mb-6 text-gray-500 dark:text-gray-400" data-explains="matice">
+  Funkce existuje, jen když je otestovaná, zdokumentovaná, vynucená, vidět na webu, nasazená,
+  vysvětlená, interaktivní a dostupná přes API a MCP. Tabulka se odvozuje při buildu
+  z <code>data/features.toml</code> a z repozitáře; build ji odmítne, když má mezeru.
+  Mezer teď: <strong data-gaps>{{ matrix.gaps }}</strong>.
+</p>
+<div class="overflow-x-auto bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
+  <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+      <tr>
+        <th scope="col" class="px-4 py-3">Funkce</th>
+        {%- for c in matrix.columns %}<th scope="col" class="px-2 py-3 text-center">{{ c }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for f in matrix.features %}
+      <tr class="border-b border-gray-200 dark:border-gray-700" data-feature="{{ f.id }}">
+        <th scope="row" class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"><a href="{{ config.extra.site_root }}{{ f.page }}" class="hover:underline">{{ f.name }}</a></th>
+        {%- for c in matrix.columns %}
+        {%- set cell = f.cells[c] %}
+        <td class="px-2 py-3 text-center" title="{% if cell.ok %}{{ cell.evidence }}{% else %}{{ cell.problem }}{% endif %}">
+          {%- if not cell.ok %}<span class="text-red-600 dark:text-red-400" aria-label="mezera">✗</span>
+          {%- elif cell.na %}<span class="text-gray-400" aria-label="nevztahuje se">·</span>
+          {%- else %}<span class="text-green-600 dark:text-green-400" aria-label="důkaz">✓</span>{% endif -%}
+        </td>
+        {%- endfor %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="mt-3 text-xs text-gray-500 dark:text-gray-400">✓ důkaz (najeďte myší) · · nevztahuje se, s důvodem · ✗ mezera. Strojově: <a class="underline" href="{{ bp }}api/v1/matrix.json">/api/v1/matrix.json</a>.</p>
+{% endblock content %}

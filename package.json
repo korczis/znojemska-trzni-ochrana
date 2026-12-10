@@ -1,0 +1,44 @@
+{
+  "name": "znojemska-trzni-ochrana",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Znojemská tržní ochrana: fiktivní ceník adventních služeb, 7× bordel a 7× klid.",
+  "license": "MIT",
+  "homepage": "https://korczis.github.io/znojemska-trzni-ochrana/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/korczis/znojemska-trzni-ochrana.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
+    "prebuild": "node scripts/prebuild.mjs",
+    "css": "tailwindcss --input styles/app.css --output static/css/app.css --minify",
+    "build": "yarn -s prebuild && yarn -s css && zola build",
+    "dev": "yarn -s prebuild && yarn -s css && zola serve",
+    "matrix": "node scripts/matrix.mjs --check",
+    "readme": "node scripts/readme.mjs",
+    "readme:check": "node scripts/readme.mjs --check",
+    "test:unit": "node --test 'tests/unit/*.test.mjs'",
+    "test:e2e": "playwright test",
+    "coverage": "node scripts/coverage.mjs",
+    "mcp": "node mcp/server.mjs",
+    "verify": "sh scripts/verify.sh",
+    "lint": "prettier --check 'static/js/*.mjs' 'scripts/*.mjs' 'mcp/*.mjs' 'tests/**/*.mjs' playwright.config.mjs",
+    "format": "prettier --write 'static/js/*.mjs' 'scripts/*.mjs' 'mcp/*.mjs' 'tests/**/*.mjs' playwright.config.mjs"
+  },
+  "dependencies": {
+    "smol-toml": "1.6.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/cli": "4.3.5",
+    "echarts": "6.1.0",
+    "flowbite": "4.0.2",
+    "prettier": "3",
+    "tailwindcss": "4.3.5"
+  }
+}

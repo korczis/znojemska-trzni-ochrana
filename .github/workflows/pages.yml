@@ -1,0 +1,103 @@
+name: Pages
+
+# One pipeline: CI (the whole gate on the very build that deploys) -> Deploy -> Verify production.
+# Pull requests run CI only. Deploy and Verify run on main and need the stage before them.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Install Zola (pinned by .zola-version, digest checked)
+        env:
+          # sha256 of zola-v<version>-x86_64-unknown-linux-gnu.tar.gz for .zola-version.
+          ZOLA_SHA256: 54d1a347781b2f32330914fcc02def81c7e3ddb6111b36d1cc89c06557aed1de
+        run: |
+          version="$(tr -d '[:space:]' < .zola-version)"
+          archive="zola-v${version}-x86_64-unknown-linux-gnu.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$archive" \
+            "https://github.com/getzola/zola/releases/download/v${version}/${archive}"
+          echo "${ZOLA_SHA256}  $RUNNER_TEMP/$archive" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/zola" && tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/zola"
+          echo "$RUNNER_TEMP/zola" >> "$GITHUB_PATH"
+      - name: Install the Chromium headless shell
+        run: yarn playwright install --with-deps chromium-headless-shell
+      - name: Verify (lint, build, derived files, matrix, unit, e2e, coverage)
+        run: yarn verify
+      - name: Upload the site that was tested
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - name: Keep the failure traces
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: test-results
+          if-no-files-found: ignore
+
+  deploy:
+    name: Deploy
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  verify:
+    name: Verify production
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE_URL: ${{ needs.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - name: Production serves this commit
+        run: |
+          for attempt in $(seq 1 40); do
+            if curl -fsS "${BASE_URL}revision.txt?nocache=${GITHUB_SHA}" | grep -qx "$GITHUB_SHA"; then
+              echo "production serves $GITHUB_SHA (attempt $attempt)"; exit 0
+            fi
+            sleep 15
+          done
+          echo "production does not serve $GITHUB_SHA after 10 minutes" >&2; exit 1
+      - name: Install the Chromium headless shell
+        run: yarn playwright install --with-deps chromium-headless-shell
+      - name: The e2e suite against production
+        run: yarn test:e2e

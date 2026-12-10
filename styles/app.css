@@ -1,0 +1,67 @@
+@import 'tailwindcss' source(none);
+
+@source '../templates';
+@source '../content';
+@source '../static/js/*.mjs';
+@source '../node_modules/flowbite/lib/esm/components';
+
+@plugin 'flowbite/plugin';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Flowbite Pro theme: primary is the Pro default blue (it also means klid), red means bordel,
+   gray is the only neutral, the system stack (no font CDN). */
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer components {
+  .side-dot-bordel { @apply bg-red-600 dark:bg-red-500; }
+  .side-dot-klid { @apply bg-primary-600 dark:bg-primary-500; }
+  .qty-btn {
+    @apply inline-flex items-center justify-center w-7 h-7 text-sm font-medium text-gray-900 bg-white
+      border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-primary-300
+      dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700
+      dark:focus:ring-primary-800;
+  }
+  .frame-max {
+    @apply fixed inset-0 z-50 m-0 overflow-auto rounded-none p-4 sm:p-6;
+  }
+  .frame-max [data-chart-box] { height: calc(100vh - 9rem); }
+  [data-verdict='rovnovaha'] { @apply text-green-700 dark:text-green-400; }
+  [data-verdict='bordel'] { @apply text-red-700 dark:text-red-400; }
+  [data-verdict='klid'] { @apply text-primary-700 dark:text-primary-400; }
+}
+
+/* The leaflet: a linocut print. Paper, black ink, one red, carved edges (SVG filter #rytina). */
+.linoryt {
+  background: #f4efe4;
+  color: #111;
+  font-family: 'Arial Black', 'Helvetica Neue', Impact, sans-serif;
+}
+.linoryt .ink { fill: #111; }
+.linoryt .paper { fill: #f4efe4; }
+.linoryt .red { fill: #c8102e; }
+.linoryt .bulb { fill: #f4efe4; stroke: #111; stroke-width: 3; transition: fill 0.4s; }
+.linoryt .lit .bulb { fill: #ffd23f; filter: drop-shadow(0 0 6px #ffb300); }
+.linoryt .lit .bulb:nth-child(3n) { fill: #c8102e; }
+@media (prefers-reduced-motion: reduce) {
+  .linoryt .bulb { transition: none; }
+}
+@media print {
+  nav, footer, [data-print], [data-light-chain] { display: none !important; }
+  .linoryt { box-shadow: none !important; }
+}
+
+/* The navbar is fixed: anchors land below it. */
+html { scroll-padding-top: 5rem; }

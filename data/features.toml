@@ -1,0 +1,83 @@
+# Feature registry. scripts/matrix.mjs derives the existence matrix from it (every feature x
+# tests, docs, enforced, visible, deployed, explained, interactive, api, mcp) with evidence per
+# cell; `yarn matrix` refuses any gap. A column that does not apply carries a written reason.
+#
+#   tests        files that exist and carry the tag `@feature <id>`
+#   docs         README.md names the feature outside its generated regions
+#   gate         a package.json script that scripts/verify.sh runs
+#   page         the page that shows it (content/ file), optionally with #anchor
+#   deployed     derived: one of the tests is an e2e spec, which Verify production runs
+#   explained    the page carries data-explains="<id>"
+#   interactive  the page carries data-interactive="<id>", or interactive_reason
+#   api          a path of static/api/openapi.json, or api_reason
+#   mcp          a tool of mcp/tools.mjs, or mcp_reason
+
+[[feature]]
+id = "cenik"
+name = "Ceník bordel a klid"
+tests = ["tests/unit/data.test.mjs", "tests/e2e/landing.spec.mjs"]
+gate = "test:unit"
+page = "/#cenik"
+interactive = true
+api = "/api/v1/cenik.json"
+mcp = "cenik"
+
+[[feature]]
+id = "kalkulace"
+name = "Objednávka"
+tests = ["tests/unit/quote.test.mjs", "tests/e2e/order.spec.mjs"]
+gate = "test:e2e"
+page = "/#objednavka"
+interactive = true
+api_reason = "Statický web nemá POST; výpočet je čistá funkce v prohlížeči a v MCP nástroji kalkulace."
+mcp = "kalkulace"
+
+[[feature]]
+id = "dorovnani"
+name = "Dorovnání 50:50"
+tests = ["tests/unit/quote.test.mjs", "tests/e2e/order.spec.mjs"]
+gate = "test:e2e"
+page = "/#objednavka"
+interactive = true
+api_reason = "Statický web nemá POST; dorovnání počítá prohlížeč a MCP nástroj dorovnat."
+mcp = "dorovnat"
+
+[[feature]]
+id = "pretahovana"
+name = "Přetahovaná"
+tests = ["tests/e2e/chart.spec.mjs", "tests/unit/readme.test.mjs"]
+gate = "test:e2e"
+page = "/#pretahovana"
+interactive = true
+api = "/api/v1/cenik.json"
+mcp_reason = "Graf je pohled na ceník; jeho data vrací MCP nástroj cenik."
+
+[[feature]]
+id = "zapal-stanek"
+name = "Zapal stánek"
+tests = ["tests/e2e/leaflet.spec.mjs"]
+gate = "test:e2e"
+page = "/zapal-stanek/"
+interactive = true
+api = "/api/v1/cenik.json"
+mcp = "cenik"
+
+[[feature]]
+id = "api-mcp"
+name = "JSON API a MCP"
+tests = ["tests/unit/mcp.test.mjs", "tests/unit/prebuild.test.mjs", "tests/e2e/api.spec.mjs"]
+gate = "test:unit"
+page = "/api/"
+interactive_reason = "Referenční stránka: odkazy na endpointy a příkazy, žádný stav k zobrazení."
+api = "/api/openapi.json"
+mcp = "cenik"
+
+[[feature]]
+id = "matice"
+name = "Matice existence"
+tests = ["tests/unit/matrix.test.mjs", "tests/e2e/api.spec.mjs"]
+gate = "matrix"
+page = "/projekt/"
+interactive_reason = "Odvozená tabulka důkazů; každá buňka odkazuje na svůj důkaz."
+api = "/api/v1/matrix.json"
+mcp = "matice"
