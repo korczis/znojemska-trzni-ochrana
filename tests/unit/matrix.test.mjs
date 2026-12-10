@@ -22,7 +22,7 @@ test('every kind of gap is found and refused', () => {
   };
   edit('tests/e2e/leaflet.spec.mjs', '@feature zapal-stanek', '@feature nic');
   edit('README.md', '**Dorovnání 50:50**', '**Vyrovnání**');
-  edit('data/features.toml', 'gate = "matrix"', 'gate = "lint"');
+  edit('data/features.toml', 'gate = "matrix"', 'gate = "neexistuje"');
   edit('data/features.toml', 'page = "/projekt/"', 'page = "/projekt/#chybi"');
   edit('data/features.toml', 'api = "/api/v1/matrix.json"', 'api = "/api/v9/x.json"');
   edit('data/features.toml', 'mcp = "matice"', 'mcp = "nic"');
