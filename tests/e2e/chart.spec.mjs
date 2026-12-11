@@ -74,3 +74,44 @@ test('the chart follows the theme and respects reduced motion', async ({ page })
     .evaluate((el) => window.echarts.getInstanceByDom(el).getOption().animation);
   expect(animated).toBe(false);
 });
+
+// Every bar label stays inside the chart: a long name ends in an ellipsis, the tooltip has it.
+async function labelOverflow(page, selector) {
+  return page.locator(selector).evaluate((el) => {
+    const chart = window.echarts.getInstanceByDom(el);
+    const width = chart.getWidth();
+    const out = [];
+    for (const index of [0, 1]) {
+      const data = chart.getModel().getSeriesByIndex(index).getData();
+      for (let i = 0; i < data.count(); i += 1) {
+        const text = data.getItemGraphicEl(i)?.getTextContent();
+        if (!text || !text.style.text) continue;
+        const r = text.getBoundingRect().clone();
+        r.applyTransform(text.getComputedTransform());
+        if (r.x < -1 || r.x + r.width > width + 1) out.push(text.style.text);
+      }
+    }
+    return out;
+  });
+}
+
+test('at 390px no bar label is clipped, and the tooltip names it whole', async ({
+  page,
+  request,
+}) => {
+  const c = await cenik(request);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('');
+  await ready(page);
+  expect(await labelOverflow(page, '#chart')).toEqual([]);
+  const longest = [...c.sides.bordel].sort((a, b) => b.name.length - a.name.length)[0];
+  const rank = c.sides.bordel.indexOf(longest);
+  const point = await barPoint(page, 0, rank);
+  await page.mouse.move(point.x + 4, point.y);
+  await page.mouse.move(point.x, point.y, { steps: 3 });
+  await expect(page.locator('#chart')).toContainText(longest.name);
+  await page.goto(`sluzby/${longest.id}/`);
+  await expect(page.locator('html')).toHaveAttribute('data-chart', 'ready');
+  expect(await labelOverflow(page, '#graf')).toEqual([]);
+});

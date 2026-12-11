@@ -15,7 +15,7 @@
 </nav>
 
 <div class="grid gap-8 lg:grid-cols-5">
-  <article class="linoryt lg:col-span-3 mx-auto w-full max-w-xl p-6 sm:p-10 shadow-xl" aria-label="Leták {{ s.name }}">
+  <article class="linoryt lg:col-span-3 mx-auto w-full min-w-0 max-w-xl p-6 sm:p-10 shadow-xl" aria-label="Leták {{ s.name }}">
     <svg viewBox="0 0 400 300" class="w-full h-auto" role="img" aria-label="Linoryt: stánek pod měsícem, přes střechu vánoční řetěz">
       <defs>
         <filter id="rytina" x="-5%" y="-5%" width="110%" height="110%">
@@ -48,7 +48,7 @@
       </g>
     </svg>
 
-    <h1 class="mt-6 text-5xl leading-none tracking-tight uppercase sm:text-6xl">{{ s.name }}</h1>
+    <h1 class="mt-6 text-4xl leading-none tracking-tight uppercase break-words min-[400px]:text-5xl sm:text-6xl">{{ s.name }}</h1>
     <p class="mt-2 text-sm font-bold tracking-widest uppercase" style="color:#c8102e">{{ s.subtitle }}</p>
     <div class="mt-6 text-2xl leading-tight uppercase sm:text-3xl" data-tagline>
       {%- for line in s.tagline %}

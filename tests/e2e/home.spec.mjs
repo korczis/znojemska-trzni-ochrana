@@ -1,8 +1,7 @@
 // @feature cenik
 // The landing as a product page: the mirrored hero, the side switcher (?strana=), the service
 // tour, the bento, the references, the CTAs, the FAQ, the scroll spy, the mobile CTA bar, the
-// chart's linked tooltip and the JSON-LD. Pages the landing links to that other branches build
-// (/sluzby/<id>/, /vitrina/, /technologie/) are asserted by href, never fetched.
+// chart's linked tooltip and the JSON-LD. Every page the landing links to is fetched.
 import { test, expect, cenik } from './fixtures.mjs';
 
 const DESKTOP = { width: 1440, height: 900 };
@@ -120,11 +119,19 @@ test.describe('desktop 1440', () => {
     for (const [tile, href] of Object.entries(expected)) {
       await expect(page.locator(`[data-tile="${tile}"]`)).toHaveAttribute('href', href);
     }
+    // A keyboard Tab draws the 4px focus-visible ring; the resting tile has only its shadow.
     const tile = page.locator('[data-tile="api"]');
+    const resting = await tile.evaluate((el) => getComputedStyle(el).boxShadow);
+    expect(resting).not.toMatch(/0px 0px 0px 4px/);
     await tile.focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
-    expect(await tile.evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe('none');
+    await expect(tile).toBeFocused();
+    expect(await tile.evaluate((el) => el.matches(':focus-visible'))).toBe(true);
+    // The tile's transition animates the ring in: poll until it is drawn whole.
+    await expect
+      .poll(() => tile.evaluate((el) => getComputedStyle(el).boxShadow))
+      .toMatch(/0px 0px 0px 4px/);
   });
 
   test('the service tour plays, pauses, and answers buttons and arrow keys', async ({
@@ -166,6 +173,73 @@ test.describe('desktop 1440', () => {
     await expect(indicator(page)).toHaveAttribute('data-carousel-slide-to', '1');
     await toggle.click();
     await expect(page.locator('#prehlidka')).toHaveAttribute('data-playing', 'true');
+  });
+
+  test('a paused tour stays paused after next, and only the slide in view takes focus', async ({
+    page,
+  }) => {
+    await page.clock.install();
+    await page.goto('');
+    await tourReady(page);
+    const tour = page.locator('#prehlidka');
+    await page.locator('[data-carousel-toggle]').click();
+    await expect(tour).toHaveAttribute('data-playing', 'false');
+    await page.locator('#prehlidka [data-carousel-slide-to="0"]').click();
+    await page.locator('[data-carousel-next]').click();
+    await expect(indicator(page)).toHaveAttribute('data-carousel-slide-to', '1');
+    const interval = Number(await tour.getAttribute('data-carousel-interval'));
+    await page.clock.runFor(interval * 3);
+    await expect(indicator(page)).toHaveAttribute('data-carousel-slide-to', '1');
+    // Every slide but the active one is inert, so Tab never lands off-screen.
+    const live = await page
+      .locator('#prehlidka [data-carousel-item]')
+      .evaluateAll((els) => els.filter((el) => !el.inert).map((el) => el.dataset.slide));
+    const active = await page
+      .locator('#prehlidka [data-carousel-item]')
+      .nth(1)
+      .getAttribute('data-slide');
+    expect(live).toEqual([active]);
+    // Playing again moves on with the clock.
+    await page.locator('[data-carousel-toggle]').click();
+    await page.clock.runFor(interval + 100);
+    await expect(indicator(page)).toHaveAttribute('data-carousel-slide-to', '2');
+  });
+
+  test('every page the landing links to answers, and every tour image loads', async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    await page.goto('');
+    const site = new URL(baseURL).href;
+    const hrefs = await page
+      .locator('a[href]')
+      .evaluateAll((as) => as.map((a) => a.href.split('#')[0]));
+    const targets = [...new Set(hrefs.filter((h) => h.startsWith(site)))];
+    for (const path of ['sluzby/', 'vitrina/', 'technologie/']) {
+      expect(targets, path).toContain(`${site}${path}`);
+    }
+    for (const href of targets) expect((await request.get(href)).status(), href).toBe(200);
+    const images = await page
+      .locator('#prehlidka img')
+      .evaluateAll((imgs) => imgs.map((i) => i.src));
+    expect(images.length).toBeGreaterThan(10);
+    for (const src of images) {
+      const res = await request.get(src);
+      expect(res.status(), src).toBe(200);
+      expect(res.headers()['content-type'], src).toMatch(/image\/svg/);
+    }
+    // The slide in view shows its picture, decoded.
+    await page.locator('#prehlidka').scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        page
+          .locator('#prehlidka [data-carousel-item]')
+          .first()
+          .locator('img')
+          .evaluate((i) => i.complete && i.naturalWidth > 0),
+      )
+      .toBe(true);
   });
 
   test('reduced motion: the tour stands still and the teaser does not pull', async ({ page }) => {
@@ -319,6 +393,26 @@ test.describe('phone 390', () => {
     await expect(bar.locator('[data-cta="lista"]')).toHaveAttribute('href', '#objednavka');
     await page.locator('#order-balance').scrollIntoViewIfNeeded();
     await expect(bar).toHaveClass(/cta-bar-away/);
+    await expect(bar).toHaveJSProperty('inert', true);
+    // At the footer the bar steps aside: its last row (back to top) takes the click.
+    await page.locator('[data-footer]').evaluate((f) => f.scrollIntoView({ block: 'end' }));
+    await expect(bar).toHaveClass(/cta-bar-away/);
+    await expect
+      .poll(() =>
+        page.locator('[data-back-to-top]').evaluate((a) => {
+          const r = a.getBoundingClientRect();
+          return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        }),
+      )
+      .toBe(true);
+  });
+
+  test('the dimmed side keeps its text contrast', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('?strana=klid');
+    const dim = page.locator('[data-side="bordel"]');
+    await expect(dim).toHaveClass(/strana-dim/);
+    expect(await dim.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   });
 
   test('the tour answers a swipe both ways, and ignores a tap', async ({ page }) => {

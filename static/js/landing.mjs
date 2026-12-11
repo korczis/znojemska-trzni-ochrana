@@ -42,9 +42,22 @@ function initTour() {
   const root = document.getElementById('prehlidka');
   const tour = window.FlowbiteInstances.getInstance('Carousel', 'prehlidka');
   const toggle = root.querySelector('[data-carousel-toggle]');
+  // Only the slide in view takes focus: the neighbours sit off-screen in the overflow box, and a
+  // Tab into one would scroll the box sideways.
+  const items = [...root.querySelectorAll('[data-carousel-item]')];
+  const settle = () => {
+    for (const el of items) el.inert = el !== tour.getActiveItem().el;
+  };
+  tour.updateOnChange(settle);
+  settle();
   const play = (on) => {
     if (on) tour.cycle();
-    else tour.pause();
+    else {
+      // Flowbite 4.0.2's pause() clears the timer but keeps its id, and slideTo() restarts any
+      // timer it sees: forget it, so a paused tour stays paused after next, prev or a dot.
+      tour.pause();
+      tour._intervalInstance = null;
+    }
     root.dataset.playing = String(on);
     toggle.setAttribute('aria-pressed', String(!on));
     toggle.textContent = on ? 'Pozastavit' : 'Přehrát';

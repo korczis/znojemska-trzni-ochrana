@@ -102,6 +102,7 @@ function renderChart() {
         order: state.order,
         metric: state.metric,
         theme: isDark() ? 'dark' : 'light',
+        width: $('chart').clientWidth,
       }),
     ),
     { notMerge: true },

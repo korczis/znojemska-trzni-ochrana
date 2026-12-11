@@ -401,7 +401,7 @@ test.describe('on a phone', () => {
   test('at 360px the navbar stays one row and no page overflows', async ({ page, request }) => {
     const c = await cenik(request);
     await page.setViewportSize({ width: 360, height: 740 });
-    // The leaflet's own layout (templates/leaflet.html) is checked by its spec; its navbar here.
+    // The leaflet is in the walk too: its linocut article shrinks (min-w-0) with the grid.
     for (const path of ['', 'sluzby/', `sluzby/${c.premium.id}/`, `${c.premium.page}/`]) {
       await page.goto(path);
       const tops = await page
@@ -415,7 +415,6 @@ test.describe('on a phone', () => {
         .first()
         .evaluate((el) => el.offsetHeight);
       expect(height, `${path}: navbar height`).toBeLessThan(80);
-      if (path === `${c.premium.page}/`) continue;
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         path,

@@ -51,7 +51,7 @@ function initChart(cenik, page) {
   const chart = ecInit(el);
   if (!chart) return;
   const pair = new Set([page.pair.bordel.id, page.pair.klid.id]);
-  const option = chartOption({ cenik, theme: isDark() ? 'dark' : 'light' });
+  const option = chartOption({ cenik, theme: isDark() ? 'dark' : 'light', width: el.clientWidth });
   for (const series of option.series) {
     series.data = series.data.map((d) => ({
       ...d,

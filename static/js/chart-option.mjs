@@ -20,7 +20,9 @@ export function pairRows(sides) {
   }));
 }
 
-export function chartOption({ cenik, order = {}, metric = 'cena', theme = 'light' }) {
+// width: the chart's pixel width, when known. A label then gets at most the room beside the
+// longest bar (about 0.22 of the width) and ends in an ellipsis; the tooltip names it whole.
+export function chartOption({ cenik, order = {}, metric = 'cena', theme = 'light', width }) {
   const c = THEMES[theme] ?? THEMES.light;
   const rows = pairRows(cenik.sides);
   const value = (s) => (metric === 'objednavka' ? (order[s.id] ?? 0) * s.price : s.price);
@@ -35,6 +37,7 @@ export function chartOption({ cenik, order = {}, metric = 'cena', theme = 'light
     color: c.ink,
     fontSize: 12,
     formatter: (p) => p.data.name,
+    ...(width ? { width: Math.max(48, Math.floor(width * 0.22)), overflow: 'truncate' } : {}),
   });
   return {
     color: [c.bordel, c.klid],
