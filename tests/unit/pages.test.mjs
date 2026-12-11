@@ -79,7 +79,7 @@ test('a bundle pairs what it includes and orders one of each', () => {
   assert.equal(page.orderQuery, 'vanocni-bordel:1,svaty-klid:1');
   assert.match(
     page.faq.find((f) => f.q.startsWith('Co obsahuje')).a,
-    /Místo 500.Kč zaplatíte 450.Kč/,
+    /Orientačně 450.Kč místo 500.Kč/,
   );
 });
 
@@ -93,8 +93,11 @@ test('JSON-LD carries the service, its offer in CZK, the organisation and the br
     const nodes = Object.fromEntries(graph(page).map((n) => [n['@type'], n]));
     assert.equal(nodes.Service.offers.price, page.price, page.id);
     assert.equal(nodes.Service.offers.priceCurrency, 'CZK');
-    assert.equal(nodes.Organization.areaServed.name, 'Znojmo');
-    assert.equal(nodes.Organization.address, undefined, 'no invented address');
+    assert.equal(nodes.PerformingGroup.areaServed.name, 'Znojmo');
+    assert.equal(nodes.PerformingGroup.address, undefined, 'no invented address');
+    assert.match(nodes.PerformingGroup.description, /vlastní stánek/);
+    assert.equal(nodes.Service.offers.availability, undefined, 'no availability claim');
+    assert.match(nodes.Service.offers.description, /^Orientační cena\./);
     assert.equal(nodes.BreadcrumbList.itemListElement.at(-1).item, page.url);
     assert.equal(nodes.FAQPage.mainEntity.length, page.faq.length);
   }

@@ -75,7 +75,7 @@ function balanceModel(root, cenik, params) {
     steps: () => balanceSteps(cenik, { [id.value]: Number(qty.value) }).steps,
     query: () => ({ start: id.value, ks: qty.value }),
     text: (s) => {
-      if (!s.pick) return `Výchozí objednávka za ${formatKc(s.quote.gross)}. ${verdict(s.quote)}`;
+      if (!s.pick) return `Výchozí poptávka za ${formatKc(s.quote.gross)}. ${verdict(s.quote)}`;
       const rule = s.fits
         ? 'Nejdražší služba, která se do rozdílu vejde'
         : 'Do rozdílu se nevejde nic, tedy nejlevnější';

@@ -31,7 +31,7 @@
     </p>
     <div class="flex flex-col justify-center gap-3 mb-10 sm:flex-row">
       <a href="{{ bp }}#cenik" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">Zpět na ceník</a>
-      <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">Sestavit objednávku</a>
+      <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">Sestavit poptávku</a>
     </div>
     <dl class="grid max-w-5xl grid-cols-2 gap-3 mx-auto sm:grid-cols-3 lg:grid-cols-6">
       {%- for stat in [["#ia", v.counts.nodes, "uzlů mapy"], ["#ui", v.counts.components, "komponent"], ["#ux", v.counts.flows, "UX toků"], ["#design", v.counts.tokens, "tokenů"], ["#knihovny", v.counts.libraries, "knihoven"], [bp ~ "projekt/", v.counts.registry, "funkcí v matici"]] %}
@@ -122,7 +122,7 @@
             <span class="text-sm font-semibold">Logo</span>
             <button data-collapse-toggle="demo-navbar" type="button" aria-controls="demo-navbar" aria-expanded="false" class="p-1.5 text-gray-500 rounded-lg hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700"><span class="sr-only">Menu</span><svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg></button>
           </div>
-          <ul id="demo-navbar" class="hidden p-2 mt-1 text-sm bg-white border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700"><li>Ceník</li><li>Objednávka</li></ul>
+          <ul id="demo-navbar" class="hidden p-2 mt-1 text-sm bg-white border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700"><li>Ceník</li><li>Poptávka</li></ul>
         </div>
         {%- elif c.id == "footer" %}
         <div class="w-full p-3 text-xs text-gray-500 bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">Jedna vesta, dvě strany. · API · GitHub</div>
@@ -143,7 +143,7 @@
         {%- elif c.id == "search" %}
         <label class="w-full"><span class="sr-only">Ukázka hledání</span><input type="text" placeholder="Hledat funkci" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></label>
         {%- elif c.id == "input" %}
-        <label class="w-full"><span class="block mb-1 text-sm font-medium">Odkaz na objednávku</span><input type="text" readonly value="?o=vanocni-bordel:1" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></label>
+        <label class="w-full"><span class="block mb-1 text-sm font-medium">Odkaz na poptávku</span><input type="text" readonly value="?o=vanocni-bordel:1" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></label>
         {%- elif c.id == "select" %}
         <label class="w-full"><span class="sr-only">Ukázka výběru</span><select class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"><option>Všechny sloupce</option><option>tests</option></select></label>
         {%- elif c.id == "dark-mode" %}
@@ -160,7 +160,7 @@
         {%- elif c.id == "accordion" %}
         <div id="demo-accordion" data-accordion="collapse" class="w-full text-sm">
           <h4 id="demo-accordion-h"><button type="button" class="flex justify-between w-full p-2 border border-gray-200 rounded-lg dark:border-gray-700" data-accordion-target="#demo-accordion-b" aria-expanded="false" aria-controls="demo-accordion-b">Platí se kartou?</button></h4>
-          <div id="demo-accordion-b" class="hidden p-2" aria-labelledby="demo-accordion-h">Jen imaginární.</div>
+          <div id="demo-accordion-b" class="hidden p-2" aria-labelledby="demo-accordion-h">Jen orientační.</div>
         </div>
         {%- elif c.id == "tabs" %}
         <div class="w-full text-sm"><ul class="flex gap-2 border-b border-gray-200 dark:border-gray-700" data-tabs-toggle="#demo-tabs" role="tablist"><li role="presentation"><button id="demo-tab-a" data-tabs-target="#demo-tab-a-p" type="button" role="tab" aria-controls="demo-tab-a-p" aria-selected="true" class="p-2">Bordel</button></li><li role="presentation"><button id="demo-tab-b" data-tabs-target="#demo-tab-b-p" type="button" role="tab" aria-controls="demo-tab-b-p" aria-selected="false" class="p-2">Klid</button></li></ul><div id="demo-tabs"><div id="demo-tab-a-p" role="tabpanel" aria-labelledby="demo-tab-a" class="p-2">Hlučno.</div><div id="demo-tab-b-p" role="tabpanel" aria-labelledby="demo-tab-b" class="hidden p-2">Ticho.</div></div></div>
@@ -186,7 +186,7 @@
   <p class="{{ eyebrow }}">UX</p>
   <h2 class="{{ h2 }}">Toky, které stav nosí v adrese</h2>
   <p class="{{ lead }}">
-    Každý krok je odkaz na skutečné místo webu s předvyplněným stavem: objednávka, filtr,
+    Každý krok je odkaz na skutečné místo webu s předvyplněným stavem: poptávka, filtr,
     výběr. Co vidíte, můžete poslat dál.
   </p>
   <div class="space-y-6">
@@ -305,10 +305,10 @@
 {#- The close: back to what the site is for. -#}
 <section class="p-6 mb-8 text-center text-white rounded-lg sm:p-10 bg-linear-to-r from-red-700 to-primary-700">
   <h2 class="mb-2 text-2xl font-extrabold sm:text-3xl">Dost architektury. Trh čeká.</h2>
-  <p class="mb-6 text-white/80">Vyberte stranu, poskládejte objednávku a dorovnejte ji na 50:50.</p>
+  <p class="mb-6 text-white/80">Vyberte stranu, sestavte poptávku a dorovnejte ji na 50:50.</p>
   <div class="flex flex-col justify-center gap-3 sm:flex-row">
     <a href="{{ bp }}#cenik" class="inline-flex items-center justify-center px-5 py-3 font-medium text-gray-900 bg-white rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-white/50">Ceník</a>
-    <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 font-medium text-white border border-white rounded-lg hover:bg-white/10 focus:ring-4 focus:ring-white/50">Sestavit objednávku</a>
+    <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 font-medium text-white border border-white rounded-lg hover:bg-white/10 focus:ring-4 focus:ring-white/50">Sestavit poptávku</a>
   </div>
 </section>
 

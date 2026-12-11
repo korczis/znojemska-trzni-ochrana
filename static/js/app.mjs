@@ -1,6 +1,14 @@
 // The landing page: the order calculator over the price tables and the tug-of-war chart.
 // The order (?o=), the chart metric (?m=) and the maximized chart (?max=1) live in the URL.
-import { balanceOrder, formatKc, formatOrder, parseOrder, quote, setQty } from './quote.mjs';
+import {
+  balanceOrder,
+  formatKc,
+  formatOrder,
+  inquiryText,
+  parseOrder,
+  quote,
+  setQty,
+} from './quote.mjs';
 import { chartOption, METRICS } from './chart-option.mjs';
 import { ecInit, frame } from './viz.mjs';
 import { isDark, mergeQuery } from './site.mjs';
@@ -63,6 +71,24 @@ function renderOrder() {
   }
   mergeQuery({ o: formatOrder(state.order) });
   $('order-link').value = window.location.href;
+  renderInquiry();
+}
+
+// "Poptat vystoupení": with a contact address (zola.toml extra.contact_email) a mailto with the
+// inquiry prefilled; without one it selects the shareable link beside its "kontakt doplníme".
+const poptat = document.querySelector('[data-poptat]');
+function renderInquiry() {
+  if (!poptat.dataset.contact) return;
+  const subject = encodeURIComponent(`Nezávazná poptávka: ${cenik.meta.name}`);
+  const body = encodeURIComponent(inquiryText(cenik, state.order, window.location.href));
+  poptat.href = `mailto:${poptat.dataset.contact}?subject=${subject}&body=${body}`;
+}
+if (!poptat.dataset.contact) {
+  poptat.addEventListener('click', () => {
+    $('order-link').focus();
+    $('order-link').select();
+    document.querySelector('[data-kontakt-pozdeji]').dataset.shown = 'true';
+  });
 }
 
 // The page's chart is richer than the README figure built from the same option: a bar in

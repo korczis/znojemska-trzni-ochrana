@@ -1,8 +1,12 @@
 // @feature cenik
 // The landing as a product page: the mirrored hero, the side switcher (?strana=), the service
-// tour, the bento, the references, the CTAs, the FAQ, the scroll spy, the mobile CTA bar, the
+// tour, the bento, how a performance goes, the CTAs, the inquiry, the FAQ, the scroll spy, the mobile CTA bar, the
 // chart's linked tooltip and the JSON-LD. Every page the landing links to is fetched.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect, cenik } from './fixtures.mjs';
+import { ROOT, tempRepo } from '../unit/helpers.mjs';
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
@@ -271,25 +275,93 @@ test.describe('desktop 1440', () => {
     await expect(spy.locator('a[aria-current="true"]')).toHaveCount(1);
   });
 
-  test('references are fictional and lead to their services', async ({ page, request }) => {
+  // The other state of zola.toml's contact: a scratch copy with an address, built by the same
+  // prebuild and Zola, its landing served in place of the real one (the scripts and the data
+  // stay the site's). Production serves the state that is configured, the empty one.
+  test('the inquiry with a contact address is a prefilled mailto', async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    test.skip(!baseURL.startsWith('http://127.0.0.1'), 'built from a scratch copy, locally');
     const c = await cenik(request);
+    const root = tempRepo();
+    const toml = join(root, 'zola.toml');
+    writeFileSync(
+      toml,
+      readFileSync(toml, 'utf8').replace(
+        'contact_email = ""',
+        'contact_email = "poptavka@example.org"',
+      ),
+    );
+    const env = { ...process.env, GITHUB_SHA: '0'.repeat(40) };
+    execFileSync(process.execPath, [join(ROOT, 'scripts/prebuild.mjs'), '--root', root], { env });
+    execFileSync('zola', ['build', '--output-dir', join(root, 'out')], {
+      cwd: root,
+      stdio: 'ignore',
+    });
+    const html = readFileSync(join(root, 'out/index.html'), 'utf8');
+    await page.route(
+      (url) => url.pathname === new URL(baseURL).pathname,
+      (route) => route.fulfill({ contentType: 'text/html', body: html }),
+    );
+    const [a, b] = [c.sides.bordel[0], c.sides.klid[0]];
+    await page.goto(`?o=${a.id}:2,${b.id}:1`);
+    const poptat = page.locator('[data-poptat]');
+    await expect(poptat).toHaveText('Poptat vystoupení e-mailem');
+    await expect(page.locator('[data-kontakt-pozdeji]')).toHaveCount(0);
+    const href = await poptat.getAttribute('href');
+    const mail = new URL(href);
+    expect(mail.protocol).toBe('mailto:');
+    expect(mail.pathname).toBe('poptavka@example.org');
+    const body = new URLSearchParams(mail.search).get('body');
+    expect(new URLSearchParams(mail.search).get('subject')).toBe(
+      `Nezávazná poptávka: ${c.meta.name}`,
+    );
+    expect(body).toContain(`- ${a.name} ×2`);
+    expect(body).toContain(`- ${b.name} ×1`);
+    expect(body).toContain('Celkem orientačně:');
+    expect(body).toContain(`Odkaz na poptávku: ${page.url()}`);
+    // A change of the inquiry rewrites the mail.
+    await page.locator(`[data-inc="${b.id}"]`).click();
+    await expect(poptat).toHaveAttribute('href', new RegExp(encodeURIComponent(`${b.name} ×2`)));
+  });
+
+  test('how a performance goes: four steps, each a link, no testimonials', async ({ page }) => {
     await page.goto('');
-    const refs = page.locator('[data-reference]');
-    expect(await refs.count()).toBeGreaterThanOrEqual(3);
-    const ids = new Set(c.services.map((s) => s.id));
-    for (const ref of await refs.all()) {
-      const id = await ref.getAttribute('data-reference');
-      expect(ids.has(id), id).toBe(true);
-      await expect(ref.locator('a')).toHaveAttribute('href', new RegExp(`/sluzby/${id}/$`));
-      await expect(ref).toContainText('fiktivní');
-    }
+    const how = page.locator('[data-jak-probiha]');
+    await expect(how.locator('h2')).toHaveText('Jak probíhá vystoupení');
+    await expect(how).toContainText('s jeho souhlasem');
+    const steps = how.locator('[data-how-step] a');
+    await expect(steps).toHaveCount(4);
+    for (const a of await steps.all()) await expect(a).toHaveAttribute('href', /\S/);
+    await expect(page.locator('[data-reference], blockquote')).toHaveCount(0);
+    await steps.first().click();
+    await expect(page).toHaveURL(/#objednavka$/);
+  });
+
+  test('the inquiry: no contact yet, so Poptat selects the link and says it is coming', async ({
+    page,
+    request,
+  }) => {
+    const c = await cenik(request);
+    await page.goto(`?o=${c.sides.bordel[0].id}:1`);
+    await expect(page.locator('#objednavka h2').first()).toHaveText('Nezávazná poptávka');
+    const poptat = page.locator('[data-poptat]');
+    await expect(poptat).toHaveText('Poptat vystoupení');
+    await expect(page.locator('[data-kontakt-pozdeji]')).toContainText('Kontakt doplníme');
+    await poptat.click();
+    await expect(page.locator('#order-link')).toBeFocused();
+    expect(await page.locator('#order-link').evaluate((i) => i.selectionEnd > 0)).toBe(true);
+    await expect(page.locator('[data-kontakt-pozdeji]')).toHaveAttribute('data-shown', 'true');
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   });
 
   test('the FAQ opens and closes from the keyboard', async ({ page, request }) => {
     const c = await cenik(request);
     await page.goto('');
     const buttons = page.locator('#faq [data-accordion-target]');
-    await expect(buttons).toHaveCount(7);
+    await expect(buttons).toHaveCount(8);
     await expect(page.locator('#faq')).toContainText(c.premium.name);
     for (const button of await buttons.all()) {
       const panel = page.locator(await button.getAttribute('data-accordion-target'));
@@ -342,6 +414,7 @@ test.describe('desktop 1440', () => {
     await page.goto('');
     const ld = JSON.parse(await page.locator('#ld-landing').textContent());
     const [org, list] = ld['@graph'];
+    expect(org['@type']).toBe('PerformingGroup');
     expect(org.name).toBe(c.meta.name);
     expect(list.itemListElement).toHaveLength(c.services.length);
     for (const [i, item] of list.itemListElement.entries()) {
@@ -350,6 +423,8 @@ test.describe('desktop 1440', () => {
       expect(item.item.name).toBe(s.name);
       expect(item.item.offers.price).toBe(s.price);
       expect(item.item.offers.priceCurrency).toBe('CZK');
+      expect(item.item.offers.description).toMatch(/^Orientační cena/);
+      expect(item.item.offers.availability).toBeUndefined();
     }
   });
 });

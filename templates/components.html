@@ -30,7 +30,7 @@
         <p class="mt-1 text-sm {% if s.kind == 'noc' %}text-gray-300{% else %}text-gray-500 dark:text-gray-400{% endif %}">{{ s.description }}</p>
         <p class="mt-1 text-sm tabular-nums"><a href="{{ bp }}sluzby/{{ s.id }}/" data-price-link class="font-semibold rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if s.kind == 'noc' %}text-white{% else %}text-gray-900 dark:text-white{% endif %}">{{ s.price }}&nbsp;Kč</a> / {{ s.unit }}</p>
       </div>
-      <button type="button" data-add="{{ s.id }}" aria-label="Přidat {{ s.name }} do objednávky"
+      <button type="button" data-add="{{ s.id }}" aria-label="Přidat {{ s.name }} do poptávky"
         class="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-white rounded-lg shrink-0 focus:ring-4 {% if red %}bg-red-700 hover:bg-red-800 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900{% else %}bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800{% endif %}">+<span data-count class="tabular-nums"></span></button>
     </li>
     {%- endfor %}

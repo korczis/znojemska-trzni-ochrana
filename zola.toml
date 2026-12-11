@@ -1,6 +1,6 @@
 base_url = "https://korczis.github.io/znojemska-trzni-ochrana/"
 title = "Znojemská tržní ochrana"
-description = "Fiktivní ceník adventních služeb Znojemské tržní ochrany: bordel, nebo klid. Platba pouze imaginární kartou."
+description = "Pouliční divadlo pro váš stánek na znojemských adventních trzích: bordel, nebo klid. Orientační ceny, nezávazná poptávka."
 default_language = "cs"
 compile_sass = false
 build_search_index = false
@@ -14,3 +14,6 @@ base_path = "/znojemska-trzni-ochrana/"
 # The same without the trailing slash, for paths that start with one (/api/v1/...).
 site_root = "/znojemska-trzni-ochrana"
 repo = "https://github.com/korczis/znojemska-trzni-ochrana"
+# Where an inquiry goes. Empty: the "Poptat" button opens the inquiry panel with its shareable
+# link and says the contact is coming; set: it becomes a mailto with the inquiry prefilled.
+contact_email = ""

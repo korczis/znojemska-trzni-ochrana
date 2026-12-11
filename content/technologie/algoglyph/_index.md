@@ -16,11 +16,11 @@ kterých ceník stojí, tu ukazujeme stejným způsobem, krok za krokem na skute
 ## Algoritmy tohoto webu
 
 - [Dorovnání 50:50](/znojemska-trzni-ochrana/technologie/algoglyph/dorovnani-50-50/):
-  hladové doplňování slabší strany objednávky, dokud trh není v rovnováze.
+  hladové doplňování slabší strany poptávky, dokud trh není v rovnováze.
 - [Řazení ceníku](/znojemska-trzni-ochrana/technologie/algoglyph/razeni-ceniku/):
   odvozené pořadí služeb, nejdřív klasika, pak adventní speciály podle ceny, noční prémie
   nakonec.
 
 Oba krokovače počítají přes `static/js/quote.mjs`, tedy přes stejnou cenovou logiku, kterou
-používá objednávka na úvodní stránce i MCP server. Ukázka tedy nemůže ukazovat něco jiného,
+používá poptávka na úvodní stránce i MCP server. Ukázka tedy nemůže ukazovat něco jiného,
 než co web dělá.

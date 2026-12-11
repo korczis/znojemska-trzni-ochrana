@@ -99,6 +99,27 @@ export function quote(cenik, order) {
   };
 }
 
+// The inquiry as plain text for an e-mail: every act with its count and indicative amount, the
+// bundle discounts, the indicative total, and the link that reopens exactly this inquiry.
+export function inquiryText(cenik, order, link) {
+  const q = quote(cenik, order);
+  const rows = q.lines.map((l) => `- ${l.name} ×${l.qty} (${l.unit}): ${formatKc(l.amount)}`);
+  const bundles = q.bundles.map((b) => `- ${b.name} ×${b.count}: ${formatKc(-b.discount)}`);
+  return [
+    `Nezávazná poptávka: ${cenik.meta.name}`,
+    '',
+    ...(rows.length ? rows : ['- zatím žádné vystoupení']),
+    ...bundles,
+    '',
+    `Celkem orientačně: ${formatKc(q.total)}`,
+    cenik.meta.disclaimer,
+    '',
+    `Odkaz na poptávku: ${link}`,
+    '',
+    'Termín a místo u našeho stánku:',
+  ].join('\n');
+}
+
 // Adds services of the lighter side until the order is in balance: each step takes the most
 // expensive service that still fits the gap, or the cheapest one when none fits. onStep, when
 // given, hears every step (/technologie/algoglyph/dorovnani-50-50/ draws them).

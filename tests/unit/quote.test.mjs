@@ -6,6 +6,7 @@ import {
   balanceOrder,
   formatKc,
   formatOrder,
+  inquiryText,
   MAX_QTY,
   parseOrder,
   quote,
@@ -121,4 +122,18 @@ test('the chart pairs ranks and reads its metric and theme', () => {
   assert.equal(fallback.color[1], THEMES.light.klid);
   assert.deepEqual(fallback.series[0].data, [{ value: 0, name: '', id: '' }]);
   assert.ok(METRICS.cena && METRICS.objednavka);
+});
+
+test('the inquiry text lists the acts, the discounts, the indicative total and the link', () => {
+  const pair = cenik.bundles[0].includes;
+  const order = Object.fromEntries(pair.map((id) => [id, 1]));
+  const text = inquiryText(cenik, order, 'https://x/?o=a');
+  const q = quote(cenik, order);
+  for (const l of q.lines)
+    assert.ok(text.includes(`- ${l.name} ×1 (${l.unit}): ${formatKc(l.amount)}`));
+  assert.ok(text.includes(`- ${cenik.bundles[0].name} ×1: ${formatKc(-q.discount)}`));
+  assert.ok(text.includes(`Celkem orientačně: ${formatKc(q.total)}`));
+  assert.ok(text.includes(cenik.meta.disclaimer));
+  assert.ok(text.endsWith('Odkaz na poptávku: https://x/?o=a\n\nTermín a místo u našeho stánku:'));
+  assert.match(inquiryText(cenik, {}, 'l'), /- zatím žádné vystoupení/);
 });

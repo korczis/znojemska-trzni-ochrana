@@ -1,10 +1,12 @@
 // @feature cenik
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { argRoot, invariants, loadCenik, readToml, ROOT } from '../../scripts/lib.mjs';
 import { tempRepo } from './helpers.mjs';
+
+const DISCLAIMER = 'Orientační ceny. Nezávazná poptávka, žádná platba na webu.';
 
 test('the price list is 50:50 and derived in order', () => {
   const c = loadCenik();
@@ -101,4 +103,22 @@ test('bundles are validated like services, and no id takes a group page', () => 
 test('--root picks the root, else the repository', () => {
   assert.equal(argRoot(['node', 'x']), ROOT);
   assert.equal(argRoot(['node', 'x', '--root', '/tmp']), '/tmp');
+});
+
+// The street-theatre positioning (ADR 0001): no page source calls the offer fictional, an
+// imaginary card, or aims an act at the neighbouring stall.
+test('no data or template says fictional, imaginary or the neighbouring stall', () => {
+  const walk = (dir) =>
+    readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`],
+    );
+  const files = [...walk('data'), ...walk('templates'), 'zola.toml', 'package.json'];
+  assert.ok(files.some((f) => f.startsWith('data/texty/')));
+  for (const file of files) {
+    const text = readFileSync(join(ROOT, file), 'utf8');
+    for (const word of [/fiktiv/i, /imaginárn/i, /U vedlejšího stánku/i]) {
+      assert.doesNotMatch(text, word, file);
+    }
+  }
+  assert.equal(readToml(ROOT, 'data/services.toml').meta.disclaimer, DISCLAIMER);
 });

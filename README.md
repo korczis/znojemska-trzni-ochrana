@@ -1,7 +1,10 @@
 # Znojemská tržní ochrana
 
-Fiktivní ceník adventních služeb pro vánoční trhy: **bordel**, nebo **klid**, vždy půl na půl.
-Recese, ne nabídka. Platba pouze imaginární kartou.
+Pouliční divadlo pro váš stánek na znojemských adventních trzích: **bordel**, nebo **klid**,
+vždy půl na půl. Každé vystoupení je humorná scénka, kterou si stánkař objedná pro svůj vlastní
+stánek a hraje se s jeho souhlasem; nikdy nemíří na sousedy, zákazníky ani kolemjdoucí
+([ADR 0001](.ai/repo/adrs/0001-street-theatre-for-hire.md)). Orientační ceny, nezávazná
+poptávka, žádná platba na webu.
 
 **Web:** https://korczis.github.io/znojemska-trzni-ochrana/ ·
 **API:** [/api/](https://korczis.github.io/znojemska-trzni-ochrana/api/) ·
@@ -15,19 +18,24 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 - **Úvodní stránka jako produktová**: zrcadlený hero (bordel vlevo, klid vpravo, linorytová
   vesta na švu), přepínač strany v adrese (`?strana=bordel`), animovaná přetahovaná 50:50,
   „Jak to funguje“ ve třech krocích, bento dlaždice všech funkcí, prohlídka služeb (karusel
-  s ilustracemi, šipky, tečky, přejetí prstem, autoplay jen bez omezeného pohybu), smyšlené
-  reference, CTA v heroi, uprostřed a před objednávkou, lišta s CTA na mobilu, sticky
-  podnavigace se scroll spy na desktopu, FAQ a JSON-LD (organizace a nabídka služeb).
+  s ilustracemi, šipky, tečky, přejetí prstem, autoplay jen bez omezeného pohybu; mimo záběr
+  nic nebere fokus), „Jak probíhá vystoupení“ ve čtyřech krocích, CTA „Poptat vystoupení“
+  v heroi, uprostřed a před poptávkou, lišta s CTA na mobilu (nad patičkou uhne), sticky
+  podnavigace se scroll spy na desktopu, FAQ a JSON-LD (PerformingGroup a orientační nabídky
+  bez slibu dostupnosti).
   Všechno je proklikávací: název, cena, strana i druh služby vedou na její stránku.
 - **Ceník bordel a klid**: obě strany ze stejného souboru `data/services.toml`, stejný počet
   služeb na každé straně (build odmítne ceník, který není 50:50), pořadí odvozené: klasika,
   adventní speciály podle ceny, noční prémie nakonec. Každá služba i balíček má vlastní
   dlouhou stránku a její text žije v `data/texty/<id>.md`.
-- **Objednávka**: tlačítko + u služby nebo klik na sloupec grafu. Vánoční dvojka se započte
-  sama za každý pár klasik. Objednávka žije v adrese (`?o=vanocni-bordel:2,svaty-klid:1`).
-- **Dorovnání 50:50**: přidá služby slabší strany, až bordel tvoří 50 % ± 5 % objednávky.
+- **Poptávka**: nezávazná; tlačítko + u vystoupení nebo klik na sloupec grafu. Vánoční dvojka
+  se započte sama za každý pár klasik. Poptávka žije v adrese
+  (`?o=vanocni-bordel:2,svaty-klid:1`). Tlačítko „Poptat vystoupení“: je-li v `zola.toml`
+  vyplněné `extra.contact_email`, otevře e-mail s předvyplněnou poptávkou (`inquiryText`
+  v `quote.mjs`); dokud je prázdné, vybere odkaz na poptávku a řekne, že kontakt doplníme.
+- **Dorovnání 50:50**: přidá vystoupení slabší strany, až bordel tvoří 50 % ± 5 % poptávky.
 - **Přetahovaná**: graf (ECharts), bordel táhne doleva, klid doprava; metrika ceník nebo
-  objednávka (`?m=objednavka`), maximalizace (`?max=1`, Escape obnoví).
+  poptávka (`?m=objednavka`), maximalizace (`?max=1`, Escape obnoví).
 - **Rozsvícení s pompou**: noční prémie za 999 Kč (fanfáry, odpočítávání, stánek v plné záři)
   s vlastním linorytovým letákem k tisku; řetěz na letáku jde rozsvítit (`?svit=1`). Stará adresa
   `/zapal-stanek/` přesměruje.
@@ -39,7 +47,7 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   PNG vykreslená při buildu (resvg s přibaleným písmem DejaVu Sans z `fonts/`, bez systémových
   písem, takže lokálně i v CI stejně), JSON-LD Service s nabídkou v Kč, Organization
   a BreadcrumbList, protějšek z druhé strany zrcadlově vedle sebe, žebříček cen (ECharts),
-  kalkulačka přes `quote.mjs`, záložky, FAQ, obsah textu a objednávka `?o=<id>:<n>`.
+  kalkulačka přes `quote.mjs`, záložky, FAQ, obsah textu a poptávka `?o=<id>:<n>`.
   Rejstřík jde hledat (`/sluzby/?q=svarak`).
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages (včetně `/api/v1/sluzby/<id>.json`)
   a stdio MCP server s nástroji `cenik`, `kalkulace`, `dorovnat`, `matice`, `sluzba`,
@@ -74,29 +82,29 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 
 | Služba | Cena | Co je v ceně |
 |---|---|---|
-| **Vánoční bordel** · Klasika | 200 Kč / stánek | U vedlejšího stánku rozjedeme nekonečnou debatu o tom, jestli je svařák veganský. |
-| **Fronta na přání** · Adventní speciál | 350 Kč / 15 min | Tři komparzisté se před vaším stánkem ptají, kdo je poslední. Jeden si i něco koupí. |
-| **Koleda na míru** · Adventní speciál | 400 Kč / sloka | Složíme a zazpíváme koledu o vašem zboží. Za druhou sloku platíte, i když už ji zpívá půl náměstí. |
-| **Svařákový someliér** · Adventní speciál | 450 Kč / degustace | Slavnostně zhodnotíme vůni hřebíčku, pevnou strukturu a dlouhý dozvuk kelímku. |
-| **Mikulášská reklamace** · Adventní speciál | 500 Kč / výstup | Čert přijde reklamovat uhlí. Účtenku samozřejmě sežral. |
-| **Živý betlém bez scénáře** · Adventní speciál | 700 Kč / výstup | Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák. |
-| **Rozsvícení s pompou** · Noční prémie | 999 Kč / stánek | Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Celé náměstí tleská. |
+| **Vánoční bordel** · Klasika | 200 Kč / stánek | U vašeho stánku sehrajeme nekonečnou debatu o tom, jestli je svařák veganský. Lidé se zastaví a zůstanou. |
+| **Fronta na přání** · Adventní speciál | 350 Kč / 15 min | Tři herci v kostýmech hrají před vaším stánkem frontu a ptají se, kdo je poslední. Skutečným zákazníkům vždy uhnou. |
+| **Koleda na míru** · Adventní speciál | 400 Kč / sloka | Složíme a u vašeho pultu zazpíváme koledu o vašem zboží. Za druhou sloku platíte, i když už ji zpívá půl náměstí. |
+| **Svařákový someliér** · Adventní speciál | 450 Kč / degustace | Divadelní degustace u vašeho pultu: vůně hřebíčku, pevná struktura a dlouhý dozvuk kelímku. |
+| **Mikulášská reklamace** · Adventní speciál | 500 Kč / výstup | Čert přijde k vašemu stánku reklamovat uhlí. Účtenku samozřejmě sežral. |
+| **Živý betlém bez scénáře** · Adventní speciál | 700 Kč / výstup | Tři králové se u vašeho stánku přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák. |
+| **Rozsvícení s pompou** · Noční prémie | 999 Kč / stánek | Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Diváci tleskají. |
 
 ### Klid (7×)
 
 | Služba | Cena | Co je v ceně |
 |---|---|---|
-| **Svatý klid** · Klasika | 300 Kč / stánek | Hovorného hosta převezmeme. Od té chvíle je hrášek v salátu náš problém. |
-| **Pauza na svařák** · Adventní speciál | 250 Kč / 10 min | Pohlídáme ceduli „Hned jsem zpátky“ a každému vysvětlíme, že hned je vánoční jednotka času. |
-| **Hráškové příměří** · Adventní speciál | 390 Kč / spor | Přineseme dvě misky. Jednu s hráškem, druhou bez. Obě strany podepíšou, že snědly svoji. |
-| **Koledová karanténa** · Adventní speciál | 490 Kč / refrén | Když se u vás rozjede čtvrtá sloka, odvedeme zpěváky na čaj a necháme je tam dozpívat. |
-| **Ježíškův audit** · Adventní speciál | 550 Kč / stánek | Přijdeme s deskami, třikrát vážně přikývneme a vystavíme diplom „Ježíšek neshledal závady“. |
-| **Tichá noc** · Adventní speciál | 650 Kč / vystoupení | Sbor nastoupí, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší. |
-| **Adventní zázrak** · Adventní speciál | 750 Kč / zázrak | Zákazník ví, co chce, zaplatí přesně a poděkuje. Celý stánek je svědkem. |
+| **Svatý klid** · Klasika | 300 Kč / stánek | Vašemu povídavému hostovi nabídneme posluchače z povolání. Od té chvíle je hrášek v salátu náš problém. |
+| **Pauza na svařák** · Adventní speciál | 250 Kč / 10 min | Máte pauzu a herec u vaší cedule „Hned jsem zpátky“ hraje výklad, že hned je vánoční jednotka času. |
+| **Hráškové příměří** · Adventní speciál | 390 Kč / spor | Mírová ceremonie se dvěma miskami, jednou s hráškem a druhou bez. Ochotní hosté podepíšou, že snědli svoji. |
+| **Koledová karanténa** · Adventní speciál | 490 Kč / refrén | Koleda u vašeho stánku, která s každým refrénem ztichne, až skončí šepotem, úklonou a čajem. |
+| **Ježíškův audit** · Adventní speciál | 550 Kč / stánek | Herec s deskami třikrát vážně přikývne a vystaví divadelní diplom „Ježíšek neshledal závady“. |
+| **Tichá noc** · Adventní speciál | 650 Kč / vystoupení | Sbor nastoupí u vašeho stánku, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší. |
+| **Adventní zázrak** · Adventní speciál | 750 Kč / zázrak | Herec u vašeho pultu sehraje zákazníka, který ví, co chce, zaplatí přesně a poděkuje. Celý stánek je svědkem. |
 
 **Vánoční dvojka · 450 Kč** (místo 500 Kč): Vánoční bordel + Svatý klid. Jedna vesta, dvě strany.
 
-*Fiktivní ceník. Platba pouze imaginární kartou.*
+*Orientační ceny. Nezávazná poptávka, žádná platba na webu.*
 <!-- generated:end prices -->
 
 ## Jak to funguje
@@ -156,7 +164,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Funkce | tests | docs | enforced | visible | deployed | explained | interactive | api | mcp |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Ceník bordel a klid | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Objednávka | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ |
+| Poptávka | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ |
 | Dorovnání 50:50 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ |
 | Přetahovaná | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | Rozsvícení s pompou | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

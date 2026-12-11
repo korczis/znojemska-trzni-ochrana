@@ -8,8 +8,8 @@ export const THEMES = {
 };
 
 export const METRICS = {
-  cena: 'Ceník (Kč za jednotku)',
-  objednavka: 'Objednávka (Kč celkem)',
+  cena: 'Ceník (orientačně Kč za jednotku)',
+  objednavka: 'Poptávka (Kč celkem, orientačně)',
 };
 
 export function pairRows(sides) {

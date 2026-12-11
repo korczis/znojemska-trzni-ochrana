@@ -38,12 +38,14 @@ export const ldText = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 export function organization(cenik, baseUrl) {
   return {
-    '@type': 'Organization',
+    '@type': 'PerformingGroup',
     '@id': `${baseUrl}#organizace`,
     name: cenik.meta.name,
     url: baseUrl,
     slogan: cenik.meta.motto,
-    description: `${cenik.meta.disclaimer} Satirický ceník pro ${MARKETS}.`,
+    description:
+      `Pouliční divadlo pro ${MARKETS}: humorná vystoupení, která si stánkař objedná pro svůj ` +
+      `vlastní stánek. ${cenik.meta.disclaimer}`,
     areaServed: { '@type': 'City', name: PLACE },
   };
 }
@@ -105,36 +107,36 @@ function basePage(cenik, baseUrl, item, type) {
 export function faq(cenik, page) {
   const out = [
     {
-      q: `Je ${page.name} skutečná služba?`,
-      a: `Ne. ${cenik.meta.disclaimer} ${page.name} patří do satirického ceníku „${cenik.meta.name}“ pro ${MARKETS}.`,
+      q: `Pro koho se ${page.name} hraje?`,
+      a: `Pro váš vlastní stánek, s vaším souhlasem. ${page.name} je humorné pouliční vystoupení ${cenik.meta.name} pro ${MARKETS}; nikdy nemíří na sousední stánky, zákazníky ani kolemjdoucí.`,
     },
     {
       q: `Kolik stojí ${page.name}?`,
-      a: `${page.priceLine}. Kalkulačka na této stránce spočítá víc kusů; objednávka na úvodní stránce sečte celý košík i se slevami balíčků.`,
+      a: `Orientačně ${page.priceLine}. Kalkulačka na této stránce spočítá víc kusů; poptávka na úvodní stránce sečte všechna vystoupení i se slevami balíčků. ${cenik.meta.disclaimer}`,
     },
   ];
   if (page.counterpart) {
     out.push({
       q: `Co je protějšek služby ${page.name}?`,
-      a: `${page.counterpart.name} (${page.counterpart.sideLabel}, ${page.counterpart.priceLine}): služba stejného pořadí na druhé straně ceníku. Trh je v rovnováze, když bordel tvoří 50 % ± 5 % objednávky.`,
+      a: `${page.counterpart.name} (${page.counterpart.sideLabel}, ${page.counterpart.priceLine}): vystoupení stejného pořadí na druhé straně ceníku. Trh je v rovnováze, když bordel tvoří 50 % ± 5 % poptávky.`,
     });
   }
   if (page.type === 'bundle') {
     out.push({
       q: `Co obsahuje ${page.name}?`,
-      a: `${page.included.map((p) => p.name).join(' a ')}. Místo ${formatKc(page.full)} zaplatíte ${page.priceText}.`,
+      a: `${page.included.map((p) => p.name).join(' a ')}. Orientačně ${page.priceText} místo ${formatKc(page.full)}.`,
     });
   } else {
     out.push({
       q: `Patří ${page.name} do balíčku?`,
       a: page.bundles.length
         ? `Ano: ${page.bundles.map((b) => `${b.name} (${b.priceLine})`).join(', ')}.`
-        : `Ne, ${page.name} se objednává samostatně.`,
+        : `Ne, ${page.name} se poptává samostatně.`,
     });
   }
   out.push({
-    q: `Jak ${page.name} objednat?`,
-    a: `Tlačítkem Objednat: otevře objednávku na úvodní stránce s touto službou v košíku. Objednávka žije v adrese, takže odkaz můžete uložit nebo poslat dál.`,
+    q: `Jak ${page.name} poptat?`,
+    a: `Tlačítkem Poptat vystoupení: otevře nezávaznou poptávku na úvodní stránce s tímto vystoupením. Poptávka žije v adrese, takže odkaz můžete uložit nebo poslat dál. Termín a místo domluvíme v odpovědi; web nic nerezervuje a nic neúčtuje.`,
   });
   return out;
 }
@@ -143,10 +145,10 @@ function jsonld(cenik, baseUrl, page, byId) {
   const city = { '@type': 'City', name: PLACE };
   const offer = {
     '@type': 'Offer',
+    description: `Orientační cena. ${cenik.meta.disclaimer}`,
     price: page.price,
     priceCurrency: 'CZK',
     url: page.url,
-    availability: 'https://schema.org/InStock',
     areaServed: city,
     ...(page.unit && {
       priceSpecification: {

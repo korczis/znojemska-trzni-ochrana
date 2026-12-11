@@ -44,7 +44,7 @@ test('the chain lights up, is remembered, and the leaflet prints', async ({ page
   await expect(page).not.toHaveURL(/svit=1/);
   await page.locator('[data-print]').click();
   expect(await page.evaluate(() => window.printed)).toBe(true);
-  await page.getByRole('link', { name: 'Objednat' }).click();
+  await page.getByRole('link', { name: 'Poptat vystoupení' }).click();
   await expect(page.locator(`[data-line="${c.premium.id}"]`)).toBeVisible();
 });
 

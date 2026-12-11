@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 
-{#- JSON-LD for search: the organisation and every service with its own page and offer. The
+{#- JSON-LD for search: the troupe (PerformingGroup) and every act with its own page and an
+    indicative offer (no availability claim). The
     social tags (og:*, twitter:*) belong to base.html. -#}
 {% block head %}
 {%- set cenik = load_data(path="static/api/v1/cenik.json") -%}
 {%- set home = config.base_url -%}
 <script type="application/ld+json" id="ld-landing">
 {"@context": "https://schema.org", "@graph": [
-  {"@type": "Organization", "@id": "{{ home }}#organizace", "name": {{ cenik.meta.name | json_encode() | safe }},
+  {"@type": "PerformingGroup", "@id": "{{ home }}#organizace", "name": {{ cenik.meta.name | json_encode() | safe }},
    "url": "{{ home }}", "logo": "{{ home }}favicon.svg", "slogan": {{ cenik.meta.motto | json_encode() | safe }},
    "description": {{ config.description | json_encode() | safe }}},
   {"@type": "ItemList", "name": "Ceník služeb", "numberOfItems": {{ cenik.services | length }},
@@ -16,7 +17,7 @@
     {"@type": "ListItem", "position": {{ loop.index }}, "url": "{{ home }}sluzby/{{ s.id }}/",
      "item": {"@type": "Service", "name": {{ s.name | json_encode() | safe }},
       "description": {{ s.description | json_encode() | safe }}, "provider": {"@id": "{{ home }}#organizace"},
-      "offers": {"@type": "Offer", "price": {{ s.price }}, "priceCurrency": "CZK", "url": "{{ home }}sluzby/{{ s.id }}/"}}}{% if not loop.last %},{% endif %}
+      "offers": {"@type": "Offer", "description": {{ ("Orientační cena. " ~ cenik.meta.disclaimer) | json_encode() | safe }}, "price": {{ s.price }}, "priceCurrency": "CZK", "url": "{{ home }}sluzby/{{ s.id }}/"}}}{% if not loop.last %},{% endif %}
     {%- endfor %}
    ]}
 ]}
@@ -37,7 +38,7 @@
 {#- Hero: one seam down the middle. Bordel on the left, klid on the right, the vest between. -#}
 <section id="hero" class="mb-10 text-center lg:mb-14" data-hero>
   <a href="{{ bp }}sluzby/" class="inline-flex items-center gap-2 px-3 py-1 mb-6 text-sm font-medium text-gray-800 bg-gray-100 rounded-full hover:bg-gray-200 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 {{ enter }}">
-    Adventní ceník · {{ cenik.counts.total }} služeb · fiktivní <span aria-hidden="true">&rarr;</span>
+    Pouliční divadlo · {{ cenik.counts.total }} vystoupení · orientační ceny <span aria-hidden="true">&rarr;</span>
   </a>
   <h1 class="max-w-4xl mx-auto mb-5 text-5xl font-extrabold leading-[1.05] tracking-tight text-balance md:text-6xl xl:text-7xl {{ enter }}">
     {{ cenik.meta.name }}
@@ -48,11 +49,12 @@
     <a href="{{ bp }}sluzby/klid/" class="rounded-sm text-primary-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-primary-500" data-count-link="klid">{{ cenik.counts.klid }}× {{ sides.klid.label | lower }}</a>
   </p>
   <p class="max-w-2xl mx-auto mb-8 text-lg text-gray-500 text-pretty dark:text-gray-400" data-explains="cenik">
-    Znojemské vánoční trhy potřebují rovnováhu. U jednoho stánku je moc ticho, u druhého moc lidí.
-    Vyberte si stranu, poskládejte objednávku a podívejte se, kam se trh ve Znojmě nakloní.
+    Pouliční divadlo, které si objednáte pro svůj vlastní stánek. U jednoho stánku je moc ticho,
+    u druhého moc lidí: vyberte stranu, sestavte nezávaznou poptávku a podívejte se, kam se trh
+    ve Znojmě nakloní.
   </p>
   <div class="flex flex-col justify-center gap-3 mb-10 sm:flex-row">
-    <a href="#objednavka" class="{{ primary }}" data-cta="hero">Sestavit objednávku</a>
+    <a href="#objednavka" class="{{ primary }}" data-cta="hero">Poptat vystoupení</a>
     <a href="{{ bp }}sluzby/" class="{{ secondary }}" data-cta="hero-sluzby">Prohlédnout služby</a>
   </div>
 
@@ -111,7 +113,7 @@
     {{ <side_switch cenik={cenik} scroll={true} /> }}
   </div>
   <a href="#objednavka" class="block max-w-md p-3 mx-auto mt-6 rounded-lg hover:bg-white focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 dark:hover:bg-gray-800" data-balance-teaser
-    data-tooltip-target="teaser-tip" aria-label="Přetahovaná o rovnováhu bordelu a klidu, přejít k objednávce">
+    data-tooltip-target="teaser-tip" aria-label="Přetahovaná o rovnováhu bordelu a klidu, přejít k poptávce">
     <span class="flex justify-between mb-1 text-xs font-semibold tracking-wide uppercase">
       <span class="text-red-700 dark:text-red-400">{{ sides.bordel.label }}</span>
       <span class="text-gray-500 dark:text-gray-400">50 : 50</span>
@@ -121,7 +123,7 @@
       <span class="h-3 bg-red-600 tah dark:bg-red-500" data-teaser-bar></span>
       <span class="flex-1 h-3 bg-primary-600 dark:bg-primary-500"></span>
     </span>
-    <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Přetahovaná o Znojmo běží. Vyrovnejte ji v objednávce &rarr;</span>
+    <span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Přetahovaná o Znojmo běží. Vyrovnejte ji v poptávce &rarr;</span>
   </a>
   <div id="teaser-tip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">
     Dorovnání přidá služby slabší strany
@@ -133,7 +135,7 @@
 <nav aria-label="Sekce stránky" data-spy
   class="sticky z-20 hidden mb-10 border border-gray-200 rounded-lg shadow-sm lg:block top-20 bg-white/90 backdrop-blur dark:bg-gray-800/90 dark:border-gray-700">
   <ul class="flex justify-center gap-1 p-1.5 text-sm font-medium">
-    {%- for l in [["jak-to-funguje", "Jak to funguje"], ["funkce", "Funkce"], ["prohlidka", "Prohlídka"], ["cenik", "Ceník"], ["objednavka", "Objednávka"], ["reference", "Reference"], ["otazky", "Otázky"]] %}
+    {%- for l in [["jak-to-funguje", "Jak to funguje"], ["funkce", "Funkce"], ["prohlidka", "Prohlídka"], ["cenik", "Ceník"], ["objednavka", "Poptávka"], ["reference", "Jak to probíhá"], ["otazky", "Otázky"]] %}
     <li><a href="#{{ l[0] }}" class="block px-3 py-1.5 text-gray-600 rounded-md hover:bg-gray-100 hover:text-gray-900 aria-[current=true]:bg-gray-900 aria-[current=true]:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-300 dark:hover:bg-gray-700 dark:aria-[current=true]:bg-white dark:aria-[current=true]:text-gray-900">{{ l[1] }}</a></li>
     {%- endfor %}
   </ul>
@@ -148,7 +150,7 @@
   <ol class="grid gap-6 md:grid-cols-3" data-steps>
     {%- set steps = [
       ["#cenik", "1. Vyberte stranu", sides.bordel.lead ~ " Pak " ~ sides.bordel.label | lower ~ ". " ~ sides.klid.lead ~ " Pak " ~ sides.klid.label | lower ~ ".", "Do ceníku"],
-      ["#objednavka", "2. Poskládejte objednávku", "Tlačítkem + přidáte službu. Objednávka žije v adrese stránky, takže ji pošlete komukoli na trhu.", "K objednávce"],
+      ["#objednavka", "2. Sestavte poptávku", "Tlačítkem + přidáte vystoupení. Nezávazná poptávka žije v adrese stránky, takže ji pošlete komukoli na trhu.", "K poptávce"],
       ["#pretahovana", "3. Dorovnejte 50:50", "Jedno tlačítko přidá služby slabší strany, dokud se trh nevyrovná. Přetahovaná ukáže, kdo vede.", "Na přetahovanou"]
     ] -%}
     {%- for st in steps %}
@@ -172,7 +174,7 @@
 <section id="funkce" class="mb-16 lg:mb-24" aria-labelledby="funkce-nadpis">
   <div class="max-w-2xl mx-auto mb-10 text-center">
     <h2 id="funkce-nadpis" class="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">Co Znojemská tržní ochrana umí</h2>
-    <p class="text-lg text-gray-500 dark:text-gray-400">Ceník, objednávka a přetahovaná na webu, totéž pro programy přes API a MCP.</p>
+    <p class="text-lg text-gray-500 dark:text-gray-400">Ceník, poptávka a přetahovaná na webu, totéž pro programy přes API a MCP.</p>
   </div>
   {%- set tile = card ~ " @container h-full p-6 border shadow-sm transition hover:-translate-y-0.5 hover:shadow-md motion-reduce:hover:translate-y-0" -%}
   {%- set light = tile ~ " bg-white border-gray-200 dark:bg-gray-800 dark:border-gray-700" -%}
@@ -190,8 +192,8 @@
         </span>
       </a>
     </li>
-    <li><a href="#objednavka" class="{{ light }}" data-tile="objednavka"><span class="block text-lg font-bold">Objednávka</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Tlačítkem + nebo klikem na graf. Žije v adrese, jde poslat dál.</span></a></li>
-    <li><a href="#objednavka" class="{{ light }}" data-tile="dorovnani"><span class="block text-lg font-bold">Dorovnání 50:50</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Jedno tlačítko vyrovná trh službami slabší strany.</span></a></li>
+    <li><a href="#objednavka" class="{{ light }}" data-tile="objednavka"><span class="block text-lg font-bold">Poptávka</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Tlačítkem + nebo klikem na graf. Nezávazná, žije v adrese, jde poslat dál.</span></a></li>
+    <li><a href="#objednavka" class="{{ light }}" data-tile="dorovnani"><span class="block text-lg font-bold">Dorovnání 50:50</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Jedno tlačítko vyrovná trh vystoupeními slabší strany.</span></a></li>
     <li><a href="{{ bp }}{{ noc.page }}/" class="{{ tile }} text-white bg-gray-900 border-gray-700 dark:bg-black" data-tile="premium"><span class="block text-xs font-semibold tracking-widest text-yellow-300 uppercase">{{ cenik.labels.kinds[noc.kind] }}</span><span class="block mt-1 text-lg font-bold">{{ noc.name }}</span><span class="block mt-1 text-sm text-gray-300">{{ noc.tagline | join(sep=" ") }}</span></a></li>
     <li><a href="{{ bp }}api/" class="{{ light }}" data-tile="api"><span class="block text-lg font-bold">API a MCP</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Statické JSON s OpenAPI a MCP server pro AI asistenty.</span></a></li>
     <li class="sm:col-span-2"><a href="#pretahovana" class="{{ light }} flex flex-col justify-between @lg:flex-row @lg:items-center gap-4" data-tile="pretahovana"><span><span class="block text-lg font-bold">Přetahovaná</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Graf, kde bordel táhne doleva a klid doprava. Klik na sloupec přidá službu.</span></span><span class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full @lg:w-48 shrink-0 dark:bg-gray-700" aria-hidden="true"><span class="h-3 bg-red-600 tah dark:bg-red-500"></span><span class="flex-1 h-3 bg-primary-600 dark:bg-primary-500"></span></span></a></li>
@@ -259,7 +261,7 @@
 <section id="cenik" class="mb-8" aria-labelledby="cenik-nadpis">
   <div class="max-w-2xl mx-auto mb-8 text-center">
     <h2 id="cenik-nadpis" class="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">Ceník služeb pro znojemské vánoční trhy</h2>
-    <p class="mb-5 text-lg text-gray-500 dark:text-gray-400">Stejně služeb na každé straně. Název i cena vedou na stránku služby, tlačítko + ji přidá do objednávky.</p>
+    <p class="mb-5 text-lg text-gray-500 dark:text-gray-400">Stejně služeb na každé straně. Název i orientační cena vedou na stránku vystoupení, tlačítko + ho přidá do poptávky.</p>
     {{ <side_switch cenik={cenik} scroll={false} /> }}
   </div>
   <div class="grid gap-6 lg:grid-cols-2" data-interactive="cenik" aria-label="Ceník">
@@ -277,7 +279,7 @@
       <p class="max-w-xl text-gray-300">Poskládejte obojí a nechte Dorovnání 50:50, ať trh ve Znojmě vyrovná za vás.</p>
     </div>
     <div class="flex flex-col gap-3 sm:flex-row sm:justify-center shrink-0">
-      <a href="#objednavka" class="{{ btn }} text-gray-900 bg-white hover:bg-gray-100 focus:ring-gray-500" data-cta="stred">Sestavit objednávku</a>
+      <a href="#objednavka" class="{{ btn }} text-gray-900 bg-white hover:bg-gray-100 focus:ring-gray-500" data-cta="stred">Sestavit poptávku</a>
       <a href="{{ bp }}sluzby/" class="{{ btn }} text-white border border-gray-600 hover:bg-gray-800 focus:ring-gray-700" data-cta="stred-sluzby">Prohlédnout služby</a>
     </div>
   </div>
@@ -298,66 +300,57 @@
       {%- for id in b.includes %}{% for s in cenik.services %}{% if s.id == id %}<a href="{{ bp }}sluzby/{{ s.id }}/" class="font-medium text-gray-900 hover:underline dark:text-white" data-bundle-link>{{ s.name }}</a>{% endif %}{% endfor %}{% if not loop.last %} + {% endif %}{% endfor %}. {{ cenik.meta.motto }}
     </p>
     <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
-      Místo {{ b.full }} Kč. Sleva {{ b.full - b.price }} Kč se v objednávce započte sama za každý pár.
+      Místo {{ b.full }} Kč. Sleva {{ b.full - b.price }} Kč se v poptávce započte sama za každý pár.
     </p>
   </div>
   {%- endfor %}
 </section>
 
-{#- References: clearly fictional, kind; a scroll-snap row, each card leads to its service. -#}
-<section id="reference" class="mb-16 lg:mb-24" aria-labelledby="reference-nadpis">
+{#- How a performance goes: the inquiry, the agreement, the act for your own stall, the bow. The
+    section keeps its anchor (#reference) for old links. -#}
+<section id="reference" class="mb-16 lg:mb-24" aria-labelledby="jak-probiha-nadpis" data-jak-probiha>
   <div class="max-w-2xl mx-auto mb-8 text-center">
-    <h2 id="reference-nadpis" class="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">Co říkají stánkaři ze Znojma</h2>
-    <p class="text-lg text-gray-500 dark:text-gray-400">Smyšlené reference smyšlených lidí. Laskavé, protože je advent.</p>
+    <h2 id="jak-probiha-nadpis" class="mb-3 text-3xl font-extrabold tracking-tight md:text-4xl">Jak probíhá vystoupení</h2>
+    <p class="text-lg text-gray-500 dark:text-gray-400">Hrajeme jen pro stánek, který si nás objednal, a jen s jeho souhlasem. Sousedé, zákazníci a kolemjdoucí nejsou terč, ale publikum.</p>
   </div>
-  {%- set quotes = [
-    ["tichy-noc", "Po Tiché noci jsem poprvé za advent slyšel vlastní myšlenky. Pak jsem si radši objednal Vánoční bordel.", "Perníkář od radnice", "fiktivní postava"],
-    ["vanocni-bordel", "Debata o veganském svařáku trvala do zavírací doby. Prodal jsem čtyřicet kelímků a nikdo nic nevyřešil.", "Svařákový stánek", "fiktivní postava"],
-    ["hraskove-primeri", "Dvě misky, dva podpisy, žádný hrášek na zemi. Diplomacie, jakou by si přála i radnice.", "Bramboráky u kašny", "fiktivní postava"],
-    ["fronta-na-prani", "Fronta na přání byla tak přesvědčivá, že se do ní postavila i moje tchyně. Koupila dva svícny.", "Svíčky a vosk", "fiktivní postava"],
-    ["jeziskuv-audit", "Diplom Ježíšek neshledal závady visí nad pokladnou. Zákazníci se mu klaní.", "Dřevěné hračky", "fiktivní postava"],
-    ["adventni-zazrak", "Zákazník věděl, co chce, a zaplatil přesně. Celý stánek plakal dojetím.", "Vánoční ozdoby", "fiktivní postava"]
+  {%- set how = [
+    ["#objednavka", "Poptávka", "Vyberete vystoupení a pošlete nezávaznou poptávku. Ceny jsou orientační, web nic nerezervuje a nic neúčtuje.", "Sestavit poptávku"],
+    ["#otazky", "Domluva", "V odpovědi domluvíme den, hodinu a místo u vašeho stánku. Pravidla trhu a jeho provozovatele platí i pro nás.", "Časté otázky"],
+    [bp ~ "sluzby/", "Vystoupení", "Herci ve vestě hrají u vašeho pultu, pro váš stánek. Nikoho netaháme do hry a skuteční zákazníci mají vždy přednost.", "Všechna vystoupení"],
+    [bp ~ "sluzby/vanocni-dvojka/", "Úklona", "Na konci se ukloníme. Na otázku „To je divadlo?“ odpovídáme pravdivě: je, a objednal si ho tenhle stánek.", "Jedna vesta, dvě strany"]
   ] -%}
-  <ul class="flex gap-6 pb-4 -mx-4 overflow-x-auto px-4 snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto [scrollbar-width:thin]" tabindex="0" aria-label="Smyšlené reference, posouvejte do stran" data-references>
-    {%- for q in quotes %}
-    {%- for s in cenik.services %}{% if s.id == q[0] %}
-    <li class="snap-center shrink-0 w-[85%] sm:w-[46%] lg:w-[31%]" data-reference="{{ s.id }}">
-      <a href="{{ bp }}sluzby/{{ s.id }}/" class="{{ card }} h-full p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md dark:bg-gray-800 dark:border-gray-700">
-        <figure class="flex flex-col justify-between h-full">
-          <blockquote class="text-lg text-gray-900 dark:text-white">„{{ q[1] }}“</blockquote>
-          <figcaption class="flex items-center gap-3 mt-6">
-            <span class="flex items-center justify-center w-10 h-10 text-sm font-bold text-white rounded-full shrink-0 {% if s.side == 'bordel' %}bg-red-600{% else %}bg-primary-600{% endif %}" aria-hidden="true">{{ q[2] | truncate(length=1, end="") }}</span>
-            <span class="text-sm">
-              <span class="block font-semibold">{{ q[2] }} <span class="font-normal text-gray-500 dark:text-gray-400">({{ q[3] }})</span></span>
-              <span class="block text-gray-500 dark:text-gray-400">o službě {{ s.name }} &rarr;</span>
-            </span>
-          </figcaption>
-        </figure>
+  <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-how>
+    {%- for h in how %}
+    <li data-how-step="{{ loop.index }}">
+      <a href="{{ h[0] }}" class="{{ card }} h-full p-6 bg-white border border-gray-200 shadow-sm hover:shadow-md dark:bg-gray-800 dark:border-gray-700">
+        <span class="flex items-center justify-center w-10 h-10 mb-4 text-sm font-bold text-white rounded-full {% if loop.index is odd %}bg-red-600{% else %}bg-primary-600{% endif %}" aria-hidden="true">{{ loop.index }}</span>
+        <span class="block mb-2 text-xl font-bold">{{ h[1] }}</span>
+        <span class="block text-gray-500 dark:text-gray-400">{{ h[2] }}</span>
+        <span class="inline-block mt-4 text-sm font-medium text-primary-700 dark:text-primary-400">{{ h[3] }} &rarr;</span>
       </a>
     </li>
-    {%- endif %}{% endfor %}
     {%- endfor %}
-  </ul>
+  </ol>
 </section>
 
 {#- Final CTA before the order: Pro "CTA with two actions". -#}
 <section class="flex flex-col items-start gap-4 p-6 mb-6 border rounded-lg sm:flex-row sm:items-center sm:justify-between bg-primary-50 border-primary-100 dark:bg-gray-800 dark:border-gray-700" data-cta-band="konec">
   <div>
-    <h2 class="text-xl font-bold">Trh čeká na vaši objednávku</h2>
+    <h2 class="text-xl font-bold">Trh čeká na vaši poptávku</h2>
     <p class="text-gray-600 dark:text-gray-400">Pod tímto řádkem se rozhoduje, kam se Znojmo nakloní.</p>
   </div>
   <div class="flex flex-col w-full gap-3 sm:w-auto sm:flex-row">
-    <a href="#objednavka" class="{{ primary }}" data-cta="konec">Přejít k objednávce</a>
+    <a href="#objednavka" class="{{ primary }}" data-cta="konec">Poptat vystoupení</a>
     <a href="{{ bp }}{{ noc.page }}/" class="{{ secondary }}" data-cta="konec-noc">{{ noc.name }} · {{ noc.price }} Kč</a>
   </div>
 </section>
 
-<section id="objednavka" class="grid gap-6 mb-10 lg:grid-cols-5" aria-label="Objednávka">
+<section id="objednavka" class="grid gap-6 mb-10 lg:grid-cols-5" aria-label="Nezávazná poptávka">
   <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm lg:col-span-2 sm:p-6 dark:bg-gray-800 dark:border-gray-700" data-interactive="kalkulace">
-    <h2 class="mb-1 text-xl font-bold">Objednávka</h2>
+    <h2 class="mb-1 text-xl font-bold">Nezávazná poptávka</h2>
     <p class="mb-4 text-sm text-gray-500 dark:text-gray-400" data-explains="kalkulace">
-      Tlačítkem + v ceníku nebo kliknutím na sloupec grafu přidáte službu. Objednávka žije v adrese,
-      takže odkaz níže otevře přesně tuto objednávku.
+      Tlačítkem + v ceníku nebo kliknutím na sloupec grafu přidáte vystoupení. Ceny jsou orientační.
+      Poptávka žije v adrese, takže odkaz níže otevře přesně tuto poptávku.
     </p>
     <table class="w-full text-sm text-left">
       <tbody id="order-lines"></tbody>
@@ -373,12 +366,12 @@
         <span id="balance-label" data-verdict="prazdne">Zatím nic. Trh čeká.</span>
         <span id="balance-share" class="text-gray-500 tabular-nums dark:text-gray-400"></span>
       </div>
-      <div class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full dark:bg-gray-700" role="img" aria-label="Poměr bordel a klid v objednávce">
+      <div class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full dark:bg-gray-700" role="img" aria-label="Poměr bordel a klid v poptávce">
         <div id="balance-bordel" class="h-3 bg-red-600 dark:bg-red-500" style="width: 50%"></div>
         <div id="balance-klid" class="h-3 bg-primary-600 dark:bg-primary-500" style="width: 50%"></div>
       </div>
       <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" data-explains="dorovnani">
-        Trh je v rovnováze, když bordel tvoří 50 % ± 5 % objednávky. Dorovnání přidá služby slabší
+        Trh je v rovnováze, když bordel tvoří 50 % ± 5 % poptávky. Dorovnání přidá služby slabší
         strany: vždy tu nejdražší, která se ještě vejde do rozdílu.
       </p>
     </div>
@@ -386,8 +379,17 @@
       <button id="order-balance" type="button" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800">Dorovnat na 50:50</button>
       <button id="order-clear" type="button" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700">Vyprázdnit</button>
     </div>
-    <label for="order-link" class="block mt-4 mb-1 text-sm font-medium">Odkaz na objednávku</label>
+    <label for="order-link" class="block mt-4 mb-1 text-sm font-medium">Odkaz na poptávku</label>
     <input id="order-link" type="text" readonly class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+    {#- The inquiry goes out by e-mail when zola.toml names a contact; until then the button
+        selects the shareable link and says the contact is coming. -#}
+    {%- set contact = config.extra.contact_email | default(value="") -%}
+    {%- if contact %}
+    <a href="mailto:{{ contact }}" data-poptat data-contact="{{ contact }}" class="inline-flex items-center justify-center w-full px-5 py-3 mt-4 text-base font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">Poptat vystoupení e-mailem</a>
+    {%- else %}
+    <button type="button" data-poptat class="inline-flex items-center justify-center w-full px-5 py-3 mt-4 text-base font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">Poptat vystoupení</button>
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400" data-kontakt-pozdeji>Kontakt doplníme. Zatím si odkaz na poptávku uložte nebo ho pošlete dál; otevře přesně tuto poptávku.</p>
+    {%- endif %}
   </div>
 
   <div id="chart-frame" class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm lg:col-span-3 sm:p-6 dark:bg-gray-800 dark:border-gray-700">
@@ -399,7 +401,7 @@
       <div class="flex gap-2" data-interactive="pretahovana">
         <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Metrika grafu">
           <button type="button" data-metric="cena" aria-pressed="true" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-s-lg hover:bg-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-primary-400">Ceník</button>
-          <button type="button" data-metric="objednavka" aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-e-lg hover:bg-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-primary-400">Objednávka</button>
+          <button type="button" data-metric="objednavka" aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-e-lg hover:bg-gray-100 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-gray-700 dark:aria-pressed:text-primary-400">Poptávka</button>
         </div>
         <button type="button" data-frame-max aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700">Maximalizovat</button>
       </div>
@@ -408,7 +410,7 @@
       aria-label="Přetahovaná: služby bordelu táhnou doleva, služby klidu doprava, po pořadí ceny."></div>
     <p class="mt-2 text-xs text-gray-500 dark:text-gray-400" data-explains="pretahovana">
       Bordel táhne doleva, klid doprava, v každém řádku služby stejného pořadí. Přepněte na
-      objednávku a uvidíte, kdo přetahovanou vyhrává. Klik na sloupec přidá službu, Escape graf obnoví.
+      poptávku a uvidíte, kdo přetahovanou vyhrává. Klik na sloupec přidá vystoupení, Escape graf obnoví.
     </p>
   </div>
 </section>
@@ -417,10 +419,11 @@
 <section id="otazky" class="max-w-screen-md mx-auto mt-16 mb-12 lg:mt-24" aria-labelledby="faq-nadpis">
   <h2 id="faq-nadpis" class="mb-6 text-3xl font-extrabold tracking-tight text-center md:text-4xl">Časté otázky ze znojemských trhů</h2>
   {%- set faq = [
-    ["Působíte opravdu na znojemských adventních trzích?", cenik.meta.name ~ " je recese: fiktivní ceník bez stánku, vesty i faktury. Na skutečných trzích ve Znojmě si žádnou službu neobjednáte, a to je možná dobře.", ""],
-    ["Jak se platí?", cenik.meta.disclaimer ~ " Objednávka nic neodesílá, žije jen v adrese stránky, kterou můžete poslat dál.", ""],
+    ["Co přesně si objednávám?", cenik.meta.name ~ " je pouliční divadelní soubor. Každé vystoupení je humorná scénka, kterou si stánkař objedná pro svůj vlastní stánek a hraje se s jeho souhlasem. Nikdy nemíří na sousední stánky, zákazníky ani kolemjdoucí.", "sluzby/"],
+    ["Nebude to obtěžovat sousedy a zákazníky?", "Ne. Hrajeme jen u stánku, který si nás objednal, v hlasitosti vánočního trhu. Nikoho netaháme do hry, nikoho neklameme a skuteční zákazníci mají vždy přednost.", ""],
+    ["Jak se platí?", cenik.meta.disclaimer ~ " Poptávka nic neodesílá sama od sebe a žije jen v adrese stránky, kterou můžete poslat dál. Termín, místo a cenu potvrdíme až v odpovědi.", ""],
     ["Co je " ~ noc.name ~ "?", noc.description, noc.page ~ "/"],
-    ["Proč vždy půl na půl?", "Bordel i klid mají stejný počet služeb a build odmítne ceník, který by tuto rovnováhu porušil. Dorovnání 50:50 pak hlídá i vaši objednávku.", ""],
+    ["Proč vždy půl na půl?", "Bordel i klid mají stejný počet služeb a build odmítne ceník, který by tuto rovnováhu porušil. Dorovnání 50:50 pak hlídá i vaši poptávku.", ""],
     ["Dá se ceník číst programem?", "Ano. Statické JSON API s OpenAPI a MCP server pro AI asistenty jsou odvozené ze stejného souboru jako tento web.", "api/"],
     ["Co je matice existence?", "Tabulka, která o každé funkci webu dokládá testy, dokumentaci, nasazení, vysvětlení, API a MCP.", "projekt/"],
     ["Jak je ten web postavený?", "Statický web ze Zoly na GitHub Pages, každý řádek kódu pokrytý testy. Stránka Jak je to postavené ukazuje nástroje, které ho stavěly, a jejich role.", "technologie/"]
@@ -443,11 +446,12 @@
   </div>
 </section>
 
-{#- Mobile CTA bar: Pro "sticky banner"; landing.mjs moves it aside over the hero and the order. -#}
+{#- Mobile CTA bar: Pro "sticky banner"; landing.mjs moves it aside over the hero, the inquiry
+    and the footer. -#}
 <div id="cta-bar" class="fixed inset-x-0 bottom-0 z-40 p-3 transition-transform bg-white border-t border-gray-200 shadow-lg lg:hidden dark:bg-gray-800 dark:border-gray-700" data-cta-bar>
   <div class="flex items-center justify-between max-w-screen-xl gap-3 mx-auto">
     <p class="text-sm text-gray-600 dark:text-gray-300"><span class="font-semibold text-gray-900 dark:text-white">{{ cenik.counts.bordel }}× {{ sides.bordel.label | lower }}, {{ cenik.counts.klid }}× {{ sides.klid.label | lower }}</span><span class="hidden min-[400px]:inline"> · 50:50</span></p>
-    <a href="#objednavka" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg shrink-0 bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900" data-cta="lista">Sestavit objednávku</a>
+    <a href="#objednavka" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg shrink-0 bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900" data-cta="lista">Poptat vystoupení</a>
   </div>
 </div>
 <div class="h-16 lg:hidden" aria-hidden="true"></div>

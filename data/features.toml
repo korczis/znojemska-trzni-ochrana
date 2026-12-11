@@ -24,7 +24,7 @@ mcp = "cenik"
 
 [[feature]]
 id = "kalkulace"
-name = "Objednávka"
+name = "Poptávka"
 tests = ["tests/unit/quote.test.mjs", "tests/e2e/order.spec.mjs"]
 gate = "test:e2e"
 page = "/#objednavka"

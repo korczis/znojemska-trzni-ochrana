@@ -269,7 +269,7 @@
       </div>
     </div>
     <p class="mt-4 text-sm font-medium text-gray-900 dark:text-white" aria-live="polite">Krok <span data-step-n>0</span> z <span data-step-total>0</span>: <span data-step-text></span></p>
-    <div data-chart-box class="w-full mt-4 h-80" role="img" aria-label="{% if kind == 'balance' %}Podíl bordelu a klidu v objednávce po každém kroku dorovnání, s pásmem rovnováhy 45 až 55 %.{% else %}Ceny služeb v aktuálním pořadí řazení, barva podle druhu.{% endif %}"></div>
+    <div data-chart-box class="w-full mt-4 h-80" role="img" aria-label="{% if kind == 'balance' %}Podíl bordelu a klidu v poptávce po každém kroku dorovnání, s pásmem rovnováhy 45 až 55 %.{% else %}Ceny služeb v aktuálním pořadí řazení, barva podle druhu.{% endif %}"></div>
     <ol class="grid gap-2 mt-4 text-sm sm:grid-cols-2" data-step-list></ol>
   </div>
 </section>
@@ -350,9 +350,9 @@
 
 <section class="p-8 mt-12 text-center rounded-lg bg-gray-900 dark:bg-gray-800" aria-label="Zpátky k nabídce">
   <p class="text-2xl font-bold text-white">Teorie stačí. Bordel, nebo klid?</p>
-  <p class="mt-2 text-gray-400">Všechno výše počítá jedna cenová logika. Vyzkoušejte ji na objednávce.</p>
+  <p class="mt-2 text-gray-400">Všechno výše počítá jedna cenová logika. Vyzkoušejte ji na poptávce.</p>
   <div class="flex flex-col justify-center gap-3 mt-6 sm:flex-row">
-    <a href="{{ bp }}#objednavka" class="{{ primary }}">Sestavit objednávku</a>
+    <a href="{{ bp }}#objednavka" class="{{ primary }}">Sestavit poptávku</a>
     <a href="{{ bp }}" class="{{ btn }} text-white border border-gray-600 hover:bg-gray-700 focus:ring-gray-700">Celý ceník</a>
   </div>
 </section>

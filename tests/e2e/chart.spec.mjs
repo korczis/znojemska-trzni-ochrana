@@ -39,7 +39,7 @@ test('the metric and the maximized frame live in the address', async ({ page }) 
   await ready(page);
   await page.locator('[data-metric="objednavka"]').click();
   await expect(page).toHaveURL(/m=objednavka/);
-  await expect(page.locator('#chart-caption')).toHaveText(/Objednávka/);
+  await expect(page.locator('#chart-caption')).toHaveText(/Poptávka/);
   const max = page.locator('[data-frame-max]');
   await max.click();
   await expect(page.locator('#chart-frame')).toHaveClass(/frame-max/);

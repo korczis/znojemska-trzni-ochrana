@@ -1,6 +1,6 @@
 +++
 title = "Dorovnání 50:50 krok za krokem: hladový algoritmus ceníku"
-description = "Jak web Znojemské tržní ochrany dorovná objednávku na 50:50: hladový výběr nejdražší služby slabší strany, která se vejde do rozdílu, interaktivně na skutečném ceníku."
+description = "Jak web Znojemské tržní ochrany dorovná poptávku na 50:50: hladový výběr nejdražší služby slabší strany, která se vejde do rozdílu, interaktivně na skutečném ceníku."
 template = "technologie.html"
 
 [extra]
@@ -8,14 +8,14 @@ poradi = 8
 blok = "dorovnani"
 +++
 
-Trh je v rovnováze, když bordel tvoří 50 % objednávky s tolerancí ± 5 %. Tlačítko
+Trh je v rovnováze, když bordel tvoří 50 % poptávky s tolerancí ± 5 %. Tlačítko
 **Dorovnat na 50:50** na [úvodní stránce](/znojemska-trzni-ochrana/#objednavka) volá funkci
 `balanceOrder` ze `static/js/quote.mjs`. Ta dělá přesně tohle:
 
 ## Jeden krok
 
-1. Spočítá součty obou stran objednávky (bez slev balíčků) a verdikt.
-2. Je-li objednávka prázdná nebo v rovnováze, končí.
+1. Spočítá součty obou stran poptávky (bez slev balíčků) a verdikt.
+2. Je-li poptávka prázdná nebo v rovnováze, končí.
 3. Lehčí strana je ta s menším součtem a rozdíl je absolutní hodnota rozdílu součtů.
 4. Ze služeb lehčí strany, seřazených podle ceny, vezme **nejdražší, která se do rozdílu
    ještě vejde**. Když se nevejde žádná, vezme nejlevnější.

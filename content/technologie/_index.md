@@ -8,7 +8,7 @@ poradi = 1
 blok = "prehled"
 +++
 
-Ceník pro znojemské adventní trhy je recese, ale web pod ním ne. Každá cena, každý test i
+Vystoupení pro znojemské adventní trhy jsou komedie, ale web pod nimi ne. Každá cena, každý test i
 každé nasazení prochází stejnými pravidly jako vážně míněné projekty. Postaraly se o to tři
 projekty téhož autora. Tahle sekce popisuje, co každý z nich dělá, a všechno, co tu
 vyjmenovává, se při buildu čte přímo z repozitáře.

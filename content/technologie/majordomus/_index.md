@@ -31,8 +31,8 @@ a rozhoduje jen podle souborů a gitu.
 6. **Generuje instrukce pro agenty.** `AGENTS.md`, `CLAUDE.md` a `GEMINI.md` vznikají
    z jedné policy. Viz [Projekce](/znojemska-trzni-ochrana/technologie/majordomus/projekce/).
 
-## Proč to web o fiktivním ceníku potřebuje
+## Proč to web pouličního divadla potřebuje
 
-Protože recese funguje jen tehdy, když je řemeslo vážné. Ceník musí být vždy půl na půl,
+Protože komedie funguje jen tehdy, když je řemeslo vážné. Ceník musí být vždy půl na půl,
 každý řádek kódu otestovaný a produkce aktuální. Majordomus je důvod, proč nikdo nemůže
 napsat „hotovo“, aniž by to platilo.

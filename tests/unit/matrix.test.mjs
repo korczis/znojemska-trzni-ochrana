@@ -156,14 +156,14 @@ test('the docs link lands on the hand-written line, never in a generated region'
   const root = tempRepo();
   const path = join(root, 'README.md');
   const readme = readFileSync(path, 'utf8');
-  const region = '<!-- generated:begin x -->\nObjednávka\n<!-- generated:end x -->\n';
-  writeFileSync(path, readme.replace('**Objednávka**', 'Objednávka').replace('\n', `\n${region}`));
+  const region = '<!-- generated:begin x -->\nPoptávka\n<!-- generated:end x -->\n';
+  writeFileSync(path, readme.replace('**Poptávka**', 'Poptávka').replace('\n', `\n${region}`));
   const kept = handWritten(readFileSync(path, 'utf8'));
   assert.equal(kept.split('\n').length, readFileSync(path, 'utf8').split('\n').length);
   const href = computeMatrix(root).features.find((f) => f.id === 'kalkulace').cells.docs.href;
   const line = Number(href.split('#L')[1]);
   const written = readFileSync(path, 'utf8').split('\n')[line - 1];
-  assert.ok(written.includes('Objednávka') && !written.startsWith('<!--'), written);
+  assert.ok(written.includes('Poptávka') && !written.startsWith('<!--'), written);
   assert.ok(line > 4, `line ${line} is past the planted region`);
 });
 

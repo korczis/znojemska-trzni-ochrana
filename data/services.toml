@@ -6,7 +6,7 @@
 [meta]
 name = "Znojemská tržní ochrana"
 motto = "Jedna vesta, dvě strany."
-disclaimer = "Fiktivní ceník. Platba pouze imaginární kartou."
+disclaimer = "Orientační ceny. Nezávazná poptávka, žádná platba na webu."
 currency = "Kč"
 
 [sides.bordel]
@@ -32,7 +32,7 @@ side = "bordel"
 kind = "klasika"
 price = 200
 unit = "stánek"
-description = "U vedlejšího stánku rozjedeme nekonečnou debatu o tom, jestli je svařák veganský."
+description = "U vašeho stánku sehrajeme nekonečnou debatu o tom, jestli je svařák veganský. Lidé se zastaví a zůstanou."
 
 [[service]]
 id = "fronta-na-prani"
@@ -42,7 +42,7 @@ side = "bordel"
 kind = "advent"
 price = 350
 unit = "15 min"
-description = "Tři komparzisté se před vaším stánkem ptají, kdo je poslední. Jeden si i něco koupí."
+description = "Tři herci v kostýmech hrají před vaším stánkem frontu a ptají se, kdo je poslední. Skutečným zákazníkům vždy uhnou."
 
 [[service]]
 id = "koleda-na-miru"
@@ -52,7 +52,7 @@ side = "bordel"
 kind = "advent"
 price = 400
 unit = "sloka"
-description = "Složíme a zazpíváme koledu o vašem zboží. Za druhou sloku platíte, i když už ji zpívá půl náměstí."
+description = "Složíme a u vašeho pultu zazpíváme koledu o vašem zboží. Za druhou sloku platíte, i když už ji zpívá půl náměstí."
 
 [[service]]
 id = "svarakovy-somelier"
@@ -62,7 +62,7 @@ side = "bordel"
 kind = "advent"
 price = 450
 unit = "degustace"
-description = "Slavnostně zhodnotíme vůni hřebíčku, pevnou strukturu a dlouhý dozvuk kelímku."
+description = "Divadelní degustace u vašeho pultu: vůně hřebíčku, pevná struktura a dlouhý dozvuk kelímku."
 
 [[service]]
 id = "mikulasska-reklamace"
@@ -72,7 +72,7 @@ side = "bordel"
 kind = "advent"
 price = 500
 unit = "výstup"
-description = "Čert přijde reklamovat uhlí. Účtenku samozřejmě sežral."
+description = "Čert přijde k vašemu stánku reklamovat uhlí. Účtenku samozřejmě sežral."
 
 [[service]]
 id = "zivy-betlem-bez-scenare"
@@ -82,7 +82,7 @@ side = "bordel"
 kind = "advent"
 price = 700
 unit = "výstup"
-description = "Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák."
+description = "Tři králové se u vašeho stánku přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák."
 
 [[service]]
 id = "rozsviceni-s-pompou"
@@ -92,7 +92,7 @@ side = "bordel"
 kind = "noc"
 price = 999
 unit = "stánek"
-description = "Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Celé náměstí tleská."
+description = "Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Diváci tleskají."
 tagline = ["Fanfáry.", "Odpočítávání.", "Stánek v plné záři."]
 subtitle = "noční prémie Znojemské tržní ochrany"
 page = "rozsviceni-s-pompou"
@@ -107,7 +107,7 @@ side = "klid"
 kind = "klasika"
 price = 300
 unit = "stánek"
-description = "Hovorného hosta převezmeme. Od té chvíle je hrášek v salátu náš problém."
+description = "Vašemu povídavému hostovi nabídneme posluchače z povolání. Od té chvíle je hrášek v salátu náš problém."
 
 [[service]]
 id = "ticha-noc"
@@ -117,7 +117,7 @@ side = "klid"
 kind = "advent"
 price = 650
 unit = "vystoupení"
-description = "Sbor nastoupí, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší."
+description = "Sbor nastoupí u vašeho stánku, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší."
 
 [[service]]
 id = "jeziskuv-audit"
@@ -127,7 +127,7 @@ side = "klid"
 kind = "advent"
 price = 550
 unit = "stánek"
-description = "Přijdeme s deskami, třikrát vážně přikývneme a vystavíme diplom „Ježíšek neshledal závady“."
+description = "Herec s deskami třikrát vážně přikývne a vystaví divadelní diplom „Ježíšek neshledal závady“."
 
 [[service]]
 id = "adventni-zazrak"
@@ -137,7 +137,7 @@ side = "klid"
 kind = "advent"
 price = 750
 unit = "zázrak"
-description = "Zákazník ví, co chce, zaplatí přesně a poděkuje. Celý stánek je svědkem."
+description = "Herec u vašeho pultu sehraje zákazníka, který ví, co chce, zaplatí přesně a poděkuje. Celý stánek je svědkem."
 
 [[service]]
 id = "hraskove-primeri"
@@ -147,7 +147,7 @@ side = "klid"
 kind = "advent"
 price = 390
 unit = "spor"
-description = "Přineseme dvě misky. Jednu s hráškem, druhou bez. Obě strany podepíšou, že snědly svoji."
+description = "Mírová ceremonie se dvěma miskami, jednou s hráškem a druhou bez. Ochotní hosté podepíšou, že snědli svoji."
 
 [[service]]
 id = "koledova-karantena"
@@ -157,7 +157,7 @@ side = "klid"
 kind = "advent"
 price = 490
 unit = "refrén"
-description = "Když se u vás rozjede čtvrtá sloka, odvedeme zpěváky na čaj a necháme je tam dozpívat."
+description = "Koleda u vašeho stánku, která s každým refrénem ztichne, až skončí šepotem, úklonou a čajem."
 
 [[service]]
 id = "pauza-na-svarak"
@@ -167,7 +167,7 @@ side = "klid"
 kind = "advent"
 price = 250
 unit = "10 min"
-description = "Pohlídáme ceduli „Hned jsem zpátky“ a každému vysvětlíme, že hned je vánoční jednotka času."
+description = "Máte pauzu a herec u vaší cedule „Hned jsem zpátky“ hraje výklad, že hned je vánoční jednotka času."
 
 [[bundle]]
 id = "vanocni-dvojka"

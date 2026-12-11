@@ -8,7 +8,7 @@ import { servicePages } from '../scripts/pages.mjs';
 
 const orderSchema = {
   type: 'object',
-  description: 'Objednávka: id služby -> počet jednotek, např. {"vanocni-bordel": 2}',
+  description: 'Poptávka: id vystoupení -> počet jednotek, např. {"vanocni-bordel": 2}',
   additionalProperties: { type: 'integer', minimum: 1 },
 };
 
@@ -22,7 +22,8 @@ function validOrder(cenik, order) {
 export const TOOLS = [
   {
     name: 'cenik',
-    description: 'Ceník Znojemské tržní ochrany (fiktivní): bordel a klid, balíčky, počty.',
+    description:
+      'Orientační ceník pouličního divadla Znojemské tržní ochrany: bordel a klid, balíčky, počty.',
     inputSchema: {
       type: 'object',
       properties: { side: { enum: ['bordel', 'klid'], description: 'Jen jedna strana' } },
@@ -34,7 +35,7 @@ export const TOOLS = [
   },
   {
     name: 'kalkulace',
-    description: 'Spočítá objednávku: řádky, slevy balíčků, celkem a poměr bordel/klid.',
+    description: 'Spočítá nezávaznou poptávku: řádky, slevy balíčků, celkem a poměr bordel/klid.',
     inputSchema: { type: 'object', properties: { order: orderSchema }, required: ['order'] },
     run: (args, root) => {
       const cenik = loadCenik(root);
@@ -43,7 +44,7 @@ export const TOOLS = [
   },
   {
     name: 'dorovnat',
-    description: 'Doplní objednávku službami slabší strany, až je trh v rovnováze 50:50.',
+    description: 'Doplní poptávku vystoupeními slabší strany, až je trh v rovnováze 50:50.',
     inputSchema: { type: 'object', properties: { order: orderSchema }, required: ['order'] },
     run: (args, root) => {
       const cenik = loadCenik(root);
@@ -99,7 +100,7 @@ export const TOOLS = [
     name: 'technologie',
     description:
       'Majordomus, Algoglyph a Prismatic: jejich role ve webu. Pravidla .ai/ (hledání dotazem), ' +
-      'brány, hooky, desky Algoglyphu a algoritmy webu krok za krokem nad objednávkou.',
+      'brány, hooky, desky Algoglyphu a algoritmy webu krok za krokem nad poptávkou.',
     inputSchema: {
       type: 'object',
       properties: {

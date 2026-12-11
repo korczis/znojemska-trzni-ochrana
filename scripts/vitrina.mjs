@@ -229,12 +229,12 @@ export function flows(ctx) {
   const out = [
     {
       id: 'objednavka',
-      name: 'Objednávka',
+      name: 'Poptávka',
       steps: [
         ['Vyber stranu', 'Bordel, nebo klid: dva sloupce jednoho ceníku.', '/#cenik'],
         [
           'Přidej službu',
-          `${first.name} míří do objednávky.`,
+          `${first.name} míří do poptávky.`,
           `/${q({ o: formatOrder(order) })}#objednavka`,
         ],
         [
@@ -244,7 +244,7 @@ export function flows(ctx) {
         ],
         [
           'Pošli odkaz',
-          'Objednávka žije v adrese, odkaz ji otevře celou.',
+          'Poptávka žije v adrese, odkaz ji otevře celou.',
           `/${q({ o: balanced })}#order-link`,
         ],
       ],
@@ -278,8 +278,8 @@ export function flows(ctx) {
         ['Projdi služby', 'Rozcestník všech služeb obou stran.', '/sluzby/'],
         ['Přečti a spočítej', `${s.name}: celý příběh a kalkulačka.`, `/sluzby/${s.id}/`],
         [
-          'Objednej',
-          'Služba v objednávce na úvodní stránce.',
+          'Poptej',
+          'Vystoupení v nezávazné poptávce na úvodní stránce.',
           `/${q({ o: `${s.id}:2` })}#objednavka`,
         ],
       ],

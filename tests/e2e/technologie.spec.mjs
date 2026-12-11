@@ -162,7 +162,7 @@ test('the balance stepper ends at the order balanceOrder gives', async ({ page, 
   const { id, qty, steps } = t.algoglyph.start;
   await page.goto('technologie/algoglyph/dorovnani-50-50/');
   await expect(stepper.locator('[data-step-total]')).toHaveText(String(steps));
-  await expect(stepper.locator('[data-step-text]')).toContainText('Výchozí objednávka');
+  await expect(stepper.locator('[data-step-text]')).toContainText('Výchozí poptávka');
   await stepper.locator('[data-step-play]').click();
   await expect(stepper.locator('[data-step-play]')).toHaveAttribute('aria-pressed', 'true');
   await expectFinal({ [id]: qty });
