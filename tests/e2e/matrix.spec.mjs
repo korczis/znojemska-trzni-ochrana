@@ -121,6 +121,11 @@ test('state and column filters push history, back and forward restore them', asy
   await expectState(page, matrix, { stav: 'na', sloupec: withReason });
   await page.locator('[data-filter-stav="vse"]').click();
   await expectState(page, matrix, { sloupec: withReason });
+  // Clicking the active button again adds no history entry.
+  const length = await page.evaluate(() => window.history.length);
+  await page.locator('[data-filter-stav="vse"]').click();
+  await page.locator('[data-filter-stav="vse"]').click();
+  expect(await page.evaluate(() => window.history.length)).toBe(length);
 });
 
 test('a deep link restores the filters; unknown values fall back to all', async ({

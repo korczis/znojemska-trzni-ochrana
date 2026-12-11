@@ -63,7 +63,7 @@ test('every kind of gap is found and refused', () => {
 });
 
 test('helpers read what a person wrote and where a page renders', () => {
-  assert.equal(handWritten('a<!-- generated:begin x -->\nb\n<!-- generated:end x -->c'), 'ac');
+  assert.equal(handWritten('a<!-- generated:begin x -->\nb\n<!-- generated:end x -->c'), 'a\n\nc');
   assert.equal(pageSources(ROOT, '/#cenik').template, 'templates/index.html');
   assert.equal(pageSources(ROOT, '/api/').template, 'templates/api.html');
   assert.equal(pageSources(ROOT, '/nic/').content, '');
@@ -128,10 +128,26 @@ test('a gap links to the feature record; an attribute in the content file links 
   const line = lines.findIndex((l) => l.includes('data-explains="matice"')) + 1;
   assert.equal(row('matice').explained.href, `${link.blob('content/projekt.md')}#L${line}`);
   assert.equal(row('dorovnani').docs.href, link.blob('README.md', 'Dorovnání 50:50'));
+  assert.equal(link.at('README.md', 0), link.blob('README.md'));
   const record = link.blob('data/features.toml', 'id = "zapal-stanek"');
   assert.equal(row('zapal-stanek').tests.ok, false);
   assert.equal(row('zapal-stanek').tests.href, record);
   assert.equal(row('zapal-stanek').deployed.href, record);
   assert.equal(link.blob('nic.txt'), link.blob('nic.txt', 'nic'));
   assert.equal(link.site('/api/'), `${readToml(root, 'zola.toml').extra.site_root}/api/`);
+});
+
+test('the docs link lands on the hand-written line, never in a generated region', () => {
+  const root = tempRepo();
+  const path = join(root, 'README.md');
+  const readme = readFileSync(path, 'utf8');
+  const region = '<!-- generated:begin x -->\nObjednávka\n<!-- generated:end x -->\n';
+  writeFileSync(path, readme.replace('**Objednávka**', 'Objednávka').replace('\n', `\n${region}`));
+  const kept = handWritten(readFileSync(path, 'utf8'));
+  assert.equal(kept.split('\n').length, readFileSync(path, 'utf8').split('\n').length);
+  const href = computeMatrix(root).features.find((f) => f.id === 'kalkulace').cells.docs.href;
+  const line = Number(href.split('#L')[1]);
+  const written = readFileSync(path, 'utf8').split('\n')[line - 1];
+  assert.ok(written.includes('Objednávka') && !written.startsWith('<!--'), written);
+  assert.ok(line > 4, `line ${line} is past the planted region`);
 });

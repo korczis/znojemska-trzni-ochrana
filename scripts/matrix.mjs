@@ -38,19 +38,21 @@ export function lineOf(text, needle, from = 1) {
 // Where evidence lives: a file on GitHub (at a line when there is one), a path of the site.
 export function linker(root) {
   const { repo, site_root: site } = readToml(root, 'zola.toml').extra;
-  const blob = (file, needle, from) => {
-    const line = needle ? lineOf(read(root, file), needle, from) : 0;
-    return `${repo}/blob/main/${file}${line ? `#L${line}` : ''}`;
-  };
-  return { blob, site: (path) => `${site}${path}` };
+  const at = (file, line) => `${repo}/blob/main/${file}${line ? `#L${line}` : ''}`;
+  const blob = (file, needle, from) =>
+    at(file, needle ? lineOf(read(root, file), needle, from) : 0);
+  return { at, blob, site: (path) => `${site}${path}` };
 }
 
 // One mark per cell: evidence, not applicable (with a reason), or a gap.
 export const mark = (cell) => (cell.ok ? (cell.na ? '·' : '✓') : '✗');
 
-// The README outside its generated regions: what a person wrote.
+// The README outside its generated regions: what a person wrote. A region becomes as many empty
+// lines as it had, so a line found here is the same line in the file.
 export function handWritten(markdown) {
-  return markdown.replace(/<!-- generated:begin (\S+) -->[\s\S]*?<!-- generated:end \1 -->/g, '');
+  return markdown.replace(/<!-- generated:begin (\S+) -->[\s\S]*?<!-- generated:end \1 -->/g, (m) =>
+    m.replace(/[^\n]/g, ''),
+  );
 }
 
 // The content file of a page path and the template it renders with.
@@ -133,7 +135,10 @@ export function computeMatrix(root) {
     };
     const hrefs = {
       tests: link.blob(tagged[0] ?? 'data/features.toml'),
-      docs: link.blob('README.md', readme.includes(`**${f.name}**`) ? `**${f.name}**` : f.name),
+      docs: link.at(
+        'README.md',
+        lineOf(readme, readme.includes(`**${f.name}**`) ? `**${f.name}**` : f.name),
+      ),
       enforced: link.blob('scripts/verify.sh', `yarn -s ${f.gate}`),
       visible: link.site(f.page),
       deployed: link.blob(e2e[0] ?? 'data/features.toml'),

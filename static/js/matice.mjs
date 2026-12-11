@@ -66,7 +66,9 @@ function initMatrix(root) {
     apply();
     const query = queryOf(state);
     const url = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
-    window.history[push ? 'pushState' : 'replaceState'](null, '', url);
+    // A control that changes nothing (the active button clicked again) adds no history entry.
+    const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    window.history[push && url !== here ? 'pushState' : 'replaceState'](null, '', url);
   };
 
   input.addEventListener('input', () => commit({ q: input.value }, false));
