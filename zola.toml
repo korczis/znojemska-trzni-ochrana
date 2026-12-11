@@ -1,6 +1,6 @@
 base_url = "https://korczis.github.io/znojemska-trzni-ochrana/"
 title = "Znojemská tržní ochrana"
-description = "Fiktivní ceník adventních služeb Znojemské tržní ochrany: bordel, nebo klid. Platba pouze imaginární kartou."
+description = "Znojemská tržní ochrana: originální zážitkové a eventové služby pro adventní trhy. Bordel, nebo klid. Výběr služeb a nezávazná poptávka."
 default_language = "cs"
 compile_sass = false
 build_search_index = false
