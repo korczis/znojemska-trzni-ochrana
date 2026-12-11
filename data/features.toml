@@ -15,7 +15,7 @@
 [[feature]]
 id = "cenik"
 name = "Ceník bordel a klid"
-tests = ["tests/unit/data.test.mjs", "tests/e2e/landing.spec.mjs"]
+tests = ["tests/unit/data.test.mjs", "tests/e2e/landing.spec.mjs", "tests/e2e/home.spec.mjs"]
 gate = "test:unit"
 page = "/#cenik"
 interactive = true

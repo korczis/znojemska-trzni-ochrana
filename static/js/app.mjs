@@ -65,18 +65,45 @@ function renderOrder() {
   $('order-link').value = window.location.href;
 }
 
+// The page's chart is richer than the README figure built from the same option: a bar in
+// focus dims the rest, and the tooltip (enterable, so its link can be clicked) leads to the
+// service's own page.
+const byId = new Map(cenik.services.map((s) => [s.id, s]));
+function enrich(option) {
+  return {
+    ...option,
+    tooltip: {
+      trigger: 'item',
+      enterable: true,
+      confine: true,
+      formatter: (p) => {
+        const s = byId.get(p.data.id);
+        if (!s) return '';
+        return `<strong>${esc(s.name)}</strong><br>${formatKc(Math.abs(p.value))}<br><a href="sluzby/${esc(s.id)}/" data-tooltip-link class="underline">Detail služby &rarr;</a>`;
+      },
+    },
+    series: option.series.map((serie) => ({
+      ...serie,
+      emphasis: { focus: 'self', label: { fontWeight: 'bold' } },
+      blur: { itemStyle: { opacity: 0.25 } },
+    })),
+  };
+}
+
 function renderChart() {
   for (const el of document.querySelectorAll('[data-metric]')) {
     el.setAttribute('aria-pressed', String(el.dataset.metric === state.metric));
   }
   $('chart-caption').textContent = METRICS[state.metric];
   state.chart?.setOption(
-    chartOption({
-      cenik,
-      order: state.order,
-      metric: state.metric,
-      theme: isDark() ? 'dark' : 'light',
-    }),
+    enrich(
+      chartOption({
+        cenik,
+        order: state.order,
+        metric: state.metric,
+        theme: isDark() ? 'dark' : 'light',
+      }),
+    ),
     { notMerge: true },
   );
 }

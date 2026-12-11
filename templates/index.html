@@ -192,11 +192,12 @@
     </li>
     <li><a href="#objednavka" class="{{ light }}" data-tile="objednavka"><span class="block text-lg font-bold">Objednávka</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Tlačítkem + nebo klikem na graf. Žije v adrese, jde poslat dál.</span></a></li>
     <li><a href="#objednavka" class="{{ light }}" data-tile="dorovnani"><span class="block text-lg font-bold">Dorovnání 50:50</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Jedno tlačítko vyrovná trh službami slabší strany.</span></a></li>
-    <li><a href="{{ bp }}{{ noc.page }}/" class="{{ tile }} text-white bg-gray-900 border-gray-700 dark:bg-black" data-tile="zapal-stanek"><span class="block text-xs font-semibold tracking-widest text-yellow-300 uppercase">{{ cenik.labels.kinds[noc.kind] }}</span><span class="block mt-1 text-lg font-bold">{{ noc.name }}</span><span class="block mt-1 text-sm text-gray-300">{{ noc.tagline | join(sep=" ") }}</span></a></li>
+    <li><a href="{{ bp }}{{ noc.page }}/" class="{{ tile }} text-white bg-gray-900 border-gray-700 dark:bg-black" data-tile="premium"><span class="block text-xs font-semibold tracking-widest text-yellow-300 uppercase">{{ cenik.labels.kinds[noc.kind] }}</span><span class="block mt-1 text-lg font-bold">{{ noc.name }}</span><span class="block mt-1 text-sm text-gray-300">{{ noc.tagline | join(sep=" ") }}</span></a></li>
     <li><a href="{{ bp }}api/" class="{{ light }}" data-tile="api"><span class="block text-lg font-bold">API a MCP</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Statické JSON s OpenAPI a MCP server pro AI asistenty.</span></a></li>
     <li class="sm:col-span-2"><a href="#pretahovana" class="{{ light }} flex flex-col justify-between @lg:flex-row @lg:items-center gap-4" data-tile="pretahovana"><span><span class="block text-lg font-bold">Přetahovaná</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Graf, kde bordel táhne doleva a klid doprava. Klik na sloupec přidá službu.</span></span><span class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full @lg:w-48 shrink-0 dark:bg-gray-700" aria-hidden="true"><span class="h-3 bg-red-600 tah dark:bg-red-500"></span><span class="flex-1 h-3 bg-primary-600 dark:bg-primary-500"></span></span></a></li>
     <li><a href="{{ bp }}projekt/" class="{{ light }}" data-tile="matice"><span class="block text-lg font-bold">Matice existence</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Každá funkce s důkazem: testy, dokumentace, nasazení, API.</span></a></li>
     <li><a href="{{ bp }}vitrina/" class="{{ light }}" data-tile="vitrina"><span class="block text-lg font-bold">Výkladní skříň</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Všechny služby jako vystavené zboží za sklem.</span></a></li>
+    <li class="sm:col-span-2 lg:col-span-4"><a href="{{ bp }}technologie/" class="{{ light }} flex flex-col gap-2 @2xl:flex-row @2xl:items-center @2xl:justify-between" data-tile="technologie"><span><span class="block text-lg font-bold">Jak je to postavené</span><span class="block mt-1 text-sm text-gray-500 dark:text-gray-400">Nástroje, které tenhle web stavěly, testovaly a nasadily, a role každého z nich.</span></span><span class="text-sm font-medium text-primary-700 dark:text-primary-400">Technologie &rarr;</span></a></li>
   </ul>
 </section>
 
@@ -418,10 +419,11 @@
   {%- set faq = [
     ["Působíte opravdu na znojemských adventních trzích?", cenik.meta.name ~ " je recese: fiktivní ceník bez stánku, vesty i faktury. Na skutečných trzích ve Znojmě si žádnou službu neobjednáte, a to je možná dobře.", ""],
     ["Jak se platí?", cenik.meta.disclaimer ~ " Objednávka nic neodesílá, žije jen v adrese stránky, kterou můžete poslat dál.", ""],
-    ["Zapálíte opravdu stánek?", "Ne. " ~ noc.tagline | join(sep=" "), noc.page ~ "/"],
+    ["Co je " ~ noc.name ~ "?", noc.description, noc.page ~ "/"],
     ["Proč vždy půl na půl?", "Bordel i klid mají stejný počet služeb a build odmítne ceník, který by tuto rovnováhu porušil. Dorovnání 50:50 pak hlídá i vaši objednávku.", ""],
     ["Dá se ceník číst programem?", "Ano. Statické JSON API s OpenAPI a MCP server pro AI asistenty jsou odvozené ze stejného souboru jako tento web.", "api/"],
-    ["Co je matice existence?", "Tabulka, která o každé funkci webu dokládá testy, dokumentaci, nasazení, vysvětlení, API a MCP.", "projekt/"]
+    ["Co je matice existence?", "Tabulka, která o každé funkci webu dokládá testy, dokumentaci, nasazení, vysvětlení, API a MCP.", "projekt/"],
+    ["Jak je ten web postavený?", "Statický web ze Zoly na GitHub Pages, každý řádek kódu pokrytý testy. Stránka Jak je to postavené ukazuje nástroje, které ho stavěly, a jejich role.", "technologie/"]
   ] -%}
   <div id="faq" data-accordion="collapse" data-active-classes="text-gray-900 dark:text-white" data-inactive-classes="text-gray-500 dark:text-gray-400">
     {%- for q in faq %}

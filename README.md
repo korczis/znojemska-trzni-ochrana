@@ -11,6 +11,13 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 
 ## Co web umí
 
+- **Úvodní stránka jako produktová**: zrcadlený hero (bordel vlevo, klid vpravo, linorytová
+  vesta na švu), přepínač strany v adrese (`?strana=bordel`), animovaná přetahovaná 50:50,
+  „Jak to funguje“ ve třech krocích, bento dlaždice všech funkcí, prohlídka služeb (karusel
+  s ilustracemi, šipky, tečky, přejetí prstem, autoplay jen bez omezeného pohybu), smyšlené
+  reference, CTA v heroi, uprostřed a před objednávkou, lišta s CTA na mobilu, sticky
+  podnavigace se scroll spy na desktopu, FAQ a JSON-LD (organizace a nabídka služeb).
+  Všechno je proklikávací: název, cena, strana i druh služby vedou na její stránku.
 - **Ceník bordel a klid**: obě strany ze stejného souboru `data/services.toml`, stejný počet
   služeb na každé straně (build odmítne ceník, který není 50:50), pořadí odvozené: klasika,
   adventní speciály podle ceny, noční prémie nakonec.
