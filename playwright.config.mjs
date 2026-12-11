@@ -1,8 +1,15 @@
 // e2e in a real Chromium. Locally and in CI against the built public/, served under the site's
 // path (the very bytes that deploy); in Verify production against BASE_URL.
+import { createHash } from 'node:crypto';
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 4317;
+// One port per checkout, so linked worktrees can run their suites at the same time (a fixed port
+// made the second one fail with "already used"); E2E_PORT overrides it.
+const seed = createHash('sha1')
+  .update(import.meta.dirname)
+  .digest()
+  .readUInt16BE(0);
+const PORT = Number(process.env.E2E_PORT) || 4317 + (seed % 1000);
 const LOCAL = `http://127.0.0.1:${PORT}/znojemska-trzni-ochrana/`;
 const baseURL = process.env.BASE_URL || LOCAL;
 
