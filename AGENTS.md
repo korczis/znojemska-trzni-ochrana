@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Znojemská tržní ochrana: a fictional Advent price list (bordel / klid, 50:50) as a Zola site on
+Znojemská tržní ochrana: a catalogue of proposed Advent event and performance services (bordel / klid, 50:50) as a Zola site on
 GitHub Pages, with a static JSON API, a stdio MCP server and an existence matrix. Public repo.
 
 The project's rules live in `.ai/repo/rules/project/`, not here (with the vendored baseline
