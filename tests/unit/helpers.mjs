@@ -16,6 +16,9 @@ const KEEP = [
   'tests',
   'docs',
   'README.md',
+  'AGENTS.md',
+  '.ai/repo',
+  '.githooks',
   'package.json',
   'zola.toml',
 ];

@@ -43,7 +43,7 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
   assert.deepEqual(by[2].result, {});
   assert.deepEqual(
     by[3].result.tools.map((t) => t.name),
-    ['cenik', 'kalkulace', 'dorovnat', 'matice'],
+    ['cenik', 'kalkulace', 'dorovnat', 'matice', 'technologie'],
   );
   assert.equal(by[4].result.structuredContent.counts.bordel, 7);
   assert.equal(by[5].result.structuredContent.services.length, 7);

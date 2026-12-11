@@ -13,7 +13,7 @@ test('prebuild derives the API, the vendored scripts and the revision', () => {
   const sha = 'a'.repeat(40);
   const { code, out } = run('scripts/prebuild.mjs', ['--root', root], { env: { GITHUB_SHA: sha } });
   assert.equal(code, 0, out);
-  assert.match(out, /14 services, 7 features, 0 gaps/);
+  assert.match(out, /14 services, 8 features, 0 gaps/);
   assert.equal(readFileSync(join(root, 'static/revision.txt'), 'utf8'), `${sha}\n`);
   const cenik = json(root, 'static/api/v1/cenik.json');
   const api = json(root, 'static/api/openapi.json');
@@ -24,7 +24,7 @@ test('prebuild derives the API, the vendored scripts and the revision', () => {
   assert.equal(cenik.counts.total, 14);
   assert.deepEqual(
     json(root, 'static/api/v1/mcp-tools.json').tools.map((t) => t.name),
-    ['cenik', 'kalkulace', 'dorovnat', 'matice'],
+    ['cenik', 'kalkulace', 'dorovnat', 'matice', 'technologie'],
   );
   assert.ok(readFileSync(join(root, 'static/js/vendor/echarts.min.js')).length > 100000);
 });

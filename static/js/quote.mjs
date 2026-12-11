@@ -7,11 +7,14 @@ export const MAX_QTY = 99;
 export const TOLERANCE = 0.05;
 const KIND_RANK = { klasika: 0, advent: 1, noc: 2 };
 
+// The derived order: kind (classic, advent, night), then price, then id. Shown step by step on
+// /technologie/algoglyph/razeni-ceniku/.
+export function compareServices(a, b) {
+  return KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.price - b.price || a.id.localeCompare(b.id);
+}
+
 export function sortServices(list) {
-  return [...list].sort(
-    (a, b) =>
-      KIND_RANK[a.kind] - KIND_RANK[b.kind] || a.price - b.price || a.id.localeCompare(b.id),
-  );
+  return [...list].sort(compareServices);
 }
 
 export function formatKc(amount) {
@@ -97,8 +100,9 @@ export function quote(cenik, order) {
 }
 
 // Adds services of the lighter side until the order is in balance: each step takes the most
-// expensive service that still fits the gap, or the cheapest one when none fits.
-export function balanceOrder(cenik, order) {
+// expensive service that still fits the gap, or the cheapest one when none fits. onStep, when
+// given, hears every step (/technologie/algoglyph/dorovnani-50-50/ draws them).
+export function balanceOrder(cenik, order, onStep = () => {}) {
   let next = { ...order };
   const settled = (q) => q.verdict.key === 'prazdne' || q.verdict.key === 'rovnovaha';
   for (let step = 0, q = quote(cenik, next); step < 200 && !settled(q); step += 1) {
@@ -109,6 +113,15 @@ export function balanceOrder(cenik, order) {
     const fit = pool.filter((s) => s.price <= gap).pop() ?? pool[0];
     next = setQty(next, fit.id, (next[fit.id] ?? 0) + 1);
     q = quote(cenik, next);
+    onStep({
+      step: step + 1,
+      light,
+      gap,
+      fits: fit.price <= gap,
+      pick: fit,
+      order: next,
+      quote: q,
+    });
   }
   return next;
 }

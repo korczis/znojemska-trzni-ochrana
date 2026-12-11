@@ -2,6 +2,7 @@
 // Everything Zola copies from static/ that is derived, never committed:
 //   static/js/vendor/   flowbite.min.js and echarts.min.js from node_modules (locked versions)
 //   static/api/v1/cenik.json, static/api/v1/matrix.json, static/api/openapi.json
+//   static/api/v1/technologie.json  the /technologie/ section (scripts/technologie.mjs)
 //   static/revision.txt the commit this build is of (GITHUB_SHA in CI, else git HEAD)
 // usage: node scripts/prebuild.mjs [--root <dir>]
 import { execFileSync } from 'node:child_process';
@@ -9,6 +10,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { argRoot, loadCenik, openapi, readToml } from './lib.mjs';
 import { computeMatrix } from './matrix.mjs';
+import { buildTechnologie } from './technologie.mjs';
 import { TOOLS } from '../mcp/tools.mjs';
 
 const VENDOR = {
@@ -39,6 +41,7 @@ const tools = TOOLS.map(({ name, description, inputSchema }) => ({
   inputSchema,
 }));
 write(root, 'static/api/v1/mcp-tools.json', { server: 'node mcp/server.mjs', tools });
+write(root, 'static/api/v1/technologie.json', buildTechnologie(root));
 const matrix = computeMatrix(root);
 write(root, 'static/api/v1/matrix.json', matrix);
 const sha =
