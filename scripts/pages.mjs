@@ -317,11 +317,19 @@ export function serviceIndex(cenik, baseUrl, pages) {
 const DEFAULT_ALT = 'Linoryt: stánek na trhu a vesta, jedna strana červená, druhá modrá';
 const INDEX_ALT = 'Linoryt: kelímek svařáku, vesta dvou stran a betlémská hvězda';
 
+// The body of a written text: without its front matter (TOML or YAML) and without its own
+// h1, since the page has one already; its h2 and h3 make the table of contents.
+export const textBody = (text) =>
+  text
+    .replace(/^(\+\+\+|---)\n[\s\S]*?\n\1\n/, '')
+    .replace(/^\s*# .*\n/, '')
+    .trim();
+
 // The long text of a page (data/texty/<id>.md) when one is written, else a short body derived
 // from the price list, so that every page has headings (and a table of contents).
 export function body(root, cenik, page) {
   const file = join(root, 'data/texty', `${page.id}.md`);
-  if (existsSync(file)) return readFileSync(file, 'utf8').trim();
+  if (existsSync(file)) return textBody(readFileSync(file, 'utf8'));
   return [
     `## Co je v ceně`,
     '',
@@ -370,7 +378,7 @@ export function contentFiles(root, cenik, pages, index) {
         title: g.title,
         description: g.description,
         template: 'sluzby.html',
-        extra: { group: g.key, family: g.family },
+        extra: { group: g.key, family: g.family, label: g.label },
       }),
     })),
   ];

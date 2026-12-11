@@ -22,8 +22,17 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 - **Rozsvícení s pompou**: noční prémie za 999 Kč (fanfáry, odpočítávání, stánek v plné záři)
   s vlastním linorytovým letákem k tisku; řetěz na letáku jde rozsvítit (`?svit=1`). Stará adresa
   `/zapal-stanek/` přesměruje.
-- **JSON API a MCP**: statické JSON s OpenAPI na Pages a stdio MCP server s nástroji `cenik`,
-  `kalkulace`, `dorovnat` a `matice`.
+- **Stránky služeb**: každá služba a balíček má vlastní stránku `/sluzby/<id>/` (rejstřík
+  [/sluzby/](https://korczis.github.io/znojemska-trzni-ochrana/sluzby/), skupiny podle strany
+  `/sluzby/bordel/`, `/sluzby/klid/`, `/sluzby/balicky/` a podle druhu `/sluzby/druh/<druh>/`).
+  Stránku generuje prebuild z ceníku (`scripts/pages.mjs`): linorytová ilustrace z knihovny
+  motivů (`motifs` v `data/services.toml`, `scripts/illustrate.mjs`), sociální karta 1200x630
+  PNG vykreslená při buildu (resvg), JSON-LD Service s nabídkou v Kč, Organization
+  a BreadcrumbList, protějšek z druhé strany zrcadlově vedle sebe, žebříček cen (ECharts),
+  kalkulačka přes `quote.mjs`, záložky, FAQ, obsah textu a objednávka `?o=<id>:<n>`.
+  Rejstřík jde hledat (`/sluzby/?q=svarak`).
+- **JSON API a MCP**: statické JSON s OpenAPI na Pages (včetně `/api/v1/sluzby/<id>.json`)
+  a stdio MCP server s nástroji `cenik`, `kalkulace`, `dorovnat`, `matice` a `sluzba`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
   vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
   důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
@@ -123,6 +132,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Rozsvícení s pompou | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | JSON API a MCP | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
 | Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Stránky služeb | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->

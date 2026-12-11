@@ -37,13 +37,15 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
     { jsonrpc: '2.0', id: 11, method: 'resources/list' },
     'not json',
     { jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'dorovnat' } },
+    call(13, 'sluzba', { id: 'svaty-klid' }),
+    call(14, 'sluzba', { id: 'neznama' }),
   ]);
   const by = Object.fromEntries(answers.map((a) => [a.id, a]));
   assert.equal(by[1].result.serverInfo.name, 'znojemska-trzni-ochrana');
   assert.deepEqual(by[2].result, {});
   assert.deepEqual(
     by[3].result.tools.map((t) => t.name),
-    ['cenik', 'kalkulace', 'dorovnat', 'matice'],
+    ['cenik', 'kalkulace', 'dorovnat', 'matice', 'sluzba'],
   );
   assert.equal(by[4].result.structuredContent.counts.bordel, 7);
   assert.equal(by[5].result.structuredContent.services.length, 7);
@@ -56,5 +58,7 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
   assert.equal(by[11].error.code, -32601);
   assert.equal(by[null].error.code, -32700);
   assert.equal(by[12].result.structuredContent.query, '');
-  assert.equal(answers.length, 13, 'the notification and the blank line get no answer');
+  assert.equal(by[13].result.structuredContent.counterpart.id, 'vanocni-bordel');
+  assert.match(by[14].result.content[0].text, /neznámá služba: neznama/);
+  assert.equal(answers.length, 15, 'the notification and the blank line get no answer');
 });

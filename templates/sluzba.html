@@ -1,0 +1,385 @@
+{% extends "base.html" %}
+{#- One service (or bundle) page, rendered from /api/v1/sluzby/<id>.json (scripts/pages.mjs).
+    Mobile first; a bordel page mirrors its klid counterpart (illustration left for bordel, right
+    for klid). Blocks adapted from Flowbite Pro: breadcrumb, hero, bento/feature cards, tabs,
+    accordion, CTA sections, carousel, pagination. -#}
+
+{% block vars %}
+{%- set d = load_data(path="static/api/v1/sluzby/" ~ page.extra.id ~ ".json") -%}
+{%- set og_type = "product" -%}
+{%- set og_image = d.og -%}
+{%- set og_image_alt = d.alt -%}
+{% endblock vars %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block head %}
+{%- set d = load_data(path="static/api/v1/sluzby/" ~ page.extra.id ~ ".json") -%}
+<meta property="product:price:amount" content="{{ d.price }}">
+<meta property="product:price:currency" content="CZK">
+<script type="application/ld+json">{{ d.jsonld | safe }}</script>
+{% endblock head %}
+
+{% block content %}
+{%- set d = load_data(path="static/api/v1/sluzby/" ~ page.extra.id ~ ".json") -%}
+{%- set cenik = load_data(path="static/api/v1/cenik.json") -%}
+{%- set bp = config.extra.base_path -%}
+{%- set order_href = bp ~ "?o=" ~ d.orderQuery ~ "#objednavka" -%}
+{%- if d.side == "bordel" -%}
+{%- set btn = "bg-red-700 hover:bg-red-800 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900" -%}
+{%- set tone = "text-red-700 dark:text-red-400" -%}
+{%- set band = "from-red-700 to-red-900" -%}
+{%- elif d.side == "klid" -%}
+{%- set btn = "bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" -%}
+{%- set tone = "text-primary-700 dark:text-primary-400" -%}
+{%- set band = "from-primary-700 to-primary-900" -%}
+{%- else -%}
+{%- set btn = "bg-gray-900 hover:bg-gray-800 focus:ring-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-800" -%}
+{%- set tone = "text-green-700 dark:text-green-400" -%}
+{%- set band = "from-gray-800 to-gray-950" -%}
+{%- endif -%}
+{%- set link = "font-medium underline underline-offset-4 decoration-2 hover:no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm" -%}
+{%- set card = "block h-full p-5 bg-white border border-gray-200 rounded-2xl shadow-sm transition hover:shadow-md motion-safe:hover:-translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 dark:bg-gray-800 dark:border-gray-700 dark:focus-visible:ring-primary-800" -%}
+
+<div class="pb-24 md:pb-0" data-sluzba="{{ d.id }}" data-side="{{ d.side | default(value='balicek') }}">
+
+<nav class="flex mb-6 overflow-x-auto" aria-label="Drobečková navigace">
+  <ol class="inline-flex items-center gap-1 text-sm whitespace-nowrap md:gap-2">
+    {%- for b in d.breadcrumbs %}
+    <li class="inline-flex items-center"{% if loop.last %} aria-current="page"{% endif %}>
+      {%- if not loop.first %}<svg class="w-3 h-3 mx-1 text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>{% endif -%}
+      <a href="{{ bp }}{{ b.path }}" class="font-medium {% if loop.last %}text-gray-500 dark:text-gray-400{% else %}text-gray-700 hover:text-primary-700 dark:text-gray-300 dark:hover:text-white{% endif %} focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm" data-breadcrumb>{{ b.name }}</a>
+    </li>
+    {%- endfor %}
+  </ol>
+</nav>
+
+{#- Hero: the illustration on the side of the service, the name, the price and the order. -#}
+<section id="prehled" class="grid items-center gap-8 pb-10 scroll-mt-40 lg:grid-cols-2 lg:gap-16 lg:pb-16" aria-labelledby="nazev">
+  <figure class="@container {% if d.side == 'klid' %}lg:order-last{% endif %}" data-hero-figure>
+    <a href="{{ bp }}{{ d.illustration }}" class="block overflow-hidden transition shadow-xl rounded-3xl ring-1 ring-gray-900/10 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 motion-safe:hover:scale-[1.01]" aria-label="Ilustrace v plné velikosti: {{ d.alt }}">
+      <img src="{{ bp }}{{ d.illustration }}" alt="{{ d.alt }}" width="400" height="300" fetchpriority="high" class="w-full h-auto" data-illustration>
+    </a>
+    <figcaption class="mt-3 text-xs text-gray-500 @md:text-sm dark:text-gray-400">{{ d.alt }}</figcaption>
+  </figure>
+  <div>
+    <div class="flex flex-wrap gap-2 mb-4">
+      {{ <side_chip p={d} bp={bp} /> }}
+      {%- if d.kindLabel != d.sideLabel %}
+      <a href="{{ bp }}{{ d.kindPath }}" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:text-gray-300" data-kind-chip>{{ d.kindLabel }}</a>
+      {%- endif %}
+      {%- if d.unit %}
+      <a href="#detail" data-open-tab="tab-v-cene" class="text-xs font-medium px-2.5 py-0.5 rounded-full border border-gray-300 text-gray-700 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700" data-unit-chip>za {{ d.unit }}</a>
+      {%- endif %}
+    </div>
+    <h1 id="nazev" class="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 break-words sm:text-5xl lg:text-6xl dark:text-white">{{ d.name }}</h1>
+    <p class="mt-3 text-base font-medium sm:text-lg {{ tone }}">{{ d.sideLabel }} pro znojemské vánoční trhy</p>
+    <p class="mt-5 text-lg text-gray-600 sm:text-xl dark:text-gray-300" data-explains="sluzby">{{ d.description }}</p>
+    <a href="#kalkulacka" class="inline-flex items-baseline gap-2 mt-6 text-4xl font-extrabold text-gray-900 tabular-nums sm:text-5xl focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-300 rounded-lg dark:text-white" data-price>{{ d.priceText }}{% if d.unit %}<span class="text-lg font-medium text-gray-500 dark:text-gray-400">/ {{ d.unit }}</span>{% endif %}</a>
+    {%- if d.full %}
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">místo <s>{{ d.full }} Kč</s>, když obě služby objednáte zvlášť</p>
+    {%- endif %}
+    <div class="flex flex-col gap-3 mt-8 sm:flex-row">
+      <a href="{{ order_href }}" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white rounded-xl focus:ring-4 {{ btn }}" data-cta="hero">Objednat {{ d.name }}</a>
+      <a href="#porovnani" class="inline-flex items-center justify-center px-6 py-3.5 text-base font-medium text-gray-900 bg-white border border-gray-300 rounded-xl hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700">{% if d.counterpart %}Porovnat s protějškem{% else %}Co je v balíčku{% endif %}</a>
+    </div>
+    {%- if d.leaflet %}
+    <a href="{{ bp }}{{ d.leaflet }}" class="flex items-center justify-between gap-4 p-4 mt-6 text-white bg-gray-900 rounded-xl hover:bg-gray-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-300 dark:bg-black" data-leaflet>
+      <span><span class="block text-xs font-semibold tracking-widest text-yellow-300 uppercase">Linorytový leták</span>Leták {{ d.name }} k tisku, s řetězem, který se rozsvítí</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+    {%- endif %}
+    <p class="mt-6 text-xs text-gray-500 dark:text-gray-400" data-disclaimer>{{ cenik.meta.disclaimer }} {{ cenik.meta.motto }}</p>
+  </div>
+</section>
+
+{#- The in-page sub-nav: sticky under the navbar, the section in view is marked (scroll spy). -#}
+<nav id="podnav" aria-label="Na této stránce" class="sticky z-20 -mx-4 top-[4.5rem] bg-gray-50/90 backdrop-blur border-y border-gray-200 dark:bg-gray-900/90 dark:border-gray-700" data-spy>
+  <ul class="flex gap-1 px-4 py-2 overflow-x-auto text-sm font-medium snap-x whitespace-nowrap">
+    {%- for s in [["prehled", "Přehled"], ["fakta", "Fakta"], ["detail", "Detail"], ["porovnani", "Porovnání"], ["kalkulacka", "Kalkulačka"], ["text", "Text"], ["souvisejici", "Související"]] %}
+    <li class="snap-start"><a href="#{{ s[0] }}" data-spy-link="{{ s[0] }}" class="block px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 aria-[current=true]:bg-gray-900 aria-[current=true]:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-300 dark:hover:bg-gray-800 dark:aria-[current=true]:bg-white dark:aria-[current=true]:text-gray-900">{{ s[1] }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+
+{#- Bento: the facts of the service, each a link to where it leads. -#}
+<section id="fakta" class="py-12 scroll-mt-40 lg:py-16" aria-labelledby="fakta-h">
+  <h2 id="fakta-h" class="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">{{ d.name }} v číslech</h2>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4" data-bento>
+    <a href="#kalkulacka" class="{{ card }} col-span-2 bg-gradient-to-br {{ band }} !text-white !border-transparent" data-fact="cena">
+      <span class="text-sm text-white/80">Cena</span>
+      <span class="block mt-2 text-4xl font-extrabold tabular-nums sm:text-5xl">{{ d.priceText }}</span>
+      <span class="block mt-1 text-sm text-white/80">{% if d.unit %}za {{ d.unit }}{% else %}za celý balíček{% endif %} · spočítat v kalkulačce &rarr;</span>
+    </a>
+    <a href="#detail" data-open-tab="tab-v-cene" class="{{ card }}" data-fact="jednotka">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Jednotka</span>
+      <span class="block mt-2 text-xl font-bold">{{ d.unit | default(value="balíček") }}</span>
+    </a>
+    <a href="{{ bp }}{{ d.sidePath }}" class="{{ card }}" data-fact="strana">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Strana</span>
+      <span class="block mt-2 text-xl font-bold {{ tone }}">{{ d.sideLabel }}</span>
+      {%- if d.rank %}<span class="block text-sm text-gray-500 dark:text-gray-400">{{ d.rank }}. v pořadí</span>{% endif %}
+    </a>
+    <a href="{{ bp }}{{ d.kindPath }}" class="{{ card }}" data-fact="druh">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Druh</span>
+      <span class="block mt-2 text-xl font-bold">{{ d.kindLabel }}</span>
+    </a>
+    {%- if d.bundles | length > 0 %}
+    {%- for b in d.bundles %}
+    <a href="{{ bp }}{{ b.path }}" class="{{ card }}" data-fact="balicek">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Balíček</span>
+      <span class="block mt-2 text-xl font-bold">{{ b.name }}</span>
+      <span class="block text-sm text-gray-500 tabular-nums dark:text-gray-400">{{ b.priceLine }}</span>
+    </a>
+    {%- endfor %}
+    {%- else %}
+    <a href="{{ bp }}sluzby/balicky/" class="{{ card }}" data-fact="balicek">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Balíček</span>
+      <span class="block mt-2 text-xl font-bold">{% if d.type == "bundle" %}Tohle je balíček{% else %}Samostatně{% endif %}</span>
+      <span class="block text-sm text-gray-500 dark:text-gray-400">Všechny balíčky &rarr;</span>
+    </a>
+    {%- endif %}
+    {%- if d.counterpart %}
+    <a href="{{ bp }}{{ d.counterpart.path }}" class="{{ card }} col-span-2" data-fact="protejsek">
+      <span class="text-sm text-gray-500 dark:text-gray-400">Protějšek na druhé straně</span>
+      <span class="block mt-2 text-xl font-bold">{{ d.counterpart.name }}</span>
+      <span class="block text-sm text-gray-500 tabular-nums dark:text-gray-400">{{ d.counterpart.sideLabel }} · {{ d.counterpart.priceLine }}</span>
+    </a>
+    {%- else %}
+    <a href="#porovnani" class="{{ card }} col-span-2" data-fact="obsah">
+      <span class="text-sm text-gray-500 dark:text-gray-400">V balíčku</span>
+      <span class="block mt-2 text-xl font-bold">{% for p in d.included %}{{ p.name }}{% if not loop.last %} + {% endif %}{% endfor %}</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+{#- Tabs: Popis, V ceně (the spec table), FAQ (accordion). -#}
+<section id="detail" class="pb-12 scroll-mt-40 lg:pb-16" aria-labelledby="detail-h">
+  <h2 id="detail-h" class="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">Detail služby</h2>
+  <div class="border-b border-gray-200 dark:border-gray-700">
+    <ul class="flex -mb-px overflow-x-auto text-sm font-medium text-center" id="detail-tabs" data-tabs-toggle="#detail-panels" data-tabs-active-classes="text-gray-900 border-gray-900 dark:text-white dark:border-white" data-tabs-inactive-classes="text-gray-500 border-transparent hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300" role="tablist">
+      {%- for t in [["popis", "Popis"], ["v-cene", "V ceně"], ["faq", "Časté otázky"]] %}
+      <li role="presentation"><button class="inline-block px-4 py-3 border-b-2 rounded-t-lg whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" id="tab-{{ t[0] }}" data-tabs-target="#panel-{{ t[0] }}" type="button" role="tab" aria-controls="panel-{{ t[0] }}" aria-selected="{% if loop.first %}true{% else %}false{% endif %}">{{ t[1] }}</button></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div id="detail-panels" class="pt-6">
+    <div id="panel-popis" role="tabpanel" aria-labelledby="tab-popis" class="max-w-3xl text-lg text-gray-600 dark:text-gray-300">
+      <p>{{ d.description }}</p>
+      <p class="mt-4">
+        {{ d.name }} je
+        <button type="button" data-tooltip-target="tip-druh" class="{{ link }}">{{ d.kindLabel | lower }}</button>
+        na straně <a href="{{ bp }}{{ d.sidePath }}" class="{{ link }} {{ tone }}">{{ d.sideLabel | lower }}</a>{% if d.counterpart %};
+        jejím <button type="button" data-tooltip-target="tip-protejsek" class="{{ link }}">protějškem</button>
+        je <a href="{{ bp }}{{ d.counterpart.path }}" class="{{ link }}">{{ d.counterpart.name }}</a>{% endif %}.
+        Na trhu platí <button type="button" data-tooltip-target="tip-rovnovaha" class="{{ link }}">50:50</button>.
+      </p>
+      <div id="tip-druh" role="tooltip" class="absolute z-10 invisible inline-block max-w-xs px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">Druh služby: klasika je základ každé strany, adventní speciály jsou sezónní, noční prémie je jedna a nejdražší.<div class="tooltip-arrow" data-popper-arrow></div></div>
+      <div id="tip-protejsek" role="tooltip" class="absolute z-10 invisible inline-block max-w-xs px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">Protějšek je služba stejného pořadí na druhé straně ceníku: bordel a klid jdou v párech.<div class="tooltip-arrow" data-popper-arrow></div></div>
+      <div id="tip-rovnovaha" role="tooltip" class="absolute z-10 invisible inline-block max-w-xs px-3 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">Trh je v rovnováze, když bordel tvoří 50 % ± 5 % objednávky.<div class="tooltip-arrow" data-popper-arrow></div></div>
+    </div>
+    <div id="panel-v-cene" role="tabpanel" aria-labelledby="tab-v-cene" class="hidden">
+      <div class="overflow-x-auto bg-white border border-gray-200 rounded-2xl dark:bg-gray-800 dark:border-gray-700">
+        <table class="w-full text-sm text-left text-gray-600 dark:text-gray-300" id="specifikace" data-spec>
+          <caption class="sr-only">Specifikace služby {{ d.name }}</caption>
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+            <tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Služba</th><td class="px-5 py-3">{{ d.name }}</td></tr>
+            <tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Strana</th><td class="px-5 py-3"><a href="{{ bp }}{{ d.sidePath }}" class="{{ link }} {{ tone }}">{{ d.sideLabel }}</a></td></tr>
+            <tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Druh</th><td class="px-5 py-3"><a href="{{ bp }}{{ d.kindPath }}" class="{{ link }}">{{ d.kindLabel }}</a></td></tr>
+            <tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Cena</th><td class="px-5 py-3 tabular-nums"><a href="#kalkulacka" class="{{ link }}">{{ d.priceLine }}</a></td></tr>
+            {%- if d.unit %}<tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Jednotka</th><td class="px-5 py-3">{{ d.unit }}</td></tr>{% endif %}
+            {%- if d.rank %}<tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Pořadí na straně</th><td class="px-5 py-3"><a href="{{ bp }}{{ d.sidePath }}" class="{{ link }}">{{ d.rank }}. z {{ cenik.counts[d.side] }}</a></td></tr>{% endif %}
+            {%- if d.counterpart %}<tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Protějšek</th><td class="px-5 py-3"><a href="{{ bp }}{{ d.counterpart.path }}" class="{{ link }}">{{ d.counterpart.name }}</a> · {{ d.counterpart.priceLine }}</td></tr>{% endif %}
+            {%- for p in d.included %}<tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Obsahuje</th><td class="px-5 py-3"><a href="{{ bp }}{{ p.path }}" class="{{ link }}">{{ p.name }}</a> · {{ p.priceLine }}</td></tr>{% endfor %}
+            {%- for b in d.bundles %}<tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">V balíčku</th><td class="px-5 py-3"><a href="{{ bp }}{{ b.path }}" class="{{ link }}">{{ b.name }}</a> · {{ b.priceLine }}</td></tr>{% endfor %}
+            <tr><th scope="row" class="px-5 py-3 font-medium text-gray-900 dark:text-white">Objednávka</th><td class="px-5 py-3"><a href="{{ order_href }}" class="{{ link }}">Otevřít s {{ d.name }} v košíku</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" class="hidden">
+      <div id="faq" data-accordion="collapse" data-active-classes="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white" class="overflow-hidden border border-gray-200 rounded-2xl dark:border-gray-700">
+        {%- for f in d.faq %}
+        <h3 id="faq-h-{{ loop.index }}">
+          <button type="button" class="flex items-center justify-between w-full gap-3 p-5 font-medium text-left text-gray-700 {% if not loop.first %}border-t border-gray-200 dark:border-gray-700{% endif %} hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-300 dark:hover:bg-gray-800" data-accordion-target="#faq-b-{{ loop.index }}" aria-expanded="false" aria-controls="faq-b-{{ loop.index }}">
+            <span>{{ f.q }}</span>
+            <svg data-accordion-icon class="w-3 h-3 rotate-180 shrink-0" aria-hidden="true" fill="none" viewBox="0 0 10 6"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5 5 1 1 5"/></svg>
+          </button>
+        </h3>
+        <div id="faq-b-{{ loop.index }}" class="hidden" aria-labelledby="faq-h-{{ loop.index }}">
+          <p class="p-5 text-gray-600 border-t border-gray-200 dark:text-gray-300 dark:border-gray-700">{{ f.a }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{#- Mid-page CTA band. -#}
+<section class="grid items-center gap-6 p-8 my-4 text-white shadow-xl bg-gradient-to-br rounded-3xl sm:p-10 md:grid-cols-[1fr_auto] {{ band }}" data-cta="stred" aria-label="Objednávka">
+  <div>
+    <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ d.name }} na vašem stánku</h2>
+    <p class="mt-2 text-white/80">{{ d.priceLine }}. Objednávka otevře košík na úvodní stránce; adresu můžete poslat dál.</p>
+  </div>
+  <a href="{{ order_href }}" class="inline-flex items-center justify-center px-6 py-3.5 font-semibold text-gray-900 bg-white rounded-xl hover:bg-gray-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50">Objednat</a>
+</section>
+
+{#- The pair, mirrored: bordel left, klid right, whatever side this page is. -#}
+<section id="porovnani" class="py-12 scroll-mt-40 lg:py-16" aria-labelledby="porovnani-h">
+  <h2 id="porovnani-h" class="mb-2 text-2xl font-bold tracking-tight text-center sm:text-3xl">Bordel | Klid</h2>
+  <p class="max-w-2xl mx-auto mb-8 text-center text-gray-500 dark:text-gray-400">{{ d.pair.bordel.name }} a {{ d.pair.klid.name }}: {% if d.counterpart %}stejné pořadí, opačné strany{% else %}obě strany v jednom balíčku{% endif %}. Jedna vesta, dvě strany.</p>
+  <div class="relative grid grid-cols-2 gap-3 sm:gap-8" data-compare>
+    <span class="absolute inset-y-0 w-px -translate-x-1/2 bg-gray-300 left-1/2 dark:bg-gray-700" aria-hidden="true"></span>
+    {%- for side in ["bordel", "klid"] %}
+    {%- set p = d.pair[side] %}
+    <a href="{{ bp }}{{ p.path }}" class="{{ card }} relative {% if side == 'bordel' %}text-right{% else %}text-left{% endif %} {% if p.id == d.id %}ring-2 {% if side == 'bordel' %}ring-red-600{% else %}ring-primary-600{% endif %}{% endif %}" data-compare-side="{{ side }}"{% if p.id == d.id %} aria-current="page"{% endif %}>
+      <img src="{{ bp }}{{ p.illustration }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" class="w-full h-auto mb-4 rounded-xl">
+      <span class="text-xs font-semibold tracking-widest uppercase {% if side == 'bordel' %}text-red-700 dark:text-red-400{% else %}text-primary-700 dark:text-primary-400{% endif %}">{{ p.sideLabel }} · {{ p.rank }}.</span>
+      <span class="block mt-1 text-base font-bold leading-snug sm:text-xl">{{ p.name }}</span>
+      <span class="block mt-1 text-sm font-semibold tabular-nums">{{ p.priceLine }}</span>
+      <span class="hidden mt-2 text-sm text-gray-500 sm:block dark:text-gray-400">{{ p.description }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  <figure class="p-4 mt-8 bg-white border border-gray-200 rounded-2xl sm:p-6 dark:bg-gray-800 dark:border-gray-700">
+    <figcaption class="mb-2 text-sm text-gray-500 dark:text-gray-400">Přetahovaná cen: bordel táhne doleva, klid doprava, v každém řádku služby stejného pořadí. Zvýrazněný je tento pár; klik na sloupec otevře jeho službu.</figcaption>
+    <div id="graf" data-base="{{ bp }}" data-chart-box class="w-full h-80" role="img" aria-label="Žebříček cen bordelu a klidu, zvýrazněný pár {{ d.pair.bordel.name }} a {{ d.pair.klid.name }}"></div>
+  </figure>
+</section>
+
+{#- The mini calculator: units, the total through quote.mjs, the order link. -#}
+<section id="kalkulacka" class="pb-12 scroll-mt-40 lg:pb-16" aria-labelledby="kalkulacka-h">
+  <div class="grid gap-6 p-6 bg-white border border-gray-200 shadow-sm rounded-3xl sm:p-8 lg:grid-cols-2 dark:bg-gray-800 dark:border-gray-700" data-interactive="sluzby" data-calculator>
+    <div>
+      <h2 id="kalkulacka-h" class="text-2xl font-bold tracking-tight sm:text-3xl">Kalkulačka</h2>
+      <p class="mt-2 text-gray-500 dark:text-gray-400">Kolikrát {% if d.unit %}({{ d.unit }}){% else %}(balíčků){% endif %}? Cenu počítá stejná logika jako objednávka na úvodní stránce, i se slevami balíčků.</p>
+      <label for="pocet" class="block mt-6 mb-2 text-sm font-medium">Počet</label>
+      <div class="flex items-center max-w-[11rem]">
+        <button type="button" data-step="-1" aria-label="Ubrat" class="p-3 bg-gray-100 border border-gray-300 rounded-s-xl h-12 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-gray-600">−</button>
+        <input type="number" id="pocet" min="1" max="99" value="1" inputmode="numeric" class="block w-full h-12 text-center text-gray-900 border-gray-300 bg-gray-50 border-x-0 tabular-nums focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+        <button type="button" data-step="1" aria-label="Přidat" class="p-3 bg-gray-100 border border-gray-300 rounded-e-xl h-12 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:hover:bg-gray-600">+</button>
+      </div>
+    </div>
+    <div class="flex flex-col justify-between p-6 bg-gray-50 rounded-2xl dark:bg-gray-900">
+      <dl class="space-y-2 text-sm">
+        <div class="flex justify-between"><dt>Mezisoučet</dt><dd id="mezisoucet" class="tabular-nums">{{ d.full | default(value=d.price) }}&nbsp;Kč</dd></div>
+        <div class="flex justify-between"><dt>Slevy balíčků</dt><dd id="sleva" class="tabular-nums">0&nbsp;Kč</dd></div>
+        <div class="flex justify-between pt-2 text-2xl font-extrabold border-t border-gray-200 dark:border-gray-700"><dt>Celkem</dt><dd><output id="celkem" for="pocet" class="tabular-nums">{{ d.priceText }}</output></dd></div>
+      </dl>
+      <a href="{{ order_href }}" data-base="{{ bp }}" id="objednat-odkaz" class="inline-flex items-center justify-center px-6 py-3.5 mt-6 font-semibold text-white rounded-xl focus:ring-4 {{ btn }}" data-cta="kalkulacka">Objednat</a>
+    </div>
+  </div>
+</section>
+
+{#- The long text, with its table of contents: sticky on desktop, a drawer on mobile. -#}
+<section id="text" class="pb-12 scroll-mt-40 lg:pb-16" aria-label="Text o službě">
+  {%- if page.toc | length > 0 %}
+  <button type="button" data-drawer-target="toc-drawer" data-drawer-show="toc-drawer" aria-controls="toc-drawer" class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium text-gray-900 bg-white border border-gray-300 rounded-xl lg:hidden hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800 dark:text-white dark:border-gray-600" data-toc-toggle>Obsah textu</button>
+  <div id="toc-drawer" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-white w-80 max-w-[85vw] dark:bg-gray-800" tabindex="-1" aria-labelledby="toc-drawer-label" data-toc-drawer>
+    <h2 id="toc-drawer-label" class="mb-4 text-base font-semibold text-gray-500 uppercase dark:text-gray-400">Obsah</h2>
+    <button type="button" data-drawer-hide="toc-drawer" aria-controls="toc-drawer" class="absolute top-3 end-3 inline-flex items-center justify-center w-8 h-8 text-gray-400 rounded-lg hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white"><span aria-hidden="true">&times;</span><span class="sr-only">Zavřít obsah</span></button>
+    <ul class="space-y-2 text-sm">
+      {%- for h in page.toc %}
+      <li><a href="#{{ h.id }}" data-drawer-hide="toc-drawer" class="block py-1 text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white">{{ h.title }}</a>
+        {%- if h.children | length > 0 %}<ul class="mt-1 ms-3 space-y-1">{% for c in h.children %}<li><a href="#{{ c.id }}" data-drawer-hide="toc-drawer" class="block py-0.5 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">{{ c.title }}</a></li>{% endfor %}</ul>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <aside class="hidden lg:block" aria-label="Obsah textu">
+      {%- if page.toc | length > 0 %}
+      <nav class="sticky top-36" data-toc>
+        <p class="mb-3 text-xs font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400">Obsah</p>
+        <ul class="space-y-2 text-sm border-s border-gray-200 dark:border-gray-700">
+          {%- for h in page.toc %}
+          <li><a href="#{{ h.id }}" class="block -ms-px ps-4 border-s border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-400 dark:text-gray-400 dark:hover:text-white">{{ h.title }}</a>
+            {%- if h.children | length > 0 %}<ul class="mt-2 space-y-1">{% for c in h.children %}<li><a href="#{{ c.id }}" class="block ps-8 text-gray-500 hover:text-gray-900 dark:hover:text-white">{{ c.title }}</a></li>{% endfor %}</ul>{% endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      {%- endif %}
+    </aside>
+    <article class="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-40 prose-a:text-primary-700 dark:prose-a:text-primary-400" data-prose>
+      {{ page.content | safe }}
+    </article>
+  </div>
+</section>
+
+{#- Related services: a Flowbite carousel of their illustrations. -#}
+<section id="souvisejici" class="pb-12 scroll-mt-40 lg:pb-16" aria-labelledby="souvisejici-h">
+  <h2 id="souvisejici-h" class="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">Související služby</h2>
+  <div id="related-carousel" class="relative w-full" data-carousel="static" data-related>
+    <div class="relative overflow-hidden h-[26rem] rounded-3xl bg-gray-100 dark:bg-gray-800">
+      {%- for p in d.related %}
+      <div class="hidden duration-700 ease-in-out" data-carousel-item>
+        <a href="{{ bp }}{{ p.path }}" class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center focus:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary-300" data-related-item="{{ p.id }}">
+          <img src="{{ bp }}{{ p.illustration }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" class="w-auto max-w-full h-56 rounded-xl shadow-lg">
+          <span class="text-xs font-semibold tracking-widest uppercase {% if p.side == 'bordel' %}text-red-700 dark:text-red-400{% elif p.side == 'klid' %}text-primary-700 dark:text-primary-400{% else %}text-green-700 dark:text-green-400{% endif %}">{{ p.sideLabel }}{% if p.kindLabel != p.sideLabel %} · {{ p.kindLabel }}{% endif %}</span>
+          <span class="text-xl font-bold">{{ p.name }}</span>
+          <span class="text-sm font-semibold tabular-nums">{{ p.priceLine }}</span>
+        </a>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="flex justify-center gap-2 mt-4">
+      {%- for p in d.related %}
+      <button type="button" class="w-3 h-3 rounded-full" aria-current="{% if loop.first %}true{% else %}false{% endif %}" aria-label="{{ p.name }}" data-carousel-slide-to="{{ loop.index0 }}"></button>
+      {%- endfor %}
+    </div>
+    <button type="button" class="absolute top-0 z-10 flex items-center justify-center h-[26rem] px-3 cursor-pointer start-0 group focus:outline-none" data-carousel-prev aria-label="Předchozí související">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/70 group-hover:bg-white group-focus-visible:ring-4 group-focus-visible:ring-primary-300 dark:bg-gray-800/70">&larr;</span>
+    </button>
+    <button type="button" class="absolute top-0 z-10 flex items-center justify-center h-[26rem] px-3 cursor-pointer end-0 group focus:outline-none" data-carousel-next aria-label="Další související">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/70 group-hover:bg-white group-focus-visible:ring-4 group-focus-visible:ring-primary-300 dark:bg-gray-800/70">&rarr;</span>
+    </button>
+  </div>
+</section>
+
+{#- Previous and next in reading order (bordel, klid, bundles). -#}
+<nav class="grid grid-cols-2 gap-4 pb-12" aria-label="Předchozí a další služba" data-pager>
+  {%- if d.prev %}
+  <a href="{{ bp }}{{ d.prev.path }}" rel="prev" class="{{ card }}" data-prev>
+    <span class="text-sm text-gray-500 dark:text-gray-400">&larr; Předchozí</span>
+    <span class="block mt-1 font-bold">{{ d.prev.name }}</span>
+    <span class="block text-sm text-gray-500 tabular-nums dark:text-gray-400">{{ d.prev.priceLine }}</span>
+  </a>
+  {%- else %}<span></span>{% endif %}
+  {%- if d.next %}
+  <a href="{{ bp }}{{ d.next.path }}" rel="next" class="{{ card }} text-right" data-next>
+    <span class="text-sm text-gray-500 dark:text-gray-400">Další &rarr;</span>
+    <span class="block mt-1 font-bold">{{ d.next.name }}</span>
+    <span class="block text-sm text-gray-500 tabular-nums dark:text-gray-400">{{ d.next.priceLine }}</span>
+  </a>
+  {%- endif %}
+</nav>
+
+{#- End CTA. -#}
+<section class="px-6 py-12 text-center bg-white border border-gray-200 rounded-3xl sm:py-16 dark:bg-gray-800 dark:border-gray-700" data-cta="konec" aria-labelledby="konec-h">
+  <h2 id="konec-h" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Bordel, nebo klid?</h2>
+  <p class="max-w-xl mx-auto mt-3 text-gray-500 dark:text-gray-400">{{ d.name }} za {{ d.priceLine }}, nebo celý ceník pro znojemské vánoční trhy. {{ cenik.meta.motto }}</p>
+  <div class="flex flex-col justify-center gap-3 mt-8 sm:flex-row">
+    <a href="{{ order_href }}" class="inline-flex items-center justify-center px-6 py-3.5 font-semibold text-white rounded-xl focus:ring-4 {{ btn }}">Objednat {{ d.name }}</a>
+    <a href="{{ bp }}sluzby/" class="inline-flex items-center justify-center px-6 py-3.5 font-medium text-gray-900 bg-white border border-gray-300 rounded-xl hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700">Všechny služby</a>
+  </div>
+</section>
+
+{#- The order bar, sticky at the bottom on mobile. -#}
+<div class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 px-4 py-3 bg-white/95 border-t border-gray-200 shadow-lg backdrop-blur md:hidden dark:bg-gray-800/95 dark:border-gray-700" data-sticky-order>
+  <span class="min-w-0"><span class="block text-sm font-bold truncate">{{ d.name }}</span><span class="block text-xs text-gray-500 tabular-nums dark:text-gray-400">{{ d.priceLine }}</span></span>
+  <a href="{{ order_href }}" class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white rounded-xl focus:ring-4 {{ btn }}" data-sticky-order-link>Objednat</a>
+</div>
+
+</div>
+<script type="application/json" id="cenik-data">{{ cenik | json_encode() | safe }}</script>
+<script type="application/json" id="sluzba-data">{{ d | json_encode() | safe }}</script>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ config.extra.base_path }}js/vendor/echarts.min.js"></script>
+<script type="module" src="{{ config.extra.base_path }}js/sluzba.mjs"></script>
+{% endblock scripts %}
