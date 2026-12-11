@@ -42,6 +42,24 @@
   [data-verdict='rovnovaha'] { @apply text-green-700 dark:text-green-400; }
   [data-verdict='bordel'] { @apply text-red-700 dark:text-red-400; }
   [data-verdict='klid'] { @apply text-primary-700 dark:text-primary-400; }
+  /* The side switcher (?strana=): the chosen side stands out, the other steps back (on a
+     phone it steps out of the way entirely). */
+  [data-side].strana-on { @apply ring-2 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-900; }
+  [data-side='bordel'].strana-on { @apply ring-red-500; }
+  [data-side='klid'].strana-on { @apply ring-primary-500; }
+  [data-side].strana-dim { @apply opacity-50 max-lg:hidden; }
+  /* The mobile CTA bar steps aside over the hero and the order panel. */
+  [data-cta-bar].cta-bar-away { @apply translate-y-full; }
+}
+
+/* The 50:50 teaser: bordel and klid pull the bar to and fro; still under reduced motion. */
+.tah { width: 50%; animation: tah 3.2s ease-in-out infinite alternate; }
+@keyframes tah {
+  from { width: 44%; }
+  to { width: 56%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tah { animation: none; }
 }
 
 /* The leaflet: a linocut print. Paper, black ink, one red, carved edges (SVG filter #rytina). */
@@ -53,6 +71,7 @@
 .linoryt .ink { fill: #111; }
 .linoryt .paper { fill: #f4efe4; }
 .linoryt .red { fill: #c8102e; }
+.linoryt .blue { fill: #1d4ed8; }
 .linoryt .bulb { fill: #f4efe4; stroke: #111; stroke-width: 3; transition: fill 0.4s; }
 .linoryt .lit .bulb { fill: #ffd23f; filter: drop-shadow(0 0 6px #ffb300); }
 .linoryt .lit .bulb:nth-child(3n) { fill: #c8102e; }
@@ -66,3 +85,7 @@
 
 /* The navbar is fixed: anchors land below it. */
 html { scroll-padding-top: 5rem; }
+@media (min-width: 64rem) {
+  /* and below the landing's sticky section sub-nav */
+  html { scroll-padding-top: 8.5rem; }
+}
