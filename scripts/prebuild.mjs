@@ -2,6 +2,8 @@
 // Everything Zola copies from static/ that is derived, never committed:
 //   static/js/vendor/   flowbite.min.js and echarts.min.js from node_modules (locked versions)
 //   static/api/v1/cenik.json, static/api/v1/matrix.json, static/api/openapi.json
+//   static/api/v1/vitrina.json  the showcase: pages, components, flows, tokens, libraries
+//                       (written last, so it sees every page a generator above has written)
 //   static/revision.txt the commit this build is of (GITHUB_SHA in CI, else git HEAD)
 // usage: node scripts/prebuild.mjs [--root <dir>]
 import { execFileSync } from 'node:child_process';
@@ -9,6 +11,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { argRoot, loadCenik, openapi, readToml } from './lib.mjs';
 import { computeMatrix } from './matrix.mjs';
+import { computeVitrina } from './vitrina.mjs';
 import { TOOLS } from '../mcp/tools.mjs';
 
 const VENDOR = {
@@ -41,11 +44,14 @@ const tools = TOOLS.map(({ name, description, inputSchema }) => ({
 write(root, 'static/api/v1/mcp-tools.json', { server: 'node mcp/server.mjs', tools });
 const matrix = computeMatrix(root);
 write(root, 'static/api/v1/matrix.json', matrix);
+const vitrina = computeVitrina(root, matrix);
+write(root, 'static/api/v1/vitrina.json', vitrina);
 const sha =
   process.env.GITHUB_SHA ||
   execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 write(root, 'static/revision.txt', `${sha}\n`);
 console.log(
   `prebuild: ${cenik.counts.total} services, ` +
-    `${matrix.features.length} features, ${matrix.gaps} gaps`,
+    `${matrix.features.length} features, ${matrix.gaps} gaps, ` +
+    `${vitrina.counts.nodes} pages in the showcase map`,
 );

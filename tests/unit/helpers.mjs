@@ -15,9 +15,13 @@ const KEEP = [
   'mcp',
   'tests',
   'docs',
+  'styles',
   'README.md',
   'package.json',
   'zola.toml',
+  '.zola-version',
+  '.prettierrc.json',
+  'playwright.config.mjs',
 ];
 
 export function tempRepo() {

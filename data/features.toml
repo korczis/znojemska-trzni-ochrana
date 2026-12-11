@@ -81,3 +81,13 @@ page = "/projekt/"
 interactive = true
 api = "/api/v1/matrix.json"
 mcp = "matice"
+
+[[feature]]
+id = "vitrina"
+name = "Výkladní skříň"
+tests = ["tests/unit/vitrina.test.mjs", "tests/e2e/vitrina.spec.mjs"]
+gate = "test:e2e"
+page = "/vitrina/"
+interactive = true
+api = "/api/v1/vitrina.json"
+mcp = "vitrina"

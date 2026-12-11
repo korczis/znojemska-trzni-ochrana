@@ -23,12 +23,19 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   s vlastním linorytovým letákem k tisku; řetěz na letáku jde rozsvítit (`?svit=1`). Stará adresa
   `/zapal-stanek/` přesměruje.
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages a stdio MCP server s nástroji `cenik`,
-  `kalkulace`, `dorovnat` a `matice`.
+  `kalkulace`, `dorovnat`, `matice` a `vitrina`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
   vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
   důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
   záznam funkce). Tabulka jde filtrovat podle názvu, stavu buněk a sloupce a filtr žije
   v adrese (`/projekt/?q=matice&stav=na&sloupec=api`), zpět a vpřed ho obnoví.
+- **Výkladní skříň** ([/vitrina/](https://korczis.github.io/znojemska-trzni-ochrana/vitrina/)):
+  jak je web postavený, odvozené při buildu z repozitáře (`scripts/vitrina.mjs`). Mapa webu
+  jako strom ECharts z `content/` (aliasy jsou přesměrování, ne stránky; větev se rozbalí
+  do `?uzel=`, list otevře stránku), komponenty Flowbite nalezené v šablonách s jejich řádky
+  a stránkami, UX toky s předvyplněným stavem v adrese, design tokeny bordel a klid v zrcadle
+  (světlý i tmavý) a každá knihovna z `package.json` plus Zola a node:test s funkcemi, které
+  kód opravdu používá. Strojově `/api/v1/vitrina.json` a MCP nástroj `vitrina`.
 
 ## Ceník
 
@@ -123,6 +130,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Rozsvícení s pompou | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | JSON API a MCP | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
 | Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Výkladní skříň | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->

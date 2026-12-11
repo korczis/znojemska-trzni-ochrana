@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ROOT, run } from './helpers.mjs';
+import { TOOLS } from '../../mcp/tools.mjs';
 
 // One session: every message on stdin, one answer per request on stdout.
 function session(messages) {
@@ -37,13 +38,15 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
     { jsonrpc: '2.0', id: 11, method: 'resources/list' },
     'not json',
     { jsonrpc: '2.0', id: 12, method: 'tools/call', params: { name: 'dorovnat' } },
+    call(13, 'vitrina', { sekce: 'flows' }),
+    call(14, 'vitrina', {}),
   ]);
   const by = Object.fromEntries(answers.map((a) => [a.id, a]));
   assert.equal(by[1].result.serverInfo.name, 'znojemska-trzni-ochrana');
   assert.deepEqual(by[2].result, {});
   assert.deepEqual(
     by[3].result.tools.map((t) => t.name),
-    ['cenik', 'kalkulace', 'dorovnat', 'matice'],
+    TOOLS.map((t) => t.name),
   );
   assert.equal(by[4].result.structuredContent.counts.bordel, 7);
   assert.equal(by[5].result.structuredContent.services.length, 7);
@@ -56,5 +59,7 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
   assert.equal(by[11].error.code, -32601);
   assert.equal(by[null].error.code, -32700);
   assert.equal(by[12].result.structuredContent.query, '');
-  assert.equal(answers.length, 13, 'the notification and the blank line get no answer');
+  assert.deepEqual(Object.keys(by[13].result.structuredContent), ['flows']);
+  assert.equal(by[14].result.structuredContent.pages.path, '/');
+  assert.equal(answers.length, 15, 'the notification and the blank line get no answer');
 });
