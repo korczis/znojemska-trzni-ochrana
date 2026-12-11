@@ -13,7 +13,8 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 
 - **Ceník bordel a klid**: obě strany ze stejného souboru `data/services.toml`, stejný počet
   služeb na každé straně (build odmítne ceník, který není 50:50), pořadí odvozené: klasika,
-  adventní speciály podle ceny, noční prémie nakonec.
+  adventní speciály podle ceny, noční prémie nakonec. Každá služba i balíček má vlastní
+  dlouhou stránku a její text žije v `data/texty/<id>.md`.
 - **Objednávka**: tlačítko + u služby nebo klik na sloupec grafu. Vánoční dvojka se započte
   sama za každý pár klasik. Objednávka žije v adrese (`?o=vanocni-bordel:2,svaty-klid:1`).
 - **Dorovnání 50:50**: přidá služby slabší strany, až bordel tvoří 50 % ± 5 % objednávky.
