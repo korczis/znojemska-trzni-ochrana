@@ -67,6 +67,37 @@ test('a price list that is not 50:50 does not build', () => {
   assert.throws(() => loadCenik(root), /not 50:50: 8 bordel, 6 klid/);
 });
 
+test('bundles are validated like services, and no id takes a group page', () => {
+  const raw = readToml(ROOT, 'data/services.toml');
+  const clone = () => structuredClone(raw);
+  assert.deepEqual(invariants(raw), []);
+  const bad = clone();
+  bad.bundle[0].id = 'Balik';
+  assert.ok(invariants(bad).includes('id Balik is not kebab-case'));
+  const twice = clone();
+  twice.bundle[0].id = twice.service[0].id;
+  assert.ok(invariants(twice).includes(`duplicate id ${twice.service[0].id}`));
+  for (const slug of ['bordel', 'klid', 'balicky', 'druh']) {
+    const group = clone();
+    group.bundle[0].id = slug;
+    assert.ok(invariants(group).includes(`id ${slug} is a group page's slug`), slug);
+  }
+  const service = clone();
+  service.service[0].id = 'balicky';
+  assert.ok(invariants(service).includes("id balicky is a group page's slug"));
+  const oneSide = clone();
+  oneSide.bundle[0].includes = raw.service.filter((s) => s.side === 'klid').map((s) => s.id);
+  assert.ok(invariants(oneSide).includes(`${raw.bundle[0].id} is not of both sides`));
+  // On a copy of the repository the refusal stops the build.
+  const root = tempRepo();
+  const file = join(root, 'data/services.toml');
+  writeFileSync(
+    file,
+    readFileSync(file, 'utf8').replace(`id = "${raw.bundle[0].id}"`, 'id = "druh"'),
+  );
+  assert.throws(() => loadCenik(root), /id druh is a group page's slug/);
+});
+
 test('--root picks the root, else the repository', () => {
   assert.equal(argRoot(['node', 'x']), ROOT);
   assert.equal(argRoot(['node', 'x', '--root', '/tmp']), '/tmp');

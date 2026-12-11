@@ -2,6 +2,7 @@
 // its side, carved edges), composed from a small library of drawn motifs that data/services.toml
 // names per service (`motifs`). The same SVG is drawn into a 1200x630 card and rasterised for
 // og:image. No randomness but the carving filter's seed, which comes from the service id.
+import { join } from 'node:path';
 
 export const INK = '#111111';
 export const PAPER = '#f4efe4';
@@ -291,7 +292,7 @@ export function card(item, { alt, eyebrow, price, brand, disclaimer }) {
     .replace('<svg ', '<svg x="40" y="90" ')
     .replace('width="400" height="300"', 'width="600" height="450"');
   const accent = ACCENT[item.side ?? 'both'];
-  const font = 'font-family="DejaVu Sans, Arial, Helvetica, sans-serif"';
+  const font = 'font-family="DejaVu Sans"';
   const name = wrap(item.name, 14)
     .map((line, i) => `<tspan x="680" dy="${i ? 70 : 0}">${escapeXml(line)}</tspan>`)
     .join('');
@@ -310,8 +311,19 @@ export function card(item, { alt, eyebrow, price, brand, disclaimer }) {
   );
 }
 
-// An SVG rasterised to PNG (resvg, system fonts). Imported lazily: only the build needs it.
-export async function png(svg) {
+// The vendored fonts (fonts/README.md): no system font is read, so every machine renders alike.
+export const FONT_FILES = ['DejaVuSans.ttf', 'DejaVuSans-Bold.ttf'].map((f) =>
+  join(import.meta.dirname, '../fonts', f),
+);
+
+// An SVG rasterised (resvg, the vendored fonts): width, height, RGBA pixels and asPng().
+// Imported lazily: only the build needs it.
+export async function raster(svg) {
   const { Resvg } = await import('@resvg/resvg-js');
-  return new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng();
+  const font = { loadSystemFonts: false, fontFiles: FONT_FILES, defaultFontFamily: 'DejaVu Sans' };
+  return new Resvg(svg, { font }).render();
+}
+
+export async function png(svg) {
+  return (await raster(svg)).asPng();
 }

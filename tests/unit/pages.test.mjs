@@ -1,7 +1,7 @@
 // @feature sluzby
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCenik, readToml } from '../../scripts/lib.mjs';
 import {
@@ -12,6 +12,8 @@ import {
   motifLabels,
   palette,
   png,
+  raster,
+  FONT_FILES,
   seed,
   wrap,
 } from '../../scripts/illustrate.mjs';
@@ -195,4 +197,27 @@ test('social cards are 1200x630 PNGs, with a default and an index card', async (
   const bytes = await png(svg);
   assert.equal(bytes.readUInt32BE(16), 1200);
   assert.equal(bytes.readUInt32BE(20), 630);
+});
+
+test('the card text is drawn with the vendored font, never lost to a missing system font', async () => {
+  for (const f of FONT_FILES) assert.ok(existsSync(f), f);
+  const item = { id: 'x', side: 'klid', kind: 'klasika', motifs: ['kelimek'] };
+  const text = { alt: 'a', eyebrow: 'E', price: '1 Kč', brand: 'B', disclaimer: 'D' };
+  // Ink in the title area (x 680-1180, y 175-240): the pixels that are not the paper.
+  const ink = async (name) => {
+    const img = await raster(card({ ...item, name }, text));
+    const { width } = img;
+    const pixels = img.pixels; // a getter that copies: read it once
+    const paper = [0xf4, 0xef, 0xe4];
+    let n = 0;
+    for (let y = 175; y < 240; y += 1) {
+      for (let x = 680; x < 1180; x += 1) {
+        const i = (y * width + x) * 4;
+        if (paper.some((v, k) => Math.abs(pixels[i + k] - v) > 24)) n += 1;
+      }
+    }
+    return n;
+  };
+  assert.equal(await ink(''), 0, 'no title, no ink: the measure sees only text');
+  assert.ok((await ink('Svatý klid')) > 1500, 'the title is drawn');
 });

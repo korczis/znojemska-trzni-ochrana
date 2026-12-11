@@ -12,6 +12,23 @@ export function mergeQuery(changes) {
   window.history.replaceState(null, '', url);
 }
 
+// A bar fixed to the bottom of a phone steps aside (slides out and goes inert, so it takes no
+// focus) while any of the targets is in view: the footer it would cover, and the content it
+// would only repeat.
+export function stepAside(bar, targets) {
+  const inView = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) inView.add(entry.target);
+      else inView.delete(entry.target);
+    }
+    const away = inView.size > 0;
+    bar.classList.toggle('cta-bar-away', away);
+    bar.inert = away;
+  });
+  for (const target of targets) observer.observe(target);
+}
+
 export function isDark() {
   return document.documentElement.classList.contains('dark');
 }

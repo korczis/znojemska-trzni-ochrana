@@ -47,9 +47,10 @@
   [data-side].strana-on { @apply ring-2 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-900; }
   [data-side='bordel'].strana-on { @apply ring-red-500; }
   [data-side='klid'].strana-on { @apply ring-primary-500; }
-  [data-side].strana-dim { @apply opacity-50 max-lg:hidden; }
-  /* The mobile CTA bar steps aside over the hero and the order panel. */
-  [data-cta-bar].cta-bar-away { @apply translate-y-full; }
+  /* The side not chosen recedes without losing text contrast (WCAG AA): grey, not faded. */
+  [data-side].strana-dim { @apply grayscale max-lg:hidden; }
+  /* A phone's bottom bar steps aside (static/js/site.mjs stepAside). */
+  .cta-bar-away { @apply translate-y-full; }
 }
 
 /* The 50:50 teaser: bordel and klid pull the bar to and fro; still under reduced motion. */

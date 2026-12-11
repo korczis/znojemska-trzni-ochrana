@@ -1,8 +1,5 @@
 // @feature cenik
-import { existsSync } from 'node:fs';
 import { test, expect, cenik } from './fixtures.mjs';
-
-const TECHNOLOGIE = existsSync('content/technologie');
 
 test('the landing shows both sides 50:50 in derived order', async ({ page, request }) => {
   const c = await cenik(request);
@@ -57,9 +54,6 @@ test('the mobile menu opens (Flowbite collapse) and every link resolves', async 
     .evaluateAll((as) => as.map((a) => a.href));
   for (const href of new Set(hrefs.map((h) => h.split('#')[0]))) {
     if (href.startsWith('https://github.com/')) continue;
-    // The technology pages arrive with their own branch; until content/technologie/ exists the
-    // footer's links to them are asserted by href only (tests/e2e/sluzby.spec.mjs).
-    if (href.includes('/technologie/') && !TECHNOLOGIE) continue;
     expect((await request.get(href)).status(), href).toBe(200);
   }
 });

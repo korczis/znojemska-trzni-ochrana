@@ -1,8 +1,8 @@
 // The landing's own interactivity: the side switcher (?strana=), the service tour (a Flowbite
 // carousel that plays only without reduced motion, with a pause button, arrow keys and swipe),
-// the mobile CTA bar that steps aside over the hero and the order, and the scroll spy of the
+// the mobile CTA bar that steps aside over the hero, the order and the footer, and the scroll spy of the
 // section sub-nav. The order and the chart are app.mjs.
-import { mergeQuery } from './site.mjs';
+import { mergeQuery, stepAside } from './site.mjs';
 import { reducedMotion } from './viz.mjs';
 
 export const SIDES = ['bordel', 'klid'];
@@ -67,17 +67,11 @@ function initTour() {
 }
 
 function initCtaBar() {
-  const bar = document.getElementById('cta-bar');
-  const inView = new Set();
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) inView.add(entry.target);
-      else inView.delete(entry.target);
-    }
-    bar.classList.toggle('cta-bar-away', inView.size > 0);
-  });
-  observer.observe(document.getElementById('hero'));
-  observer.observe(document.getElementById('objednavka'));
+  stepAside(document.getElementById('cta-bar'), [
+    document.getElementById('hero'),
+    document.getElementById('objednavka'),
+    document.querySelector('[data-footer]'),
+  ]);
 }
 
 // The sub-nav marks the section crossing the upper third of the viewport.

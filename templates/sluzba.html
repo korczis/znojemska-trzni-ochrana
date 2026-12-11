@@ -277,7 +277,7 @@
 <section id="text" class="pb-12 scroll-mt-40 lg:pb-16" aria-label="Text o službě">
   {%- if page.toc | length > 0 %}
   <button type="button" data-drawer-target="toc-drawer" data-drawer-show="toc-drawer" aria-controls="toc-drawer" class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-medium text-gray-900 bg-white border border-gray-300 rounded-xl lg:hidden hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-800 dark:text-white dark:border-gray-600" data-toc-toggle>Obsah textu</button>
-  <div id="toc-drawer" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-white w-80 max-w-[85vw] dark:bg-gray-800" tabindex="-1" aria-labelledby="toc-drawer-label" data-toc-drawer>
+  <div id="toc-drawer" class="fixed top-0 left-0 z-40 h-screen p-4 overflow-y-auto transition-transform -translate-x-full bg-white w-80 max-w-[85vw] lg:hidden dark:bg-gray-800" tabindex="-1" aria-labelledby="toc-drawer-label" inert data-toc-drawer>
     <h2 id="toc-drawer-label" class="mb-4 text-base font-semibold text-gray-500 uppercase dark:text-gray-400">Obsah</h2>
     <button type="button" data-drawer-hide="toc-drawer" aria-controls="toc-drawer" class="absolute top-3 end-3 inline-flex items-center justify-center w-8 h-8 text-gray-400 rounded-lg hover:bg-gray-200 hover:text-gray-900 dark:hover:bg-gray-600 dark:hover:text-white"><span aria-hidden="true">&times;</span><span class="sr-only">Zavřít obsah</span></button>
     <ul class="space-y-2 text-sm">
@@ -369,7 +369,7 @@
 </section>
 
 {#- The order bar, sticky at the bottom on mobile. -#}
-<div class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 px-4 py-3 bg-white/95 border-t border-gray-200 shadow-lg backdrop-blur md:hidden dark:bg-gray-800/95 dark:border-gray-700" data-sticky-order>
+<div class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 px-4 py-3 transition-transform bg-white/95 border-t border-gray-200 shadow-lg backdrop-blur md:hidden dark:bg-gray-800/95 dark:border-gray-700" data-sticky-order>
   <span class="min-w-0"><span class="block text-sm font-bold truncate">{{ d.name }}</span><span class="block text-xs text-gray-500 tabular-nums dark:text-gray-400">{{ d.priceLine }}</span></span>
   <a href="{{ order_href }}" class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white rounded-xl focus:ring-4 {{ btn }}" data-sticky-order-link>Objednat</a>
 </div>

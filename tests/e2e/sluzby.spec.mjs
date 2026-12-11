@@ -131,7 +131,10 @@ test('the breadcrumb, the chips and the pager lead to their pages', async ({ pag
   await page.locator('[data-kind-chip]').click();
   await expect(page).toHaveURL(new RegExp(`/sluzby/druh/${s.kind}/$`));
   await expect(page.locator(`[data-card="${s.id}"]`)).toBeVisible();
-  await page.locator(`[data-card="${s.id}"] [data-card-link]`).click();
+  // The whole card is the link (stretched): a click anywhere on it opens its service.
+  await page.locator(`[data-card="${s.id}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`/sluzby/${s.id}/$`));
+  await expect(page.locator('h1')).toHaveText(s.name);
   await page.locator('[data-side-chip]').first().click();
   await expect(page).toHaveURL(/\/sluzby\/bordel\/$/);
   await expect(page.locator('[data-card]')).toHaveCount(c.sides.bordel.length);
@@ -158,10 +161,21 @@ test('the calculator prices through the quote and carries the count to the order
   );
   await expect(page.locator('[data-cta="hero"]')).toHaveAttribute('href', new RegExp(`${s.id}:3`));
   await page.locator('[data-step="-1"]').click();
-  await page.locator('#pocet').fill('');
+  // Typing over the selection gives what was typed: the field is never rewritten mid-typing.
+  const field = page.locator('#pocet');
+  await field.selectText();
+  await page.keyboard.type('5');
+  await expect(field).toHaveValue('5');
+  await expect(page.locator('#celkem')).toHaveText(kc(s.price * 5));
+  await field.fill('');
+  await expect(field).toHaveValue('');
   await expect(page.locator('#celkem')).toHaveText(kc(s.price));
-  await page.locator('#pocet').fill('500');
-  await expect(page.locator('#pocet')).toHaveValue('99');
+  await field.blur();
+  await expect(field).toHaveValue('1');
+  await field.fill('500');
+  await expect(field).toHaveValue('500');
+  await field.blur();
+  await expect(field).toHaveValue('99');
   await page.locator('#pocet').fill('2');
   await page.locator('#objednat-odkaz').click();
   await expect(page.locator(`[data-line="${s.id}"] [data-qty]`)).toHaveText('2');
@@ -306,10 +320,42 @@ test('the fat footer names every service, the specials, the project and the tech
       (p) => `/znojemska-trzni-ochrana/technologie/${p}`,
     ),
   );
+  // Every footer link on a sample of page kinds answers: the landing, a service page, the
+  // showcase and the technology section.
+  const answered = new Set();
+  for (const path of ['', `sluzby/${c.sides.klid[0].id}/`, 'vitrina/', 'technologie/']) {
+    await page.goto(path);
+    const links = await page
+      .locator('footer a[href]')
+      .evaluateAll((as) => as.map((a) => a.href.split('#')[0]));
+    expect(links.length, path).toBeGreaterThan(20);
+    for (const href of links.filter((h) => !h.startsWith('https://github.com/'))) {
+      if (answered.has(href)) continue;
+      expect((await request.get(href)).status(), `${path}: ${href}`).toBe(200);
+      answered.add(href);
+    }
+  }
+  await page.goto('sluzby/');
   await expect(page.locator('footer')).toContainText(c.meta.motto);
   await page.locator('[data-back-to-top]').click();
   await expect(page).toHaveURL(/#top$/);
   await expect(page.locator('nav a[aria-current="page"]').first()).toHaveText('Služby');
+});
+
+test('at 1280px Tab never stops inside the closed contents drawer', async ({ page, request }) => {
+  const c = await cenik(request);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(`sluzby/${c.sides.klid[0].id}/`);
+  await expect(page.locator('[data-toc-drawer]')).toHaveJSProperty('inert', true);
+  const stops = await page.locator('[data-toc-drawer] a, [data-toc-drawer] button').count();
+  expect(stops).toBeGreaterThan(0);
+  for (let i = 0; i < 80; i += 1) {
+    await page.keyboard.press('Tab');
+    const inside = await page
+      .locator('[data-toc-drawer]')
+      .evaluate((d) => d.contains(document.activeElement));
+    expect(inside, `Tab ${i + 1}`).toBe(false);
+  }
 });
 
 test.describe('on a phone', () => {
@@ -326,8 +372,26 @@ test.describe('on a phone', () => {
       );
       await expect(page.locator('[data-sticky-order]')).toBeVisible();
     }
+    const drawer = page.locator('[data-toc-drawer]');
     await page.locator('[data-toc-toggle]').click();
-    await expect(page.locator('[data-toc-drawer]')).toBeInViewport();
+    await expect(drawer).toBeInViewport();
+    // Opening puts focus inside; the close button returns it to the toggle.
+    await expect.poll(() => drawer.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+    await drawer.locator('[data-drawer-hide]').first().click();
+    await expect(page.locator('[data-toc-toggle]')).toBeFocused();
+    await expect(drawer).toHaveJSProperty('inert', true);
+    // At the footer the order bar steps aside: its last row is clickable, the bar is inert.
+    await page.locator('[data-footer]').evaluate((f) => f.scrollIntoView({ block: 'end' }));
+    const bar = page.locator('[data-sticky-order]');
+    await expect(bar).toHaveJSProperty('inert', true);
+    await expect
+      .poll(() =>
+        page.locator('[data-back-to-top]').evaluate((a) => {
+          const r = a.getBoundingClientRect();
+          return a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+        }),
+      )
+      .toBe(true);
     await page.goto('sluzby/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       390,

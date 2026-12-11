@@ -18,14 +18,22 @@ export function readToml(root, file) {
   return parse(readFileSync(join(root, file), 'utf8'));
 }
 
+// The group pages under /sluzby/ (scripts/pages.mjs): no service or bundle may take their slug.
+export const GROUP_SLUGS = [...SIDES, 'balicky', 'druh'];
+
 export function invariants(raw) {
   const problems = [];
   const services = raw.service ?? [];
   const ids = new Set();
+  const all = new Set();
+  for (const item of [...services, ...(raw.bundle ?? [])]) {
+    if (all.has(item.id)) problems.push(`duplicate id ${item.id}`);
+    all.add(item.id);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.id)) problems.push(`id ${item.id} is not kebab-case`);
+    if (GROUP_SLUGS.includes(item.id)) problems.push(`id ${item.id} is a group page's slug`);
+  }
   for (const s of services) {
-    if (ids.has(s.id)) problems.push(`duplicate id ${s.id}`);
     ids.add(s.id);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id)) problems.push(`id ${s.id} is not kebab-case`);
     if (!SIDES.includes(s.side)) problems.push(`${s.id}: unknown side ${s.side}`);
     if (!Object.hasOwn(raw.kinds, s.kind)) problems.push(`${s.id}: unknown kind ${s.kind}`);
     if (!(Number.isInteger(s.price) && s.price > 0)) problems.push(`${s.id}: price ${s.price}`);
@@ -45,6 +53,9 @@ export function invariants(raw) {
   }
   for (const b of raw.bundle ?? []) {
     for (const id of b.includes) if (!ids.has(id)) problems.push(`${b.id} includes unknown ${id}`);
+    // A bundle's page mirrors a bordel and a klid service: it needs one of each side.
+    const sides = new Set(b.includes.map((id) => services.find((s) => s.id === id)?.side));
+    if (!SIDES.every((side) => sides.has(side))) problems.push(`${b.id} is not of both sides`);
   }
   return problems;
 }

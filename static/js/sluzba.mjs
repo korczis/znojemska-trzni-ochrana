@@ -4,7 +4,7 @@
 import { MAX_QTY, formatKc, formatOrder, quote } from './quote.mjs';
 import { chartOption } from './chart-option.mjs';
 import { ecInit } from './viz.mjs';
-import { isDark, mergeQuery } from './site.mjs';
+import { isDark, mergeQuery, stepAside } from './site.mjs';
 
 const json = (id) => JSON.parse(document.getElementById(id).textContent);
 const $ = (id) => document.getElementById(id);
@@ -16,9 +16,16 @@ const unitsOrder = (page, n) =>
 function initCalculator(cenik, page) {
   const input = $('pocet');
   const base = $('objednat-odkaz').dataset.base;
+  // The count as typed, held to 1..MAX_QTY; an empty or partial field counts as 1.
+  const count = () => Math.min(MAX_QTY, Math.max(1, Number.parseInt(input.value, 10) || 1));
+  // While typing the field is the reader's: the total follows, the text is never rewritten.
+  // Leaving the field (change) or a stepper writes the held count back.
+  const settle = () => {
+    input.value = String(count());
+    render();
+  };
   const render = () => {
-    const n = Math.min(MAX_QTY, Math.max(1, Number.parseInt(input.value, 10) || 1));
-    input.value = String(n);
+    const n = count();
     const order = unitsOrder(page, n);
     const q = quote(cenik, order);
     $('mezisoucet').textContent = formatKc(q.gross);
@@ -29,12 +36,13 @@ function initCalculator(cenik, page) {
   };
   for (const button of document.querySelectorAll('[data-step]')) {
     button.addEventListener('click', () => {
-      input.value = String(Number(input.value) + Number(button.dataset.step));
-      render();
+      input.value = String(count() + Number(button.dataset.step));
+      settle();
     });
   }
   input.addEventListener('input', render);
-  render();
+  input.addEventListener('change', settle);
+  settle();
 }
 
 // The price ladder of both sides with this page's pair in full colour; a bar opens its service.
@@ -71,6 +79,23 @@ function initSpy() {
     { rootMargin: '-40% 0px -55% 0px' },
   );
   for (const id of links.keys()) observer.observe($(id));
+}
+
+// The contents drawer (mobile): inert while closed, so its links take no Tab stop; opening it
+// moves focus inside, closing it returns focus to its toggle (without scrolling there).
+function initDrawer() {
+  const drawer = document.querySelector('[data-toc-drawer]');
+  if (!drawer) return;
+  const toggle = document.querySelector('[data-toc-toggle]');
+  const sync = () => {
+    const open = !drawer.classList.contains('-translate-x-full');
+    if (open !== drawer.inert) return;
+    const inside = drawer.contains(document.activeElement);
+    drawer.inert = !open;
+    if (open) drawer.querySelector('a[href]').focus();
+    else if (inside) toggle.focus({ preventScroll: true });
+  };
+  new MutationObserver(sync).observe(drawer, { attributes: true, attributeFilter: ['class'] });
 }
 
 // A link to a tab's content (the unit chip, the unit fact) first opens that tab.
@@ -114,5 +139,9 @@ if ($('sluzba-data')) {
   initChart(cenik, page);
   initSpy();
   initTabLinks();
+  initDrawer();
+  stepAside(document.querySelector('[data-sticky-order]'), [
+    document.querySelector('[data-footer]'),
+  ]);
 }
 if ($('hledat')) initSearch();
