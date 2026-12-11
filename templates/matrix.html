@@ -6,37 +6,76 @@
 {% block content %}
 {%- set matrix = load_data(path="static/api/v1/matrix.json") -%}
 {%- set bp = config.extra.base_path -%}
+{%- set span = matrix.columns | length -%}
+{%- set span = span + 1 -%}
 <h1 class="mb-2 text-3xl font-extrabold">{{ page.title }}: matice existence</h1>
 <p class="max-w-3xl mb-6 text-gray-500 dark:text-gray-400" data-explains="matice">
   Funkce existuje, jen když je otestovaná, zdokumentovaná, vynucená, vidět na webu, nasazená,
   vysvětlená, interaktivní a dostupná přes API a MCP. Tabulka se odvozuje při buildu
   z <code>data/features.toml</code> a z repozitáře; build ji odmítne, když má mezeru.
-  Mezer teď: <strong data-gaps>{{ matrix.gaps }}</strong>.
+  Mezer teď: <strong data-gaps>{{ matrix.gaps }}</strong>. Každá buňka je odkaz na svůj důkaz
+  (test, řádek README, gate, stránku, endpoint, nástroj MCP), mezera a důvod „nevztahuje se“
+  vedou na záznam funkce. Filtr se ukládá do adresy, odkaz na něj jde poslat dál.
 </p>
-<div class="overflow-x-auto bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700">
-  <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
-    <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
-      <tr>
-        <th scope="col" class="px-4 py-3">Funkce</th>
-        {%- for c in matrix.columns %}<th scope="col" class="px-2 py-3 text-center">{{ c }}</th>{% endfor %}
-      </tr>
-    </thead>
-    <tbody>
-      {%- for f in matrix.features %}
-      <tr class="border-b border-gray-200 dark:border-gray-700" data-feature="{{ f.id }}">
-        <th scope="row" class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"><a href="{{ config.extra.site_root }}{{ f.page }}" class="hover:underline">{{ f.name }}</a></th>
-        {%- for c in matrix.columns %}
-        {%- set cell = f.cells[c] %}
-        <td class="px-2 py-3 text-center" title="{% if cell.ok %}{{ cell.evidence }}{% else %}{{ cell.problem }}{% endif %}">
-          {%- if not cell.ok %}<span class="text-red-600 dark:text-red-400" aria-label="mezera">✗</span>
-          {%- elif cell.na %}<span class="text-gray-400" aria-label="nevztahuje se">·</span>
-          {%- else %}<span class="text-green-600 dark:text-green-400" aria-label="důkaz">✓</span>{% endif -%}
-        </td>
+<div class="relative bg-white border border-gray-200 shadow-sm dark:bg-gray-800 dark:border-gray-700 sm:rounded-lg" data-interactive="matice" data-matrix>
+  <div class="flex flex-col items-stretch justify-between p-4 space-y-3 md:flex-row md:items-center md:space-y-0 md:space-x-4">
+    <div class="w-full md:w-1/2">
+      <label for="matrix-search" class="sr-only">Hledat funkci</label>
+      <div class="relative w-full">
+        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+          <svg class="w-5 h-5 text-gray-500 dark:text-gray-400" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+        </div>
+        <input type="search" id="matrix-search" data-filter-q autocomplete="off" placeholder="Hledat funkci" class="block w-full p-2 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+      </div>
+    </div>
+    <div class="flex flex-col items-stretch w-full space-y-2 md:w-auto md:flex-row md:items-center md:space-y-0 md:space-x-3">
+      <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Stav buněk">
+        <button type="button" data-filter-stav="vse" aria-pressed="true" class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-s-lg hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-2 focus:ring-primary-700 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:bg-gray-600 dark:aria-pressed:bg-gray-600">Vše</button>
+        <button type="button" data-filter-stav="mezery" aria-pressed="false" class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border-t border-b border-gray-200 hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-2 focus:ring-primary-700 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:bg-gray-600 dark:aria-pressed:bg-gray-600">Jen mezery</button>
+        <button type="button" data-filter-stav="na" aria-pressed="false" class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-e-lg hover:bg-gray-100 hover:text-primary-700 focus:z-10 focus:ring-2 focus:ring-primary-700 aria-pressed:bg-gray-100 aria-pressed:text-primary-700 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:bg-gray-600 dark:aria-pressed:bg-gray-600">Jen nevztahuje se</button>
+      </div>
+      <label for="matrix-column" class="sr-only">Sloupec</label>
+      <select id="matrix-column" data-filter-sloupec class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-500 focus:border-primary-500 block p-2 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:focus:ring-primary-500 dark:focus:border-primary-500">
+        <option value="">Všechny sloupce</option>
+        {%- for c in matrix.columns %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+      <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+          <th scope="col" class="px-4 py-3">Funkce</th>
+          {%- for c in matrix.columns %}<th scope="col" class="px-2 py-3 text-center" data-column="{{ c }}">{{ c }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for f in matrix.features %}
+        <tr class="border-b border-gray-200 dark:border-gray-700" data-feature="{{ f.id }}" data-name="{{ f.name }}">
+          <th scope="row" class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap dark:text-white"><a href="{{ config.extra.site_root }}{{ f.page }}" class="hover:underline">{{ f.name }}</a></th>
+          {%- for c in matrix.columns %}
+          {%- set cell = f.cells[c] %}
+          <td class="px-2 py-3 text-center" data-column="{{ c }}" data-state="{% if not cell.ok %}gap{% elif cell.na %}na{% else %}ok{% endif %}">
+            <a href="{{ cell.href }}" class="inline-block px-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700" title="{% if cell.ok %}{{ cell.evidence }}{% else %}{{ cell.problem }}{% endif %}">
+            {%- if not cell.ok %}<span class="text-red-600 dark:text-red-400" aria-label="mezera">✗</span>
+            {%- elif cell.na %}<span class="text-gray-400" aria-label="nevztahuje se">·</span>
+            {%- else %}<span class="text-green-600 dark:text-green-400" aria-label="důkaz">✓</span>{% endif -%}
+            </a>
+          </td>
+          {%- endfor %}
+        </tr>
         {%- endfor %}
-      </tr>
-      {%- endfor %}
-    </tbody>
-  </table>
+        <tr hidden data-matrix-empty>
+          <td colspan="{{ span }}" class="px-4 py-6 text-center text-gray-500 dark:text-gray-400">Žádná funkce neodpovídá filtru.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="p-4 text-sm text-gray-500 dark:text-gray-400" aria-live="polite">Zobrazeno <strong class="text-gray-900 dark:text-white" data-matrix-shown>{{ matrix.features | length }}</strong> z <strong class="text-gray-900 dark:text-white">{{ matrix.features | length }}</strong> funkcí</p>
 </div>
-<p class="mt-3 text-xs text-gray-500 dark:text-gray-400">✓ důkaz (najeďte myší) · · nevztahuje se, s důvodem · ✗ mezera. Strojově: <a class="underline" href="{{ bp }}api/v1/matrix.json">/api/v1/matrix.json</a>.</p>
+<p class="mt-3 text-xs text-gray-500 dark:text-gray-400">✓ důkaz (klik vede na něj) · · nevztahuje se, s důvodem · ✗ mezera. Strojově: <a class="underline" href="{{ bp }}api/v1/matrix.json">/api/v1/matrix.json</a>.</p>
 {% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ config.extra.base_path }}js/matice.mjs"></script>
+{% endblock scripts %}

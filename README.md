@@ -24,7 +24,10 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages a stdio MCP server s nástroji `cenik`,
   `kalkulace`, `dorovnat` a `matice`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
-  vysvětlení, interaktivitě, API a MCP; build odmítne mezeru.
+  vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
+  důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
+  záznam funkce). Tabulka jde filtrovat podle názvu, stavu buněk a sloupce a filtr žije
+  v adrese (`/projekt/?q=matice&stav=na&sloupec=api`), zpět a vpřed ho obnoví.
 
 ## Ceník
 
@@ -118,7 +121,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Přetahovaná | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
 | Zapal stánek | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | JSON API a MCP | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
-| Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
+| Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->
