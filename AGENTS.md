@@ -21,3 +21,21 @@ GitHub Pages, with a static JSON API, a stdio MCP server and an existence matrix
 - **Adding a feature:** add it to `data/features.toml`, then make every column of the matrix
   true (tests, README, gate, page, `data-explains`, `data-interactive`, API path, MCP tool) or
   give the column a written `*_reason`.
+
+## Commands
+
+- `just setup` (yarn install, which also points `core.hooksPath` at `.githooks`, plus Chromium);
+  `just dev` serves on http://127.0.0.1:1111/; `just verify` is the gate; `yarn format` fixes lint.
+- Zola must match `.zola-version`; `verify.sh` and the pre-commit hook refuse any other version.
+- `static/api/`, `static/revision.txt`, `static/css/app.css` and `public/` are build output
+  (gitignored): run `yarn build` after changing `data/`, styles or templates.
+- One unit test: `node --test tests/unit/quote.test.mjs` (add `--test-name-pattern '<name>'`).
+- One e2e spec: `yarn build && yarn playwright test tests/e2e/order.spec.mjs -g '<title>'`.
+  Playwright serves the built `public/` under `/znojemska-trzni-ochrana/` on port 4317, so a
+  stale build tests stale code. Against production: `BASE_URL=<pages url> yarn test:e2e`.
+- E2e specs import `test`/`expect` from `tests/e2e/fixtures.mjs` (not `@playwright/test`):
+  the fixture records browser coverage, and `cenik(request)` gives prices from the API, so
+  tests never hard-code numbers.
+- `yarn coverage` only judges what `verify.sh` collected (`NODE_V8_COVERAGE`, `COVERAGE_DIR`);
+  run the whole gate to check coverage. An exemption goes in `data/coverage-exemptions.toml`
+  (none exist yet) with a written reason.
