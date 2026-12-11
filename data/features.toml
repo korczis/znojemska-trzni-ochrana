@@ -53,11 +53,11 @@ api = "/api/v1/cenik.json"
 mcp_reason = "Graf je pohled na ceník; jeho data vrací MCP nástroj cenik."
 
 [[feature]]
-id = "zapal-stanek"
-name = "Zapal stánek"
+id = "rozsviceni-s-pompou"
+name = "Rozsvícení s pompou"
 tests = ["tests/e2e/leaflet.spec.mjs"]
 gate = "test:e2e"
-page = "/zapal-stanek/"
+page = "/rozsviceni-s-pompou/"
 interactive = true
 api = "/api/v1/cenik.json"
 mcp = "cenik"
@@ -75,9 +75,9 @@ mcp = "cenik"
 [[feature]]
 id = "matice"
 name = "Matice existence"
-tests = ["tests/unit/matrix.test.mjs", "tests/e2e/api.spec.mjs"]
+tests = ["tests/unit/matrix.test.mjs", "tests/e2e/api.spec.mjs", "tests/e2e/matrix.spec.mjs"]
 gate = "matrix"
 page = "/projekt/"
-interactive_reason = "Odvozená tabulka důkazů; každá buňka odkazuje na svůj důkaz."
+interactive = true
 api = "/api/v1/matrix.json"
 mcp = "matice"

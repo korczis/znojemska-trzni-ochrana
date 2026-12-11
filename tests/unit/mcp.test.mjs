@@ -30,7 +30,7 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
     call(4, 'cenik', {}),
     call(5, 'cenik', { side: 'klid' }),
     call(6, 'kalkulace', { order: { 'vanocni-bordel': 1, 'svaty-klid': 1 } }),
-    call(7, 'dorovnat', { order: { 'zapal-stanek': 1 } }),
+    call(7, 'dorovnat', { order: { 'rozsviceni-s-pompou': 1 } }),
     call(8, 'matice', {}),
     call(9, 'kalkulace', { order: { neznama: 1 } }),
     call(10, 'nic', {}),
