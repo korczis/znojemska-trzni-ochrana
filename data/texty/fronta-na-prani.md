@@ -112,6 +112,6 @@ Sněhulák ve frontě zastaví aspoň děti, a za dětmi chodí dospělí. Kdyby
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Frontu na přání přidáte tlačítkem plus, za každou čtvrthodinu jednou, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje a dostupnost herců tím ještě není potvrzená. Termín, délku a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační; konečnou řekneme, až budeme znát podrobnosti.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Frontu na přání přidáte tlačítkem plus, za každou čtvrthodinu jednou, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje a dostupnost herců tím ještě není potvrzená. Termín, délku a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační; konečnou řekneme, až budeme znát podrobnosti.
 
 Kdo je poslední? Sněhulák. Ale vy máte přednost.

@@ -105,7 +105,7 @@ Spor o hřebíček a skořici je samostatná disciplína. Na tu je na červené 
 
 ## Jak poptat
 
-Hráškové příměří si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete ceremonii, počet sporů a pošlete. Nic neplatíte a nic se nerezervuje. Termín i podrobnosti, třeba jaký salát prodáváte a kam postavit misky, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
+Hráškové příměří si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete ceremonii, počet sporů a pošlete. Nic neplatíte a nic se nerezervuje. Termín i podrobnosti, třeba jaký salát prodáváte a kam postavit misky, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

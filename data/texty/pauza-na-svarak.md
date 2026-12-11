@@ -110,7 +110,7 @@ Samozřejmě. Herec ji přečte nahlas a s dramatickou pauzou. Doporučujeme ale
 
 ## Jak poptat
 
-Pauzu na svařák si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet desetiminutových jednotek a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas pauzy i podrobnosti s vámi potvrdíme osobně. Uvedená cena je orientační; konečnou řekneme při potvrzení.
+Pauzu na svařák si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet desetiminutových jednotek a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas pauzy i podrobnosti s vámi potvrdíme osobně. Uvedená cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

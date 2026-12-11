@@ -107,6 +107,6 @@ Můžete, ale nedoporučujeme to. Someliér by musel vymyslet nová přirovnán�
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Svařákového someliéra přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a termín tím není potvrzený. Den, hodinu a místo u vašeho pultu s vámi domluvíme a potvrdíme osobně; při té domluvě se také zeptáme na jednu věc o vašem receptu, kterou smí someliér „uhodnout“. Cena je orientační.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Svařákového someliéra přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a termín tím není potvrzený. Den, hodinu a místo u vašeho pultu s vámi domluvíme a potvrdíme osobně; při té domluvě se také zeptáme na jednu věc o vašem receptu, kterou smí someliér „uhodnout“. Cena je orientační.
 
 Pevná struktura, dlouhý dozvuk. A ještě pořád.

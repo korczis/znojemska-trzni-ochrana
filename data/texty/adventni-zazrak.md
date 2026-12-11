@@ -98,7 +98,7 @@ Protože zázraky jsou vzácné, potřebují vypravěče i zázračného zákazn
 
 ## Jak poptat
 
-Adventní zázrak si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet zázraků a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas i to, co si zázračný zákazník u vás koupí, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
+Adventní zázrak si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet zázraků a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas i to, co si zázračný zákazník u vás koupí, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

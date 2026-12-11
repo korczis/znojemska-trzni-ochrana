@@ -111,7 +111,7 @@ Koleda mrazu nevadí, spíš naopak: v mraze se šepot nese dál. O počasí se 
 
 ## Jak poptat
 
-Koledovou karanténu si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet refrénů a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas i podrobnosti s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
+Koledovou karanténu si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet refrénů a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas i podrobnosti s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

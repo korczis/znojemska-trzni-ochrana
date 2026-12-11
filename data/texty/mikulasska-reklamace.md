@@ -112,6 +112,6 @@ Ano, po celý advent. Čert tvrdí, že uhlí se reklamuje celoročně a že rek
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Mikulášskou reklamaci přidáte tlačítkem plus, jednou za každý výstup, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje a dostupnost čerta, anděla i Mikuláše tím ještě není potvrzená; kolem šestého prosince mají přirozeně nabitý kalendář. Termín, místo u vašeho stánku a náhradu, kterou si čert vybere, s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pokud chcete trh vyvážit, přidejte do poptávky i [Ježíškův audit](/znojemska-trzni-ochrana/sluzby/jeziskuv-audit/).
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Mikulášskou reklamaci přidáte tlačítkem plus, jednou za každý výstup, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje a dostupnost čerta, anděla i Mikuláše tím ještě není potvrzená; kolem šestého prosince mají přirozeně nabitý kalendář. Termín, místo u vašeho stánku a náhradu, kterou si čert vybere, s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pokud chcete trh vyvážit, přidejte do poptávky i [Ježíškův audit](/znojemska-trzni-ochrana/sluzby/jeziskuv-audit/).
 
 Uhlí se reklamuje, účtenka se jí. A čert za náhradu vždycky zaplatí, ve Znojmě i v pekle.

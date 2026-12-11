@@ -103,6 +103,6 @@ Tolik, kolik se vejde na místo pro diváky. Pokud jich bude víc, než unesete,
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Živý betlém bez scénáře přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a dostupnost souboru tím ještě není potvrzená. Termín, místo pro kulisy a dar, který král přinese z vašeho pultu, s vámi domluvíme a potvrdíme osobně. Cena je orientační. Jak představení dopadne, nevíme. To je na něm to nejlepší.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Živý betlém bez scénáře přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a dostupnost souboru tím ještě není potvrzená. Termín, místo pro kulisy a dar, který král přinese z vašeho pultu, s vámi domluvíme a potvrdíme osobně. Cena je orientační. Jak představení dopadne, nevíme. To je na něm to nejlepší.
 
 Myrha nebude. Bramborák možná. A na znojemských adventních trzích se u toho bude tleskat.

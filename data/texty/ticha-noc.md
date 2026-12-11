@@ -109,7 +109,7 @@ Hodí, a děti ji mají často nejraději. Rychle pochopí, že jde o hru, a za�
 
 ## Jak poptat
 
-Tichou noc si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet vystoupení a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost sboru tím není potvrzena. Termín, čas i místo u vašeho stánku s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
+Tichou noc si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet vystoupení a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost sboru tím není potvrzena. Termín, čas i místo u vašeho stánku s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

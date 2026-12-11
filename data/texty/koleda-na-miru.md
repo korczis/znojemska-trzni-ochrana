@@ -111,6 +111,6 @@ Můžete a doporučujeme to. Od chvíle, kdy odejdeme, je to vaše koleda. Zazp�
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Koledu na míru přidáte tlačítkem plus, jednou za každou sloku, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje. Termín, počet slok a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pokud si nejste jistí, poptejte jednu sloku; o druhé se domluvíme, až uslyšíte, jak ji zpívá půl náměstí.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Koledu na míru přidáte tlačítkem plus, jednou za každou sloku, a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí ani nerezervuje. Termín, počet slok a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pokud si nejste jistí, poptejte jednu sloku; o druhé se domluvíme, až uslyšíte, jak ji zpívá půl náměstí.
 
 Každé zboží si zaslouží svou koledu, i to, které se ve Znojmě prodává poprvé. Některé dokonce dvě sloky.

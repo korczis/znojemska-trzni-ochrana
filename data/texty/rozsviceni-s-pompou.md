@@ -110,6 +110,6 @@ Můžete, ale každý stánek má vlastní ceremonii. Hromadné rozsvícení ned
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Rozsvícení s pompou přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Totéž jde i z [letáku](/znojemska-trzni-ochrana/rozsviceni-s-pompou/). Nic se tím neplatí, nic se nerezervuje a večer tím ještě není potvrzený. Datum, hodinu rozsvícení a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pak si připravte řetěz a počkejte na tmu.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): Rozsvícení s pompou přidáte tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Totéž jde i z [letáku](/znojemska-trzni-ochrana/rozsviceni-s-pompou/). Nic se tím neplatí, nic se nerezervuje a večer tím ještě není potvrzený. Datum, hodinu rozsvícení a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena je orientační. Pak si připravte řetěz a počkejte na tmu.
 
 Fanfáry. Odpočítávání. Stánek v plné záři. Na znojemských adventních trzích to stačí.

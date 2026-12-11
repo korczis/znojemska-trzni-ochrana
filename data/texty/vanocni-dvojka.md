@@ -105,7 +105,7 @@ Pak máte v poptávce pět bordelů, pět klidů a dvě stě padesát korun dole
 
 ## Jak poptat
 
-Vánoční dvojku si poskládáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka): přidáte Vánoční bordel a Svatý klid, sleva se do orientační ceny započte sama, a pošlete nezávaznou poptávku. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, časy obou představení i podrobnosti s vámi potvrdíme osobně. Uvedené ceny jsou orientační; konečnou částku řekneme při potvrzení.
+Vánoční dvojku si poskládáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka): přidáte Vánoční bordel a Svatý klid, sleva se do orientační ceny započte sama, a pošlete nezávaznou poptávku. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, časy obou představení i podrobnosti s vámi potvrdíme osobně. Uvedené ceny jsou orientační; konečnou částku řekneme při potvrzení.
 
 ---
 

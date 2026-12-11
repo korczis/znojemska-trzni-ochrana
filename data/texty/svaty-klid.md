@@ -107,7 +107,7 @@ Pak jste u nás vítáni. Rádi vás vyslechneme. Stačí si nás objednat.
 
 ## Jak poptat
 
-Svatý klid si nekupujete na místě, ale poptáváte. V [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) sestavíte nezávaznou poptávku: vyberete představení a počet stánků a pošlete ji. Nic neplatíte a nic se tím nerezervuje. Termín, místo u vašeho stánku i podrobnosti s vámi potvrdíme osobně, a teprve tehdy je domluveno. Cena v ceníku je orientační; konečnou částku vám řekneme při potvrzení.
+Svatý klid si nekupujete na místě, ale poptáváte. V [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) sestavíte nezávaznou poptávku: vyberete představení a počet stánků a pošlete ji. Nic neplatíte a nic se tím nerezervuje. Termín, místo u vašeho stánku i podrobnosti s vámi potvrdíme osobně, a teprve tehdy je domluveno. Cena v ceníku je orientační; konečnou částku vám řekneme při potvrzení.
 
 ---
 

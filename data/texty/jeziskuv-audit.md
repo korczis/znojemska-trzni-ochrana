@@ -97,7 +97,7 @@ Nemůžete. Diplom bez auditu by byl jen papír. S auditem je to papír s příb
 
 ## Jak poptat
 
-Ježíškův audit si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet stánků a pošlete. Nic neplatíte a nic se nerezervuje. Termín, čas i podrobnosti, třeba jak se má váš stánek na diplomu jmenovat, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
+Ježíškův audit si poptáte v [panelu Nezávazná poptávka](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet stánků a pošlete. Nic neplatíte a nic se nerezervuje. Termín, čas i podrobnosti, třeba jak se má váš stánek na diplomu jmenovat, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 

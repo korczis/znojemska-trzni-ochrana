@@ -111,6 +111,6 @@ Pak výstup splnil, co měl, a teď potřebujete druhou stranu vesty. Poptejte [
 
 ## Jak poptat
 
-V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): přidáte Vánoční bordel tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a termín tím ještě není potvrzený. Datum, čas a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena v ceníku je orientační; konečnou řekneme, až budeme znát termín a rozsah.
+V panelu Nezávazná poptávka na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): přidáte Vánoční bordel tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a termín tím ještě není potvrzený. Datum, čas a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena v ceníku je orientační; konečnou řekneme, až budeme znát termín a rozsah.
 
 Ticho u stánku není osud, ani ve Znojmě. Je to jen bordel, který ještě nezačal.
