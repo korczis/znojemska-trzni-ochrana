@@ -1,165 +1,116 @@
-Na vánočních trzích se zpívá všude. Zpívají sbory, zpívají reproduktory, zpívají skupinky
-přátel s kelímky a zpívá i ten pán u kotlíku, který zná jen první dva verše. Ve vší té hudbě
-existuje jedna vzácnost, kterou si nikdo nedovolí: ticho. Opravdové, slavnostní, nacvičené
-ticho. **Tichá noc** ho přináší přímo k vašemu stánku. Sbor nastoupí, tři minuty slavnostně
-mlčí a ukloní se. Přídavek je ještě tišší.
+Na vánočních trzích se zpívá všude. Zpívají sbory, zpívají reproduktory, zpívají skupinky přátel s kelímky a zpívá i ten pán u kotlíku, který zná jen první dva verše. Ve vší té hudbě je jedna věc vzácnější než zlatý perníček: ticho. Proto hraje Znojemská tržní ochrana **Tichou noc**, představení pro váš stánek. Sbor nastoupí, tři minuty slavnostně mlčí a ukloní se. Přídavek je ještě tišší.
 
 ## Co to je
 
-Tichá noc je koncertní služba modré strany vesty Znojemské tržní ochrany. Stojí 650 Kč za
-vystoupení. Vystoupení má pevný program: nástup, tři minuty mlčení, úklona. Na požádání
-přídavek. Sbor je skutečný, úbor je slavnostní, postoje jsou nacvičené a mlčení je
-provedeno s takovou pečlivostí, že by se za něj nemusel stydět žádný koncertní sál.
+Tichá noc je komická scénka němého sboru, kterou si objednáváte pro svůj vlastní stánek na znojemských adventních trzích. Orientační cena je 650 Kč za vystoupení. Přijde malý sbor ve vestách otočených modrou stranou ven, seřadí se u vašeho pultu, sbormistr zvedne ruce a celý sbor tři minuty slavnostně, soustředěně a s plným nasazením mlčí.
 
-Služba vychází z jednoduchého pozorování: když se u stánku tísní příliš mnoho lidí, nejde
-je odvést, nejde je okřiknout a nejde jim zakázat zpívat. Jde jim ale nabídnout něco tak
-neobvyklého, že se zastaví, ztichnou a na chvíli zapomenou tlačit. Lidé jsou zvyklí, že
-sbor zpívá. Když sbor nezpívá, poslouchají ještě pozorněji.
+Je to divadlo, a všichni kolem to poznají. Sbormistr diriguje ticho stejně vážně, jako by dirigoval oratorium. Zpěváci otvírají ústa jen symbolicky, nádechy mají synchronizované a výrazy hluboce procítěné. Kdo se zastaví, zažije nejtišší koncert adventu, a je to zážitek překvapivě silný.
+
+Tichá noc nikoho neumlčuje. Nemá ambici ztišit trh, sousední stánky ani pouliční muzikanty. Ticho, které sbor hraje, je jeho vlastní, a kdo se k němu přidá, přidává se dobrovolně.
 
 ## Pro koho
 
-Pro stánky, kde je tolik lidí, že je to slyšet. Na znojemských adventních trzích to poznáte
-podle následujících příznaků:
+Pro stánky ve Znojmě, které chtějí mít u sebe něco nečekaného:
 
-- nerozumíte objednávce, protože zákazník mluví přes dalších pět zákazníků, kteří také
-  objednávají;
-- reproduktor sousedního stánku hraje tutéž koledu potřetí a vaši zákazníci si ji začali
-  přizpěvovat o tón výš;
-- před stánkem stojí skupinka, která se baví tak nahlas, že ji slyší i zákazníci na druhé
-  straně řady, a ti se k ní přidávají;
-- prodejce si všiml, že na otázku „s čím to bude?“ odpovídá automaticky dřív, než ji
-  dořekne.
-
-Tichá noc je vhodná pro každý stánek, který potřebuje tři minuty na nadechnutí. Za tři
-minuty se dá vydat deset objednávek, srovnat drobné, doplnit kelímky a zjistit, že
-vlastně všechno stíháte.
+- chcete u svého stánku představení, které zastaví kolemjdoucí, aniž by bylo hlasité;
+- máte rádi humor, který funguje beze slov a kterému rozumí děti i cizinci;
+- chcete fotografii nebo video, na kterém vypadá váš stánek jako koncertní síň;
+- jste už trochu unavení z hudby a rádi byste si na tři minuty odpočinuli s celým sborem.
 
 ## Jak to probíhá
 
-Sbor tvoří čtyři až osm zpěváků podle denní kapacity. Všichni mají přes slavnostní úbor
-vestu otočenou modrou stranou ven, aby bylo zřejmé, že nejde o běžný sbor, ale o službu
-klidu. Sbormistr nese ladičku. Ladička je skutečná. Nikdy ji nepoužije.
-
 ### Nástup
 
-Sbor přichází v zástupu, krokem, který lze popsat jako slavnostně tichý. Postaví se do
-půlkruhu před stánkem, čelem k lidem, zády k pultu, aby prodejce mohl pracovat. Sbormistr
-se postaví doprostřed, uhladí si vestu a zvedne ruce. V tu chvíli ztichne okolí. Lidé
-čekají, že zazní první tón.
+Sbor přijde k vašemu stánku v řadě, krokem, který je slavnostní, ale ne pochodový. Seřadí se vedle pultu tak, aby nebránil zákazníkům v nákupu. Sbormistr se postaví čelem ke sboru a zády k publiku, protože tak to dělají dirigenti.
 
 ### Tři minuty
 
-První tón nezazní. Sbormistr drží ruce ve vzduchu a sbor stojí s otevřenými notami a
-soustředěnými tvářemi. Nikdo se nehne. Nikdo nekašle. Zpěváci dýchají v unisonu, což je
-nejtěžší disciplína, kterou trénujeme. Ve druhé minutě obvykle ztichnou i lidé ve frontě,
-protože nechtějí rušit. Ve třetí minutě se ztišuje i okolí, protože si lidé z vedlejších
-stánků přišli poslechnout, co se tu děje.
+Sbormistr zvedne ruce. Sbor se nadechne. A pak nastanou tři minuty ticha. Sbormistr diriguje s plným nasazením: crescendo ticha, decrescendo ticha, pianissimo, které je ještě tišší než ticho. Kdo zná hudbu, pozná v jeho gestech celou známou vánoční píseň. Kdo hudbu nezná, pozná alespoň, že se děje něco slavnostního.
 
 ### Úklona
 
-Po třech minutách sbormistr spustí ruce, sbor zavře noty a ukloní se. Následuje potlesk.
-Potlesk bývá silný, protože lidé mají za sebou tři minuty, kdy nemohli nic dělat, a teď
-mohou konečně tleskat. Prodejce mezitím obsloužil všechny, kdo stáli v první řadě.
+Po třech minutách sbormistr spustí ruce. Sbor se ukloní. Publikum, které se mezitím shromáždilo, obvykle zaváhá, jestli tleskat. Tleskat se smí, ale doporučujeme tiše, aby to ladilo.
 
 ### Přídavek
 
-Pokud publikum volá po přídavku, a to se stává překvapivě často, sbor zaujme postoj znovu.
-Přídavek trvá kratší dobu, ale je ještě tišší. Jak je možné, že je ticho ještě tišší? Tajemstvím
-je, že při přídavku sbor nedrží noty, takže nešustí ani papír. Odborníci na ticho to označují
-za čisté provedení.
+Pokud publikum chce, sbor přidá přídavek. Přídavek je ještě tišší. Trvá kratší dobu, ale je intenzivnější. Někteří diváci tvrdí, že během přídavku slyšeli, jak padá sníh. Za to neručíme, protože sníh v ceně není.
 
 ### Odchod
 
-Sbor odchází stejně, jako přišel, v zástupu a krokem. Lidé se za ním dívají. Pak se otočí ke
-stánku a zjistí, že fronta se zkrátila na polovinu a nikdo neví jak.
+Sbor odchází stejně tiše, jako přišel. Sbormistr se na odchodu otočí a pokývne vám, jako by říkal „to byl váš koncert“. A byl.
 
-## Co je v ceně a co ne
+## Souhlas a pravidla hry
 
-Cena je 650 Kč za vystoupení. Vystoupení zahrnuje nástup, tři minuty ticha, úklonu a odchod.
+- **Jen váš stánek.** Sbor stojí u vašeho stánku a nikomu jinému nepřekáží. Sousedům nebereme místo ani zákazníky.
+- **Ticho je naše, ne vaše.** Nikoho nežádáme, aby byl potichu. Kolemjdoucí mohou mluvit, smát se a nakupovat. Sbor mlčí sám za sebe.
+- **Nákup jde dál.** Představení nebrání zákazníkům v nákupu. Kdo chce během koncertu koupit svařák, koupí ho.
+- **Diváci jsou dobrovolní.** Kdo se zastaví, zastaví se rád. Kdo jde kolem, jde kolem.
+
+## Co je v orientační ceně a co ne
+
+Orientační cena je 650 Kč za vystoupení. Konečnou cenu potvrdíme osobně.
 
 ### V ceně
 
-- sbor ve slavnostním úboru a ve vestách otočených na klid;
-- sbormistr s ladičkou, kterou nikdy nepoužije;
-- tři minuty nacvičeného, slavnostního mlčení;
-- úklona, jedna, synchronizovaná;
-- přídavek, pokud o něj publikum požádá, protože přídavek nic nestojí, pokud je tichý.
+- jedno vystoupení tichého sboru u vašeho stánku, tři minuty ticha;
+- sbormistr, který ticho diriguje s vážností velkých koncertních sálů;
+- jeden přídavek, je-li o něj zájem, ještě tišší;
+- vesty modrou stranou ven a slavnostní úklona.
 
 ### Mimo cenu
 
-- zpěv. Kdo by chtěl, aby sbor zpíval, objednává si jinou stranu vesty, totiž
-  [Koledu na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/), a pak, až se
-  rozjede čtvrtá sloka, [Koledovou karanténu](/znojemska-trzni-ochrana/sluzby/koledova-karantena/);
-- přídavek k přídavku. Druhý přídavek by byl tak tichý, že by hrozilo, že si ho nikdo
-  nevšimne a sbor zůstane stát až do zavírací hodiny;
-- vypnutí cizího reproduktoru. Na cizí zařízení nesaháme. Spoléháme se na to, že i
-  reproduktor ztichne, když vidí, jak dobře to jde ostatním.
+- skutečný zpěv. Kdo by chtěl koledu o svém zboží, poptá [Koledu na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/), a pak, až se rozjede čtvrtá sloka, [Koledovou karanténu](/znojemska-trzni-ochrana/sluzby/koledova-karantena/);
+- ticho celého trhu. To není v naší moci a ani o ně neusilujeme;
+- sníh. Ten dodává počasí a my s ním nemáme smlouvu.
 
-Platba pouze imaginární kartou, ideálně bezkontaktně, aby terminál nepípal do ticha.
+## Jak to typicky vypadá
 
-## Příběh z terénu
+Stánek s trdelníky, pátek večer. Kolem je rušno a hudba z několika stran. Prodejce si objednal Tichou noc, protože chtěl, aby se u jeho stánku stalo něco neobvyklého.
 
-Na vánočních trzích ve Znojmě jsme jednou vystupovali u stánku se svařákem, kde stálo
-odhadem čtyřicet lidí a všichni mluvili zároveň. Prodejce nás zavolal se slovy, že už
-neslyší ani vlastní kasu.
+Sbor nastoupí a seřadí se vedle pultu. Sbormistr zvedne ruce a sbor se nadechne. Lidé kolem se zastaví, protože čekají zpěv. Zpěv nepřichází. Přichází ticho, dirigované tak vášnivě, že jeden pán v publiku začne nevědomky kývat hlavou do rytmu. Po třech minutách se sbor ukloní. Publikum váhavě zatleská, pak hlasitěji, a nakonec se někdo zeptá na přídavek.
 
-Sbor nastoupil, sbormistr zvedl ruce. V první minutě se několik lidí smálo, protože čekali
-vtip. Ve druhé minutě se přestali smát, protože pochopili, že vtip je právě tohle, a že je
-krásný. Ve třetí minutě stál před stánkem dav v naprostém tichu a jedno malé dítě šeptem
-řeklo: „Mami, oni zpívají potichu.“ Celý dav to slyšel a nikdo se nezasmál nahlas.
-
-Po úkloně publikum volalo po přídavku tak dlouho, že sbor přidal. Přídavek byl ještě tišší.
-Prodejce za ty dvě skladby obsloužil celou první polovinu fronty a druhá polovina se
-rozhodla zůstat, protože chtěla vidět, jestli přijde ještě třetí. Nepřišla. Ale lidé zůstali
-i tak a koupili si svařák, protože to bylo nejklidnější místo celého trhu.
+Přídavek je kratší a tišší. Dítě v publiku se zeptá maminky, co sbor zpíval. Maminka odpoví, že Tichou noc. Dítě řekne, že ji poznalo. Prodejce mezitím prodal několik trdelníků lidem, kteří se zastavili kvůli koncertu a zůstali kvůli vůni. Tak Tichá noc obvykle vypadá.
 
 ## Protějšek: druhá strana vesty
 
-Na stejném místě ceníku stojí na červené straně
-[Živý betlém bez scénáře](/znojemska-trzni-ochrana/sluzby/zivy-betlem-bez-scenare/): tři
-králové se přou, kdo měl vzít myrhu, a jeden nakonec přinese bramborák. Obě služby jsou
-vystoupení. Obě mají účinkující v kostýmech, obě přitahují pozornost a obě končí potleskem.
-Jen jedna z nich je nejhlasitější scénou adventu a druhá nejtišší.
+Tichá noc nosí vestu modrou stranou ven. Na červené straně ji zrcadlí [Živý betlém bez scénáře](/znojemska-trzni-ochrana/sluzby/zivy-betlem-bez-scenare/) za orientačních 700 Kč za výstup: tři králové se u vašeho stánku přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák. Tichá noc je představení beze slov. Betlém je představení, ve kterém se slova nedají zastavit.
 
-Betlém bez scénáře přivádí k tichému stánku hluk a zvědavce. Tichá noc odvádí od plného
-stánku hluk a nechává tam jen zvědavce, kteří stojí potichu. Je to jako s vestou: stejná
-látka, stejný střih, jen se otočí, a z dramatu je koncert, z hádky je mlčení. Kdo si chce
-dopřát obojí, objedná si betlém v poledne a Tichou noc v podvečer. Tři králové se mezitím
-stihnou usmířit a mohou se ke sboru přidat. Je to jediná situace, kdy jsme připustili, že
-by sbor mohl mít víc než osm členů. Obě služby se poskládají v
-[objednávce](/znojemska-trzni-ochrana/#objednavka).
+Obě představení se dají poptat společně v [nezávazné poptávce](/znojemska-trzni-ochrana/#objednavka). Nejprve betlém, kde se všichni přou, pak Tichá noc, kde všichni mlčí. Kontrast je tak silný, že někteří diváci tvrdí, že teprve po betlému slyšeli, jak tiché ticho umí být.
 
 ## Časté otázky
 
 ### Není to podvod, když sbor nezpívá?
 
-Sbor nikdy netvrdí, že bude zpívat. Tvrdí, že vystoupí. A vystoupí. Mlčení je hudební forma
-se starou tradicí a my ji jen přenášíme na vánoční trhy, kde jí bylo dlouho málo.
+Není, protože nikdo netvrdí, že bude zpívat. Představení se jmenuje Tichá noc a slibuje ticho. To ticho dodáme v plné kvalitě, bez přerušení a bez falešných tónů.
 
 ### Proč zrovna tři minuty?
 
-Za tři minuty si lidé stihnou uvědomit, že se nic nestane, smířit se s tím a začít si to
-užívat. Kratší ticho působí jako omyl. Delší už jako technická porucha.
+Minuta ticha je pieta. Dvě minuty jsou rozpaky. Tři minuty jsou koncert. Čtyři minuty by už vypadaly, že sbor zapomněl text.
 
 ### Co když někdo do ticha zakašle?
 
-Sbor to přijme jako součást vystoupení. Kašel v tichu je jako šum na desce: dodává mu
-autenticitu. Pokud kašle celá fronta, je to zima, ne chyba. Doporučíme čaj.
+Sbormistr to zakomponuje. Kašel se stane součástí skladby, obvykle jako nečekaný sólový part. Publikum to bere jako vrchol představení.
 
 ### Jak se ticho zkouší?
 
-Pilně. Sbor se schází každý týden a mlčí podle not. Noty jsou prázdné, ale každý zpěvák má
-vlastní part, takže ví, kdy mlčet sopránem a kdy basem. Sbormistr tvrdí, že rozdíl je
-slyšet. Zatím jsme ho neslyšeli, ale to je podle něj důkaz, že zkoušky fungují.
+Pečlivě. Sbor zkouší ticho stejně jako jiné sbory zkoušejí zpěv: nástup, frázování, dynamiku. Nejtěžší je pianissimo. Ticho, které je tišší než ticho, se učí roky.
 
 ### Mohu si vystoupení nahrát?
 
-Můžete. Nahrávka tří minut ticha je velmi oblíbený suvenýr. Doporučujeme pustit si ji
-doma u stromečku, nejlépe ve chvíli, kdy příbuzní začnou mluvit o hrášku. Pokud nezabere,
-objednejte si naživo [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/).
+Můžete, ale doporučujeme video. Zvuková nahrávka by vám nic neřekla. A kdyby vás po koncertu někdo chtěl dlouze poslouchat, poptejte si naživo [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/).
+
+### Kolik lidí je ve sboru?
+
+Tolik, kolik se vejde k vašemu stánku, aniž by stáli v cestě zákazníkům nebo sousedům. Obvykle stačí tři zpěváci a sbormistr. Ticho se totiž neřídí počtem hlasů: tři mlčící zpěváci jsou stejně tiší jako třicet, jen se lépe vejdou vedle kotlíku. Přesné obsazení domluvíme při potvrzení podle toho, kolik místa u stánku máte.
+
+### Hodí se Tichá noc i pro děti?
+
+Hodí, a děti ji mají často nejraději. Rychle pochopí, že jde o hru, a začnou mlčet se sborem. Některé se dokonce snaží sbormistra napodobit a dirigují ticho z tátova ramene. Doporučujeme to neopravovat, protože malý dirigent je na znojemských adventních trzích ten nejlepší možný divák.
+
+## Jak poptat
+
+Tichou noc si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet vystoupení a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost sboru tím není potvrzena. Termín, čas i místo u vašeho stánku s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 
-Je-li u vašeho stánku tolik lidí, že je to slyšet, otočíme vestu modrou stranou ven a
-přivedeme sbor. Vystoupení si [objednáte tady](/znojemska-trzni-ochrana/#objednavka). Přídavek
-neslyšně přidáme.
+Chcete-li u svého stánku nejtišší koncert adventu, přivedeme sbor a sbormistra. Pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka). Přídavek je ještě tišší.

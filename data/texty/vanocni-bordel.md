@@ -1,14 +1,16 @@
-Každý trh má jedno místo, kde je ticho. Ne to krásné ticho zasněžené zahrady, ale ticho stánku, u kterého se nikdo nezastaví, protože se u něj nikdo nezastavuje. Vánoční bordel je naše klasika, nejstarší položka ceníku a služba, kvůli které jsme si kdysi koupili první oboustrannou vestu. Na náměstí přijdeme v červené, postavíme se k vedlejšímu stánku a zahájíme debatu, která nemá konec, nemá vítěze a nemá ani pořádné téma: jestli je svařák veganský.
+Každý trh má jedno místo, kde je ticho. Ne to krásné ticho zasněžené zahrady, ale ticho stánku, u kterého se nikdo nezastaví, protože se u něj nikdo nezastavuje. Vánoční bordel je naše klasika, nejstarší číslo repertoáru a důvod, proč jsme si kdysi pořídili první oboustrannou vestu. Přijdeme v červené, postavíme se k vašemu pultu a zahrajeme debatu, která nemá konec, nemá vítěze a nemá ani pořádné téma: jestli je svařák veganský.
 
 ## Co to je
 
-Vánoční bordel je řízený rozruch v dávce jednoho stánku. Nikoho neobtěžujeme, nic nerozbijeme a nikomu nebereme místo ve frontě. Jen vedle vás vznikne hlouček lidí, kteří o něčem zaujatě mluví, a každý kolemjdoucí ví, že tam, kde se o něčem zaujatě mluví, se bude i něco dít.
+Vánoční bordel je krátké pouliční divadlo pro dva herce a jeden stánek. Ten váš. Herci v červených vestách před vaším pultem rozehrají zaujatou, přátelskou a naprosto nerozhodnutelnou při o veganském svařáku. Nikoho neobtěžujeme, nic nerozbijeme, nikomu nebereme místo ve frontě a nikoho do debaty netaháme. Kdo chce, přidá se. Kdo nechce, jde dál a možná se usměje. Kolem vašeho stánku tak vznikne hlouček zvědavců a každý kolemjdoucí ví, že tam, kde se o něčem zaujatě mluví, se bude i něco dít.
+
+Je to představení a tváří se tak. Vesty jsou vidět, herci se na konci ukloní a na otázku „To je divadlo?“ odpovídají pravdivě a s hrdostí: „Je. A objednal si ho tenhle stánek.“ Nikoho neklameme. Hrajeme jen tak dobře, že na tom nezáleží.
 
 Debata o veganském svařáku je ověřená. Má všechno, co dobrá vánoční hádka potřebuje:
 
 - **Nikdo neví, jak to doopravdy je.** Víno, koření, cukr, pomeranč. Jeden řekne čiření, druhý řekne med, třetí se zeptá, jestli je veganský kelímek.
 - **Každý má názor.** I člověk, který svařák nepije, má názor na to, kdo by ho pít měl.
-- **Nedá se vyhrát.** Debata, kterou nikdo nevyhraje, se nikdy nezavře. To je pro váš stánek dobrá zpráva.
+- **Nedá se vyhrát.** Debata, kterou nikdo nevyhraje, se nikdy nezavře. Pro váš stánek dobrá zpráva.
 
 Když téma po čase zevšední, máme v záloze náhradní: zda je trdelník pečivo, nebo stavební prvek, a zda se perník smí jíst před Štědrým dnem. Hrášek v bramborovém salátu záměrně nenačínáme. To je jiné oddělení a jiná barva vesty.
 
@@ -21,68 +23,69 @@ Pro stánek, u kterého je moc ticho. Poznáte ho snadno, i když ho nikdo nezn�
 - svařák ve vašem hrnci stihne zhoustnout dřív, než ho někdo ochutná,
 - sousedé s klobásami vám začínají soucitně kývat.
 
-Na znojemských adventních trzích, stejně jako na jakýchkoli jiných, platí jednoduchá fyzika davu: lidé chodí tam, kde už lidé jsou. Prázdný pult je odpuzující, plný pult je magnet. Vánoční bordel vytvoří první částečky toho magnetu. Zbytek dodělá vaše zboží.
+Na znojemských adventních trzích, stejně jako na jakýchkoli jiných, platí jednoduchá fyzika davu: lidé chodí tam, kde už lidé jsou. Prázdný pult je odpuzující, plný pult je magnet. Vánoční bordel vytvoří první částečky toho magnetu přímo u vás. Zbytek dodělá vaše zboží.
 
 ## Jak to probíhá
 
 ### Příjezd
 
-Tým dorazí v počtu, který odpovídá velikosti náměstí. Obvykle tři lidé, výjimečně čtyři, pokud se k nám přidá Ondra, náš komparzista, který si vždycky něco koupí. Vesty máme otočené červenou stranou ven. Kdo by nás hledal, hledá právě tu červenou.
+Dorazí dva herci, ve větším prostoru tři, pokud se k nám přidá Ondra, náš komparzista, který si vždycky něco koupí. Vesty máme otočené červenou stranou ven. Kdo by nás hledal, hledá právě tu červenou. Nejdřív se pozdravíme s vámi, ne s davem: krátce si projdeme, kde stojíte, kudy chodí vaši zákazníci a kam se smí postavit herec, aby nikomu nezaclonil pult ani průchod.
 
 ### Kalibrace
 
-Vedoucí směny se postaví ke vchodu do uličky mezi stánky a zvedne prst do větru. Nezjišťuje vítr. Zjišťuje, odkud je cítit skořice, protože tam se lidé zastavují nejochotněji. Pak určí sousední stánek, u kterého debata začne. Musí to být stánek, který ruch unese a ze kterého je vidět na váš pult.
+Vedoucí výstupu se postaví ke vchodu do uličky a zvedne prst do větru. Nezjišťuje vítr. Zjišťuje, odkud je cítit skořice, protože tam se lidé zastavují nejochotněji. Pak určí místo před vaším stánkem, kde debata začne. Musí být vidět na váš pult, nesmí blokovat cestu a nesmí zasahovat k sousedům. Uličku si vypůjčujeme jen jako hlediště, nikdy jako jeviště.
 
 ### Zahájení
 
-První věta je vždy stejná a vždy zazní nahlas: „Počkej, ale on přece není veganský.“ Druhý člen týmu odpoví s přesně odměřeným údivem. Třetí vytáhne telefon, jako by hledal odpověď, a nikdy ji nenajde. Podle našeho vnitřního protokolu se k debatě do čtyř minut přidá první cizí člověk. Obvykle s větou „No to vám tedy povím…“
+První věta je vždy stejná a vždy zazní nahlas: „Počkej, ale on přece není veganský.“ Druhý herec odpoví s přesně odměřeným údivem. Třetí, pokud je, vytáhne telefon, jako by hledal odpověď, a nikdy ji nenajde. Debata je od první vteřiny o vašem svařáku, vašem perníku nebo vaší medovině. Neříkáme nic o zboží jiných stánků, ani v dobrém, ani ve zlém.
 
 ### Údržba
 
-Teď začíná řemeslo. Debata musí být dost hlasitá, aby ji bylo slyšet, a dost přátelská, aby se k ní lidé chtěli přidat. Nikdy nikoho nepřekřikujeme a nikdy nikomu nedáme za pravdu úplně. Když se rozhovor stočí příliš daleko, třeba k cenám nemovitostí, vedoucí směny jemně zakašle a řekne: „Ale ten pomeranč…“ Hlouček se vrátí k tématu jako ovečky k jesličkám.
+Teď začíná řemeslo. Debata musí být dost hlasitá, aby ji bylo slyšet, a dost přátelská, aby se k ní lidé chtěli přidat. Nikdy nikoho nepřekřikujeme a nikdy nikomu nedáme za pravdu úplně. Když se kolemjdoucí zastaví a zeptá se, oslovíme ho jen tehdy, když o to stojí; kdo jen poslouchá, zůstává divákem. Když se rozhovor stočí příliš daleko, třeba k cenám nemovitostí, vedoucí výstupu jemně zakašle a řekne: „Ale ten pomeranč…“ Hlouček se vrátí k tématu jako ovečky k jesličkám.
 
-### Přelití
+### Rozhodčí za pultem
 
-Ve vhodnou chvíli někdo z týmu řekne: „Pojďte, zeptáme se tady vedle,“ a ukáže na váš stánek. Debata se přesune k vašemu pultu i s lidmi, kteří v ní uvízli. Vy už jen odpovídáte. Ideálně tak, že nikdo neví, jestli jste odpověděli. Pak se u vás začne prodávat, protože lidé, kteří stojí u stánku, si dřív nebo později něco koupí.
+Ve vhodnou chvíli se jeden z herců obrátí k vám: „Zeptáme se odborníka.“ Vy už jen odpovídáte. Ideálně tak, že nikdo neví, jestli jste odpověděli. Nemusíte nic hrát; stačí, že stojíte za pultem s naběračkou a tváříte se, že podobné dotazy řešíte denně. Lidé, kteří stojí u stánku, si dřív nebo později něco koupí. Prodáváte vy, my jen zvedáme oponu.
 
-### Odchod
+### Poklona
 
-Odcházíme nenápadně. Vesty zůstávají červené, ale tváříme se modře. Debata pokračuje bez nás a podle zkušenosti vydrží do zavírací hodiny. Někdy i do druhého dne.
+Na konci se herci ukloní vám i divákům a odejdou. Vesty zůstávají červené a tváře spokojené. Debata obvykle pokračuje bez nás a podle zkušenosti vydrží do zavírací hodiny. Někdy i do druhého dne.
 
 ## Co je v ceně a co ne
 
-Vánoční bordel stojí **200 Kč za stánek**. Jednotkou je stánek, ne hodina a ne počet účastníků. Pokud se debata rozšíří na sousední stánky, nedoplácíte nic. Neumíme totiž vyúčtovat šíření myšlenek.
+Orientační cena: **200 Kč / stánek**. Jednotkou je stánek, ne hodina a ne počet diváků. Hrajeme pro jeden stánek, váš, a když se debata ujme a lidé si ji odnesou dál, nedoplácíte nic. Neumíme totiž vyúčtovat šíření myšlenek.
 
 V ceně je:
 
-- tým v červených vestách a kompletní zahájení debaty,
+- dva herci v červených vestách a kompletní výstup s poklonou,
 - jedno hlavní téma (veganský svařák) a dvě záložní,
-- přelití hloučku k vašemu pultu,
-- diskrétní odchod a ujištění, že nikdo nepoznal, že to bylo domluvené.
+- domluva na místě, kde přesně se hraje, aby zůstal volný pult i průchod,
+- otevřená odpověď každému, kdo se zeptá, jestli je to divadlo. Je.
 
 V ceně není:
 
 - rozhodnutí sporu (svařák je, nebo není veganský podle toho, kdo se ptá),
 - hrášek v salátu, který řeší kolegové z [Hráškového příměří](/znojemska-trzni-ochrana/sluzby/hraskove-primeri/),
-- zpěv. Kdo chce, aby se u stánku zpívalo, objedná si [Koledu na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/).
+- zpěv. Kdo chce, aby se u stánku zpívalo, poptá [Koledu na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/),
+- hraní u jiného stánku než u vašeho. To neděláme ani za příplatek.
 
-Platí se výhradně imaginární kartou. Přiložíte ji k imaginárnímu terminálu, ten imaginárně pípne a vy dostanete skutečný pocit, že jste udělali dobře.
+## Jak to typicky vypadá
 
-## Příběh z terénu
+Následující příběh je ilustrační: tak zhruba probíhá dobrý večer, poskládaný z toho, jak se takové výstupy obvykle vyvíjejí. Jména ani stánky v něm nejsou skutečné.
 
-Stánek se stříbrnými rolničkami. Krásné zboží, smutný pohled: majitelka za celé odpoledne prodala jednu rolničku, a to vlastní tetě. Přišli jsme za tmy, ve stínu velkého vánočního stromu, a debatu jsme zahájili u sousedního stánku s medovinou.
+Představte si stánek se stříbrnými rolničkami. Krásné zboží, smutný pohled: majitelka za celé odpoledne prodala jednu rolničku, a to vlastní tetě. Herci přijdou za tmy, krátce se s ní domluví, kde mohou stát, a debatu zahájí přímo před jejím pultem.
 
-Za tři minuty se přidal pán s kočárkem. Za šest minut paní, která byla „skoro vegetariánka, ale jenom o svátcích“. Za deset minut stálo u medoviny jedenáct lidí a nikdo z nich neměl jasno ani v otázce svařáku, ani medoviny. Pak se kolega otočil k rolničkám a zeptal se: „A je veganská rolnička?“
+Za tři minuty zpomalí pán s kočárkem. Za šest minut se zastaví paní, která je „skoro vegetariánka, ale jenom o svátcích“, a sama od sebe se zeptá, o čem je řeč. Za deset minut stojí před rolničkami hlouček a nikdo z něj nemá jasno v otázce svařáku. Pak se jeden z herců otočí k pultu: „A je veganská rolnička?“
 
-Majitelka se zamyslela a odpověděla naprosto vážně: „Ta zvoní pro všechny.“ Hlouček to uznal, potleskem. Do zavírání prodala čtyřicet dva rolniček. Jedna paní koupila dvě, protože si nebyla jistá, která zvoní veganštěji.
+Majitelka se zamyslí a odpoví naprosto vážně: „Ta zvoní pro všechny.“ Hlouček to uzná potleskem. Herci se ukloní a odejdou, rolničky zvoní dál. Jedna paní si koupí dvě, protože si není jistá, která zvoní veganštěji. Tak nějak to obvykle dopadá.
 
 ## Protějšek na druhé straně vesty
 
-Každá naše služba má dvojče. Když vestu otočíte, z červené je modrá a z Vánočního bordelu je [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/). Bordel přivede lidi, kde je ticho. Klid převezme hovorného hosta, kde je lidí moc. Od té chvíle je hrášek v salátu jejich problém.
+Každé naše číslo má dvojče. Když vestu otočíte, z červené je modrá a z Vánočního bordelu je [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/). Bordel přiláká diváky tam, kde je ticho. Klid pomůže tam, kde je lidí moc. Od té chvíle je hrášek v salátu jejich problém.
 
-Obě klasiky se proto nejčastěji objednávají spolu, jako [Vánoční dvojka](/znojemska-trzni-ochrana/sluzby/vanocni-dvojka/). Dopoledne vám uděláme ruch, večer klid, a celé to stojí 450 Kč místo 500 Kč. Sleva se v objednávce započte sama za každý pár, takže nic nemusíte počítat. Jedna vesta, dvě strany.
+Obě klasiky se proto nejčastěji poptávají spolu, jako [Vánoční dvojka](/znojemska-trzni-ochrana/sluzby/vanocni-dvojka/). Dopoledne vám uděláme ruch, večer klid, a orientačně to stojí 450 Kč místo 500 Kč. Zvýhodnění se v poptávce započte samo za každý pár, takže nic nemusíte počítat. Jedna vesta, dvě strany.
 
-Pokud nevíte, kterou stranu potřebujete, podívejte se na svůj stánek. Ticho? Bordel. Tlačenice? Klid. Obojí zároveň? To se na vánočních trzích ve Znojmě stává a právě kvůli tomu máme vesty oboustranné.
+Pokud nevíte, kterou stranu potřebujete, podívejte se na svůj stánek. Ticho? Bordel. Tlačenice? Klid. Obojí zároveň? To se na znojemských adventních trzích stává a právě kvůli tomu máme vesty oboustranné.
 
 ## Časté otázky
 
@@ -90,24 +93,24 @@ Pokud nevíte, kterou stranu potřebujete, podívejte se na svůj stánek. Ticho
 
 Nevíme a vědět nechceme. Kdybychom to věděli, debata by skončila a my bychom museli vymyslet nové téma. Na takovou odpovědnost nejsme připraveni.
 
-### Nebude to sousednímu stánku vadit?
+### Nebude to vadit sousedům?
 
-Zatím se nikdo nezlobil. Sousední stánek totiž za debatu nic neplatí a sám z ní má lidi. Je to jediný druh bordelu, ze kterého mají radost obě strany uličky.
+Hrajeme jen před vaším pultem, krátce a bez zesilovačů. Neblokujeme sousední stánek, nemluvíme o jeho zboží a nestavíme se mu do výhledu. Pokud by se kdokoli z okolí cítil rušený, ztišíme se nebo výstup ukončíme. Bordel u nás znamená veselý ruch, ne škodu.
 
 ### Můžu si vybrat jiné téma?
 
-Můžete navrhnout. Témata ale procházejí schvalováním vedoucí směny, která trvá na třech podmínkách: téma musí být vánoční, musí být nerozhodnutelné a nesmí nikoho urazit. Návrh „Kdo má lepší perník, my, nebo oni“ jsme proto zamítli. Návrh „Je perník chléb?“ prošel.
+Můžete navrhnout. Témata ale procházejí schvalováním vedoucí výstupu, která trvá na třech podmínkách: téma musí být vánoční, musí být nerozhodnutelné a nesmí nikoho urazit. Návrh „Kdo má lepší perník, my, nebo oni“ jsme proto zamítli. Návrh „Je perník chléb?“ prošel.
 
 ### Co když se nikdo nepřidá?
 
-Stalo se nám to jednou, za hustého sněžení, kdy všichni chodili s hlavou mezi rameny a neslyšeli by ani dechovku. Tým tehdy debatu vedl dvacet minut sám, s plným nasazením a ve třech rolích. Nakonec se přidal sněhulák před sousedním stánkem, tedy přesněji dítě, které ho stavělo. Řeklo, že sněhulák je veganský určitě. Od té doby to máme jako záložní téma číslo tři.
+Pak dostanete dvacet minut divadla, které hrajeme s plným nasazením i pro jednoho diváka. Za hustého sněžení, kdy všichni chodí s hlavou mezi rameny, se může stát, že se přidá jen dítě stavějící sněhuláka a prohlásí, že sněhulák je veganský určitě. Od té doby to máme jako záložní téma číslo tři.
 
 ### Co když u mého stánku začne být lidí příliš mnoho?
 
-Pak jste nás objednali správně a teď potřebujete druhou stranu vesty. Napište si o [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/), nebo rovnou o [Pauzu na svařák](/znojemska-trzni-ochrana/sluzby/pauza-na-svarak/), pokud se potřebujete na chvíli vzdálit. Vrátíte se hned. Hned je vánoční jednotka času.
+Pak výstup splnil, co měl, a teď potřebujete druhou stranu vesty. Poptejte [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/), nebo rovnou [Pauzu na svařák](/znojemska-trzni-ochrana/sluzby/pauza-na-svarak/), pokud se potřebujete na chvíli vzdálit. Vrátíte se hned. Hned je vánoční jednotka času.
 
-### Jak si službu objednám?
+## Jak poptat
 
-V [objednávce](/znojemska-trzni-ochrana/#objednavka) na hlavní stránce přidáte Vánoční bordel tlačítkem plus. Objednávka si pamatuje, co v ní je, a ukáže vám, jestli se trh naklání víc k bordelu, nebo ke klidu.
+V panelu objednávky na hlavní stránce pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka): přidáte Vánoční bordel tlačítkem plus a poptávku odešlete, nebo její odkaz sdílíte. Nic se tím neplatí, nic se nerezervuje a termín tím ještě není potvrzený. Datum, čas a místo u vašeho stánku s vámi domluvíme a potvrdíme osobně. Cena v ceníku je orientační; konečnou řekneme, až budeme znát termín a rozsah.
 
-Ticho u stánku není osud. Je to jen bordel, který ještě nezačal.
+Ticho u stánku není osud, ani ve Znojmě. Je to jen bordel, který ještě nezačal.

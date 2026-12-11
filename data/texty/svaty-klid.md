@@ -1,167 +1,114 @@
-Každý stánek ho zná. Přijde, objedná si jeden svařák a pak zůstane. Ne proto, že by chtěl
-druhý. Zůstane, protože má co říct: o hrášku v bramborovém salátu, o tom, jak se dřív
-dělaly vánočky, o švagrovi, který peče lépe než vy, a o tom, proč je letos zima jiná než
-loni. Za ním mezitím roste fronta, která by ráda zaplatila, ale nemá kudy. Pro tuhle chvíli
-existuje **Svatý klid**, klasika modré strany vesty Znojemské tržní ochrany. Hovorného
-hosta převezmeme. Od té chvíle je hrášek v salátu náš problém.
+Každý stánek ho zná. Přijde, objedná si jeden svařák a pak zůstane. Ne proto, že by chtěl druhý. Zůstane, protože má co říct: o hrášku v bramborovém salátu, o tom, jak se dřív dělaly vánočky, o švagrovi, který peče lépe než vy, a o tom, proč je letos zima jiná než loni. Je to váš stálý host, máte ho rádi a on má rád vás. Jen za ním mezitím roste fronta, která by ráda zaplatila. Pro tuhle chvíli hraje Znojemská tržní ochrana představení **Svatý klid**, klasiku modré strany vesty. Náš herec si s vaším hovorným hostem rád popovídá, abyste vy mohli obsloužit ostatní.
 
 ## Co to je
 
-Svatý klid je základní služba klidu. Za pevnou cenu 300 Kč za stánek k vám přijde člověk ve
-vestě otočené modrou stranou ven, laskavě se vloží mezi hovorného hosta a pult a převezme
-rozhovor. Celý. I s hráškem. Vy mezitím obsloužíte frontu, která konečně uvidí na ceník.
+Svatý klid je pouliční divadlo v malém, které si objednáváte pro svůj vlastní stánek na znojemských adventních trzích. Orientační cena je 300 Kč za stánek. Přijde k vám herec ve vestě otočené modrou stranou ven, představí se jako „posluchač z povolání“ a nabídne vašemu povídavému hostovi to, co mu za pultem dát nemůžete: čas, pozornost a doplňující otázky.
 
-Nejde o vykázání, nejde o umlčení. Host o nic nepřichází, naopak: poprvé za celý advent má
-posluchače, který neprodává, nespěchá a nemá za zády deset lidí s drobnými. Na znojemských
-adventních trzích jsme se naučili, že hovorný host nepotřebuje odejít. Potřebuje jen jiné
-publikum. My jsme to publikum.
+Nejde o vykázání ani o umlčení. Nikoho nepřebíráme, nikam ho neodvádíme a nikomu nic nenařizujeme. Host dostane nabídku, kterou může s úsměvem odmítnout, a když ji přijme, stává se spoluhráčem malé scénky. Poprvé za celý advent má posluchače, který neprodává, nespěchá a nemá za zády deset lidí s drobnými. My jsme to publikum, a to publikum se ptá na hrášek.
 
-Je to naše klasika a zároveň zrcadlo nejstarší služby z druhé strany vesty. Kde se
-[Vánoční bordel](/znojemska-trzni-ochrana/sluzby/vanocni-bordel/) snaží rozproudit debatu u
-stánku, kde je moc ticho, Svatý klid tutéž debatu bere s sebou o tři metry dál, aby u vás
-mohl zase proudit obchod.
+Je to naše klasika a zároveň zrcadlo nejstarší scénky z červené strany vesty. Kde [Vánoční bordel](/znojemska-trzni-ochrana/sluzby/vanocni-bordel/) rozjíždí u vašeho stánku hlasitou debatu, aby se kolem něj zastavili lidé, Svatý klid hraje opačnou roli: z jednoho dlouhého rozhovoru udělá příjemnou vedlejší scénu, aby u pultu mohl zase proudit obchod.
 
 ## Pro koho
 
-Pro každý stánek, u kterého se jeden rozhovor změnil v instituci. Poznáte to snadno:
+Pro každý stánek ve Znojmě, u kterého se jeden rozhovor změnil v instituci. Poznáte to snadno:
 
-- fronta sahá až k sousednímu stánku s perníčky a sousedka se začíná tvářit, že platí nájem
-  i za ni;
-- jeden host stojí přímo uprostřed pultu, loktem na kase, a právě začal větu slovy „A víte,
-  co říkala babička?“;
-- vaše odpověď „to je zajímavé“ zazněla už potřetí a pokaždé méně přesvědčivě;
-- svařák v hostově kelímku je dávno studený, ale kelímek slouží jako vstupenka, kterou
-  nikdo nechce odevzdat.
+- fronta je delší než obvykle a vy víte, že její nejdelší bod stojí přímo u pultu a nic nekupuje;
+- váš oblíbený štamgast právě začal větu slovy „A víte, co říkala babička?“;
+- vaše odpověď „to je zajímavé“ zazněla už potřetí a pokaždé méně přesvědčivě, i když ji myslíte upřímně;
+- svařák v hostově kelímku je dávno studený, ale kelímek slouží jako vstupenka, kterou nikdo nechce odevzdat.
 
-Svatý klid si objednávají prodejci svařáku, punče, klobás, trdelníků i vánočních ozdob. Ozdoby
-jsou mimochodem nejohroženější kategorie: kdo jednou začne vyprávět o skleněné baňce po
-prababičce, nemá důvod přestat dřív, než se zavírá.
+Svatý klid si typicky objednávají prodejci svařáku, punče, klobás, trdelníků i vánočních ozdob. Ozdoby jsou mimochodem nejohroženější kategorie: kdo jednou začne vyprávět o skleněné baňce po prababičce, nemá důvod přestat dřív, než se zavírá.
 
 ## Jak to probíhá
 
-Postup je krok za krokem stejný, ať jsou vánoční trhy ve Znojmě v plném proudu, nebo se teprve
-rozsvěcuje první řetěz. Náš tým pracuje s klidem, který by mohl vyučovat na vysoké škole.
+Postup je pokaždé stejný, ať jsou znojemské adventní trhy v plném proudu, nebo se teprve rozsvěcuje první řetěz. Herec pracuje s klidem, který by mohl vyučovat na konzervatoři.
 
 ### 1. Příchod
 
-Přijdeme bez fanfár. Vesta je otočená modrou stranou ven, aby bylo zřejmé, že nejsme ti
-druzí. Červená strana zůstává uvnitř, kde hřeje. Postavíme se kousek od hosta a čekáme na
-první nádech, tedy na okamžik, kdy host nabírá vzduch k další větě.
+Přijdeme bez fanfár. Vesta je otočená modrou stranou ven, aby bylo zřejmé, že jsme tu kvůli klidu. Červená strana zůstává uvnitř, kde hřeje. Domluvíme se s vámi krátkým pohledem, kdo je ten host, a postavíme se kousek stranou, na místo u vašeho stánku, kde nikomu nepřekážíme.
 
-### 2. Převzetí
+### 2. Pozvání
 
-V tom nádechu řekneme klíčovou formulku: „Promiňte, zaslechl jsem hrášek. Mohl byste mi to
-vysvětlit od začátku?“ Statisticky nikdo neodolá. Kdo začal mluvit o hrášku, chce o něm
-mluvit s někým, kdo se ptá. Prodejce se neptá. My se ptáme.
+Počkáme na první nádech, tedy na okamžik, kdy host nabírá vzduch k další větě. V tom nádechu se zdvořile představíme a nabídneme: „Promiňte, zaslechl jsem hrášek. Jsem tu dnes jako posluchač z povolání. Nevysvětlil byste mi to od začátku?“ Kdo začal mluvit o hrášku, většinou chce mluvit s někým, kdo se ptá. Kdo nechce, řekne ne, my poděkujeme a pozvání tím končí.
 
-### 3. Přesun
+### 3. Rozhovor u boku stánku
 
-Během prvních dvou vět popojdeme. Nejdřív o krok, pak o další, až stojíme u sloupu s
-výzdobou, kde nikomu nepřekážíme. Host si přesunu nevšimne, protože právě vysvětluje, proč
-se hrášek do salátu dává pouze konzervovaný, a nikdy, ale opravdu nikdy, mražený.
+Pokud host pozvání přijme, popojdeme spolu o krok k boku vašeho stánku, aby se uvolnil pult. Je to krok, ne výprava. Host zůstává u vás, na dohled, se svým svařákem, a kdykoli se může vrátit k pultu nebo odejít. Zatímco on vysvětluje, proč se hrášek do salátu dává pouze konzervovaný, vy obsluhujete frontu.
 
-### 4. Udržování
+### 4. Laskavá rovnováha
 
-Teď nastává vlastní práce. Kýváme. Občas se zeptáme na doplňující otázku. Nikdy
-neodporujeme, protože odpor rozhovor prodlužuje. Nikdy nesouhlasíme úplně, protože úplný
-souhlas ho také prodlužuje. Udržujeme to, čemu interně říkáme laskavá rovnováha: jedno
-„hm“ na tři věty, jedno „to dává smysl“ na odstavec.
+Teď nastává vlastní herecká práce. Kýváme. Občas se zeptáme na doplňující otázku. Nikdy neodporujeme, protože odpor rozhovor prodlužuje. Nikdy nesouhlasíme úplně, protože úplný souhlas ho prodlužuje také. Udržujeme to, čemu v souboru říkáme laskavá rovnováha: jedno „hm“ na tři věty, jedno „to dává smysl“ na odstavec.
 
-### 5. Předání zpět světu
+### 5. Poděkování
 
-Když host domluví, a jednou domluví každý, poděkujeme mu za vyčerpávající výklad. Doporučíme
-mu, ať se zastaví u vás pro druhý svařák, protože si ho zaslouží. Polovina hostů to udělá. A
-tentokrát zaplatí, poděkuje a odejde, protože už to všechno řekla.
+Když host domluví, a jednou domluví každý, poděkujeme mu za vyčerpávající výklad a s malou úklonou ho vrátíme vám. Doporučíme mu druhý svařák, protože si ho zaslouží. Kdo si ho dá, zaplatí, poděkuje a odejde s dobrým pocitem, že ho dnes někdo opravdu poslouchal.
 
-## Co je v ceně a co ne
+## Souhlas a pravidla hry
 
-Cena je 300 Kč za stánek. Jednotka je stánek, ne host, a to je podstatné.
+Svatý klid je zábava, ne zásah. Proto platí několik pravidel, na kterých netrváme z opatrnosti, ale ze slušnosti:
+
+- **Host má vždy poslední slovo.** Nabídku rozhovoru může odmítnout a herec to přijme s úsměvem. Nikoho nepřemlouváme.
+- **Nikoho nikam nevedeme.** Rozhovor probíhá u vašeho stánku, ne o tři stánky dál. Host se může kdykoli vrátit k pultu.
+- **Jen váš stánek.** Hrajeme pro vás a u vás. Sousední prodejci, jejich hosté ani kolemjdoucí nejsou součástí představení, pokud se sami a rádi nepřidají.
+- **Vy rozhodujete o hostech.** Pokud si nepřejete, aby herec někoho oslovil, stačí zavrtět hlavou a herec se věnuje jen svému klidu.
+
+## Co je v orientační ceně a co ne
+
+Orientační cena je 300 Kč za stánek. Jednotka je stánek, ne host, a to je podstatné. Konečnou podobu i cenu s vámi potvrdíme osobně.
 
 ### V ceně
 
-- převzetí jednoho hovorného hosta, bez ohledu na délku rozhovoru;
+- jedno představení posluchače z povolání u vašeho stánku, bez ohledu na délku rozhovoru;
 - veškerý hrášek, který v rozhovoru zazní, ať už s majonézou, nebo bez;
-- jedno doporučení, aby se host k vám vrátil, vyslovené upřímně;
-- vesta otočená modrou stranou ven po celou dobu zásahu.
+- jedno upřímné doporučení druhého svařáku;
+- vesta otočená modrou stranou ven po celou dobu vystoupení.
 
 ### Mimo cenu
 
-- druhý hovorný host u téhož stánku. Ten se řeší novou objednávkou, protože i náš klid má
-  své meze, a ty meze se jmenují jeden posluchač na jednoho vypravěče;
-- spor dvou hostů, z nichž každý má o hrášku jiný názor. To už není rozhovor, to je
-  konflikt, a na ten máme specializované
-  [Hráškové příměří](/znojemska-trzni-ochrana/sluzby/hraskove-primeri/);
-- host, který místo vyprávění zpívá. Zpěv přebírá
-  [Koledová karanténa](/znojemska-trzni-ochrana/sluzby/koledova-karantena/).
+- druhý povídavý host u téhož stánku. I náš klid má své meze a ty meze se jmenují jeden posluchač na jednoho vypravěče;
+- spor dvou hostů, z nichž každý má o hrášku jiný názor. To už není rozhovor, to je slavnostní příležitost pro [Hráškové příměří](/znojemska-trzni-ochrana/sluzby/hraskove-primeri/);
+- host, který místo vyprávění zpívá. Zpěv má vlastní choreografii v [Koledové karanténě](/znojemska-trzni-ochrana/sluzby/koledova-karantena/).
 
-Platba pouze imaginární kartou. Terminál nosíme s sebou, je stejně imaginární jako karta, a
-proto nikdy nehlásí chybu spojení.
+## Jak to typicky vypadá
 
-## Příběh z terénu
+Představte si stánek s medovinou v sobotu podvečer. U pultu stojí host, který čtyřicet minut vysvětluje, že med se dříve sbíral jinak, včely byly pilnější a úly měly lepší atmosféru. Prodejce mezitím nalil tři kelímky, protože fronta začíná nalévat sama sobě.
 
-Jednu sobotu na znojemských adventních trzích jsme dostali objednávku od stánku s medovinou.
-Host u pultu stál čtyřicet minut a vysvětloval prodejci, že med se dříve sbíral jinak, včely
-byly pilnější a úly měly lepší atmosféru. Prodejce mezitím nalil tři kelímky, protože fronta
-nalévala sama sobě.
+Herec v modré vestě počká na nádech a zeptá se: „Promiňte, jak přesně se lišila ta atmosféra?“ Host se otočí a jeho tvář se rozjasní. Konečně někdo, kdo to chce slyšet. Udělají krok k boku stánku a host tam vyloží celou historii včelařství od antiky po letošní jaro.
 
-Náš kolega přišel, počkal na nádech a zeptal se: „Promiňte, jak přesně se lišila ta
-atmosféra?“ Host se otočil a jeho tvář se rozjasnila. Konečně někdo, kdo to chce slyšet.
-Popošli ke sloupu a host tam vyložil celou historii včelařství od antiky po letošní jaro.
-
-Po půl hodině se ukázalo, že host včely nikdy nechoval. Měl jen souseda, který je choval.
-Kolega to přijal s vážností, s jakou se přijímají diplomatická sdělení, a poděkoval. Host
-se pak vrátil ke stánku a koupil si sklenici medoviny s sebou, „pro souseda, ať vidí, že
-někdo poslouchal“. Prodejce nám pak napsal hodnocení: „Konečně klid. Svatý.“
+Po půl hodině se typicky ukáže, že host včely nikdy nechoval. Měl jen souseda, který je choval. Herec to přijme s vážností, s jakou se přijímají diplomatická sdělení, a poděkuje. Host se vrátí k pultu a koupí si sklenici medoviny s sebou, „pro souseda, ať vidí, že někdo poslouchal“. Tak nějak Svatý klid obvykle vypadá. Žádná scéna, žádné drama, jen o jednu frontu méně.
 
 ## Protějšek: druhá strana vesty
 
-Svatý klid nosí vestu modrou stranou ven. Když ji otočíme, je z něj
-[Vánoční bordel](/znojemska-trzni-ochrana/sluzby/vanocni-bordel/): u vedlejšího stánku
-rozjedeme nekonečnou debatu o tom, jestli je svařák veganský. Obě služby stojí na stejném
-místě ceníku, obě jsou klasika své strany a obě pracují s tímtéž materiálem, totiž s
-rozhovorem, který nemá konec.
+Svatý klid nosí vestu modrou stranou ven. Když ji otočíme, je z něj [Vánoční bordel](/znojemska-trzni-ochrana/sluzby/vanocni-bordel/): u vašeho stánku sehrajeme nekonečnou debatu o tom, jestli je svařák veganský. Obě představení stojí na stejném místě ceníku, obě jsou klasikou své strany a obě pracují s tímtéž materiálem, totiž s rozhovorem, který nemá konec.
 
-Rozdíl je jen ve směru. Bordel rozhovor přivádí ke stánku, kde je ticho. Klid ho odvádí od
-stánku, kde je plno. Protože se oba problémy na trhu vyskytují zároveň, prodáváme obě
-služby společně jako [Vánoční dvojku](/znojemska-trzni-ochrana/sluzby/vanocni-dvojka/): za
-450 Kč místo 500 Kč. Jedna vesta, dvě strany, padesát korun dole. A nejlepší na tom je, že
-debata o veganském svařáku, kterou bordel rozjede u vedlejšího stánku, se časem přelije k
-vám, a tam ji Svatý klid zase laskavě odvede. Uzavřený oběh. Ekologové by měli radost.
+Rozdíl je jen ve směru. Bordel přivádí pozornost ke stánku, kde je ticho. Klid uvolňuje pult u stánku, kde je plno. Protože se oba problémy na trhu vyskytují v jednom dni, nabízíme obě představení společně jako [Vánoční dvojku](/znojemska-trzni-ochrana/sluzby/vanocni-dvojka/) za orientačních 450 Kč místo 500 Kč. Jedna vesta, dvě strany, padesát korun dole. Ráno bordel, večer klid, a mezi tím obchod.
 
 ## Časté otázky
 
-### Co když host nechce odejít od pultu?
+### Co když host nechce s hercem mluvit?
 
-Host nikdy neodchází. Host se jen přesouvá za svým posluchačem. Pokud by přesto trval na
-pultu, zůstaneme u pultu s ním a budeme kývat tak soustředěně, že se fronta za námi začne
-cítit trapně, že ruší, a obslouží se rychleji sama.
+Pak nemluví. Herec poděkuje, zůstane u vašeho stánku jako tichá modrá kulisa a počká, jestli ho nebudete potřebovat jinak. Svatý klid funguje jen s ochotným spoluhráčem a ten se na znojemských adventních trzích najde překvapivě často.
 
-### Jak dlouho zásah trvá?
+### Jak dlouho vystoupení trvá?
 
-Přesně tak dlouho, jak dlouho trvá rozhovor. Proto se služba neúčtuje časem, ale stánkem.
-Kdybychom účtovali časem, byla by to
-[Pauza na svařák](/znojemska-trzni-ochrana/sluzby/pauza-na-svarak/), a tam se počítá na
-deset minut, přičemž deset minut je, jak známo, dvakrát „hned“.
+Přesně tak dlouho, jak dlouho trvá rozhovor. Proto se představení neúčtuje časem, ale stánkem. Kdybychom účtovali časem, byla by to [Pauza na svařák](/znojemska-trzni-ochrana/sluzby/pauza-na-svarak/), a tam se počítá na deset minut, přičemž deset minut jsou, jak známo, dvě „hned“.
 
 ### Máte na hrášek nějaký vlastní názor?
 
-Máme, ale nikdy ho neříkáme. Kolega, který ho jednou řekl, musel u stánku zůstat do
-zavírací hodiny a vyslechnout tři protinávrhy. Od té doby je náš názor na hrášek služební
-tajemství.
+Máme, ale nikdy ho neříkáme. Herec, který by ho řekl, by musel u stánku zůstat do zavírací hodiny a vyslechnout tři protinávrhy. Náš názor na hrášek je proto služební tajemství souboru.
 
 ### Mohu si Svatý klid objednat preventivně?
 
-Můžete. Postavíme se u stánku a budeme čekat, až přijde hovorný host. Kdyby nepřišel, je to
-také výsledek, a dokonce vzácný, srovnatelný s
-[Adventním zázrakem](/znojemska-trzni-ochrana/sluzby/adventni-zazrak/). Cena zůstává 300 Kč
-za stánek, protože klid je klid, i když se nic neděje.
+Můžete. Herec se postaví u vašeho stánku a bude čekat, až přijde povídavý host. Kdyby nepřišel, je to také výsledek, a dokonce vzácný, srovnatelný s [Adventním zázrakem](/znojemska-trzni-ochrana/sluzby/adventni-zazrak/). Orientační cena zůstává 300 Kč za stánek, protože klid je klid, i když se nic neděje.
 
-### Co když jsem hovorný host já?
+### Co když jsem povídavý host já?
 
-Pak je vám u našeho stánku velmi dobře. Rádi vás vyslechneme. Na objednávku.
+Pak jste u nás vítáni. Rádi vás vyslechneme. Stačí si nás objednat.
+
+## Jak poptat
+
+Svatý klid si nekupujete na místě, ale poptáváte. V [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) sestavíte nezávaznou poptávku: vyberete představení a počet stánků a pošlete ji. Nic neplatíte a nic se tím nerezervuje. Termín, místo u vašeho stánku i podrobnosti s vámi potvrdíme osobně, a teprve tehdy je domluveno. Cena v ceníku je orientační; konečnou částku vám řekneme při potvrzení.
 
 ---
 
-Je-li u vašeho stánku moc lidí a jeden z nich mluví za všechny, otočíme vestu modrou stranou
-ven a přijdeme. Objednávku sestavíte v [ceníku](/znojemska-trzni-ochrana/#objednavka).
-Hrášek přinese host.
+Je-li u vašeho stánku moc lidí a jeden z nich mluví za všechny, otočíme vestu modrou stranou ven a přijdeme poslouchat. Pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka). Hrášek přinese host.

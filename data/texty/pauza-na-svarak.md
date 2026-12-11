@@ -1,165 +1,117 @@
-I prodejce je člověk. I prodejce potřebuje na chvíli odejít od pultu, protáhnout si záda,
-ohřát si ruce nad cizím kotlíkem a vypít jeden svařák, který nemusí sám nalít. Problém je, že
-fronta to nechápe. Fronta vidí ceduli „Hned jsem zpátky“ a začne počítat. Po třiceti
-vteřinách se ptá, kolik je hned. Po minutě je přesvědčená, že hned bylo už dávno. Proto
-existuje **Pauza na svařák**: pohlídáme ceduli „Hned jsem zpátky“ a každému vysvětlíme, že
-hned je vánoční jednotka času.
+I prodejce je člověk. I prodejce potřebuje na chvíli odejít od pultu, protáhnout si záda, ohřát si ruce a vypít jeden svařák, který nemusí sám nalít. Problém je, že stánek bez prodejce vypadá smutně, a cedule „Hned jsem zpátky“ vypadá ještě smutněji, když u ní nikdo nestojí. Proto Znojemská tržní ochrana hraje **Pauzu na svařák**: herec ve vestě otočené modrou stranou ven se postaví k vaší ceduli a udělá z deseti minut vaší nepřítomnosti malé představení. Každému, kdo se zastaví, vysvětlí, že „hned“ je vánoční jednotka času.
 
 ## Co to je
 
-Pauza na svařák je nejlevnější služba modré strany vesty, 250 Kč za 10 minut. Člen týmu
-Znojemské tržní ochrany se postaví vedle vaší cedule, vesta otočená na klid, a stane se
-jejím mluvčím. Cedule sama říká jen čtyři slova. My k nim dodáváme výklad, kontext,
-odbornou definici a v případě potřeby i drobnou přednášku z dějin měření času.
+Pauza na svařák je krátká pouliční scénka, kterou si objednáváte pro svůj vlastní stánek na znojemských adventních trzích. Orientační cena je 250 Kč za 10 min. Herec přijde, vy si dáte pauzu, on mezitím u vaší cedule hraje. Nic víc a nic méně.
 
-Služba vznikla z prostého pozorování. Na znojemských adventních trzích je cedule „Hned jsem
-zpátky“ nejčtenější tiskovinou sezóny, a zároveň tou nejhůř pochopenou. Lidé ji čtou jako
-slib. Ve skutečnosti je to jednotka. A jednotka potřebuje výklad.
+Je důležité říct, co Pauza na svařák **není**. Není to hlídání zboží, není to zástup za pultem a není to ostraha. Herec neprodává, nevydává, nebere peníze, nesahá na kasu ani na zboží a nikomu nic neslibuje jménem vašeho stánku. Za své zboží, svou pokladnu a svůj stánek odpovídáte po celou dobu pauzy vy, stejně jako kdybychom tam nebyli. Kasu proto zamkněte nebo si ji vezměte s sebou a stánek zajistěte tak, jak jste zvyklí. My hlídáme jen jedno: náladu u cedule.
+
+Na vánočních trzích ve Znojmě se tak z prázdného pultu stane malá scéna. Kolemjdoucí, který by jinak prošel kolem, se zastaví, zasměje se a zapamatuje si, že se sem má vrátit. A vrátí se, protože mu herec slíbil, že prodejce bude zpátky hned.
 
 ## Hned: vánoční jednotka času
 
-Než se pustíme do postupu, krátká metrologická poznámka. V běžném roce je „hned“ okamžik.
-V adventu se „hned“ roztahuje podobně jako těsto na vánočku, když se nechá kynout u kamen.
-Náš tým pracuje s touto pracovní definicí:
+Celé představení stojí na jedné vědecké pravdě: „hned“ není okamžik, ale jednotka. Herec ji rád a podrobně vykládá každému, kdo se zeptá:
 
-- **jedno hned** je doba, za kterou prodejce dojde ke kotlíku sousedního stánku, pozdraví,
-  objedná, počká, až se svařák dohřeje, a vypije ho tak, aby se nespálil;
-- **půl hned** neexistuje, protože se nikdo nevrací v polovině svařáku;
-- **dvě hned** odpovídají přibližně deseti minutám, tedy přesně jedné jednotce naší služby.
+- **jedno hned** je doba, za kterou se vypije jeden svařák s pozdravem, tedy zhruba pět minut;
+- **dvě hned** jsou deset minut, tedy přesně jedna jednotka Pauzy na svařák;
+- **hned hned** je naléhavá varianta, používaná, když prodejce zahlédne frontu z dálky;
+- **už jdu** je jednotka nejistá, používaná výhradně telefonicky.
 
-Tuto definici umíme vysvětlit vlídně, rychle, pomalu, s obrázkem na ubrousku i bez něj. Kdo
-ji jednou pochopí, už nikdy nečte ceduli stejně.
+Kolemjdoucí obvykle odcházejí poučeni a pobaveni. Někteří si začnou počítat čas v hned i doma. Za to neručíme.
 
 ## Pro koho
 
-Pro každého prodejce, který stojí sám. Pro stánek, u kterého je fronta i v okamžiku, kdy
-prodejce potřebuje odejít. Typicky:
+Pro každého prodejce, který na znojemských adventních trzích stojí za pultem sám:
 
-- fronta stojí, i když za pultem nikdo není, protože nikdo nechce přijít o své místo;
-- první člověk ve frontě drží v ruce přesně odpočítané drobné a dívá se na hodinky;
-- druhý člověk ve frontě už podruhé nahlas přečetl ceduli, jako by se mohla změnit;
-- třetí člověk ve frontě se ptá, jestli se nemůže obsloužit sám, „že by tam ty peníze
-  nechal“.
-
-Pauza na svařák je také vhodná pro prodejce, kteří se k cedulce dosud neodvážili sáhnout,
-protože se báli, co se stane. Nic se nestane. My tam budeme.
+- potřebujete na chvíli odejít a nechcete, aby váš stánek vypadal opuštěně;
+- máte stálé zákazníky, kteří by se jinak otočili a šli jinam;
+- vaše cedule „Hned jsem zpátky“ je stará, ručně psaná a nikdo jí už nevěří;
+- prostě si chcete dát svařák, aniž byste ho museli nalít sami sobě.
 
 ## Jak to probíhá
 
 ### Nástup
 
-Přijdeme ve chvíli, kdy vy odcházíte. Předání trvá přesně jedno kývnutí. Vy kývnete, my
-kývneme, cedule zůstane na pultu. Nikdy ji neotáčíme, nikdy ji nepřepisujeme a nikdy na
-ni nepřidáváme vlastní dovětek. Cedule je posvátná.
+Herec přijde v domluvený čas, vesta modrou stranou ven. Než odejdete, krátce se domluvíme: kdy se vrátíte, co má říkat lidem, kteří se ptají na cenu („prodejce vám ji rád řekne za jedno hned“), a jestli je něco, co říkat nemá. Vy zamknete kasu, zajistíte zboží a jdete.
 
-### Výklad
+### Představení u cedule
 
-Jakmile se první zákazník zeptá, kdy se prodejce vrátí, přistoupíme a zahájíme výklad.
-Začínáme vždy stejnou větou: „Prodejce se vrátí hned. Dovolte, abych vám vysvětlil, co to
-znamená.“ Pak následuje definice jednotky, příklad ze života a ujištění, že hned již běží.
+Herec se postaví vedle vaší cedule, ale před pult, ne za něj. Pult zůstává váš. Když se někdo zastaví, herec ho s vážnou tváří pozdraví a začne výklad o vánočních jednotkách času. Kdo chce, dostane krátkou ukázku: herec pomalu odpočítá jedno hned na prstech, protože prsty jsou na trhu nejpřesnější chronometr.
 
-### Péče o frontu
+### Péče o čekající
 
-Fronta, které někdo vysvětluje, co se děje, je spokojená fronta. Proto s frontou mluvíme.
-Ptáme se, co si dá. Pochválíme výběr. Doporučíme, aby si připravila drobné, protože to
-zkracuje hned na straně prodejce. Několikrát zopakujeme, že je ve správné frontě. Klid se
-šíří od prvního k poslednímu jako teplo od kotlíku.
+Když se u stánku shromáždí dva nebo tři lidé, kteří na vás čekají, herec je zabaví. Vypráví, odkud se cedule „Hned jsem zpátky“ vzala, proč má každý stánek svou vlastní a proč se nikdy nepíše „Hned jsem zpátky, asi“. Nikoho ale nedrží. Kdo chce jít dál, jde dál, a herec mu popřeje hezký advent.
 
 ### Návrat
 
-Když se prodejce vrátí, oznámíme frontě, že hned právě skončilo. Fronta to obvykle ocení
-potleskem. Nevyžadujeme ho, ale nebráníme mu. Pak předáme pult zpět stejným kývnutím, jakým
-jsme ho převzali, a odejdeme. Pokud prodejce potřeboval víc než deset minut, objednávka se
-prodlužuje o další jednotku. Nic se neúčtuje zpětně, nic se nevymáhá. Imaginární karta
-všechno vyrovná.
+Když se vrátíte, herec slavnostně oznámí: „Dámy a pánové, prodejce je zpátky. Bylo to přesně hned.“ Ukloní se, předá vám pult zpět a odejde. Čekající mají pocit, že byli svědky malého zázraku dochvilnosti.
 
-## Co je v ceně a co ne
+## Odpovědnost a pravidla hry
 
-Cena je 250 Kč za 10 minut, tedy za jednu jednotku hlídání, což jsou, jak víme, přibližně
-dvě hned.
+Abychom si rozuměli:
+
+- **Zboží a peníze jsou vaše starost.** Herec je herec, ne prodavač ani strážný. Na zboží, kasu ani terminál nesahá a za ně neodpovídá.
+- **Jen váš stánek.** Herec hraje u vaší cedule. Sousedy, jejich zákazníky ani kolemjdoucí do představení nezatahuje, pokud se sami rádi nezastaví.
+- **Nikdo není zdržován.** Výklad o hned je nabídka, ne povinnost. Kdo nemá čas, nemusí ho poslouchat.
+- **Dochvilnost je vaše.** Pokud se zdržíte, herec hraje do konce objednaných minut a pak se s cedulí rozloučí. Prodloužení se domlouvá předem.
+
+## Co je v orientační ceně a co ne
+
+Orientační cena je 250 Kč za 10 min, tedy za dvě hned. Konečnou cenu potvrdíme osobně.
 
 ### V ceně
 
-- hlídání jedné cedule „Hned jsem zpátky“ po dobu deseti minut;
-- neomezený počet výkladů vánoční jednotky času, pro každého, kdo se zeptá;
-- péče o frontu včetně ujištění, že je ve správné frontě;
-- slavnostní oznámení konce hned při návratu prodejce.
+- herec u vaší cedule po celou dobu objednaných minut;
+- výklad o vánočních jednotkách času pro každého, kdo se zastaví;
+- slavnostní oznámení vašeho návratu, včetně úklony;
+- vesta modrou stranou ven.
 
 ### Mimo cenu
 
-- prodej zboží. Za pult nesahat je naše první pravidlo, protože kdo sáhne za pult, ten už
-  nehlídá ceduli, ale prodává, a to je jiné řemeslo;
-- svařák pro prodejce. Ten si koupí sám, u sousedního stánku, a právě proto služba vznikla;
-- hovorný host, který při čekání začne vyprávět o hrášku. Toho převezme
-  [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/) za 300 Kč, protože vyprávění o
-  hrášku se do deseti minut nevejde nikdy.
+- hlídání zboží, pokladny a čehokoli jiného na stánku. Za to odpovídáte vy;
+- prodej, vážení, nalévání a vydávání. Herec neprodává, a kdyby se o to pokusil, přelil by svařák;
+- povídavý štamgast, který na vás čeká a chce mezitím vyprávět. Na toho je [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/) za orientačních 300 Kč za stánek, protože vyprávění o hrášku se do deseti minut nevejde.
 
-## Příběh z terénu
+## Jak to typicky vypadá
 
-Jeden prodejce trdelníků na vánočních trzích ve Znojmě nám jednou volal s hlasem člověka,
-který od rána nepil nic teplého. Fronta před jeho stánkem měla dvanáct lidí a nechtěla se
-pohnout ani o centimetr. Objednal si dvě jednotky, tedy dvacet minut, tedy čtyři hned.
+Stánek s perníčky, odpoledne. Prodejkyně už tři hodiny nesedla a potřebuje na chvíli zmizet. Herec přijde, prodejkyně zamkne kasu, zakryje perníčky ubrusem a odejde.
 
-Kolega dorazil, převzal ceduli a během prvních tří minut vysvětlil definici hned celé frontě.
-Jedna paní si to zapisovala. Jeden pán namítl, že podle jeho zkušenosti trvá hned u
-manželky vždy přesně čtyřicet minut. Kolega mu vysvětlil, že jde o domácí hned, které se od
-vánočního hned liší, a pán to s úlevou přijal.
+K ceduli přijde pár s kočárkem. Herec je pozdraví a vysvětlí, že prodejkyně se vrátí za jedno hned. Pán se zeptá, kolik je jedno hned. Herec odpoví, že jeden svařák s pozdravem, ale u perníčků je hned trochu kratší, protože perníček se nepije. Pár se zasměje, počká a mezitím si přečte ceník. Když se prodejkyně vrátí, herec ji ohlásí jako „mistryni dochvilnosti“. Pár si koupí perníkové srdce.
 
-Prodejce se vrátil po osmnácti minutách. Kolega oznámil frontě, že hned skončilo s dvouminutovým
-předstihem. Fronta zatleskala. Prodejce byl tak dojatý, že prvním dvěma zákazníkům přidal
-cukr navíc. Zbývající dvě minuty jsme mu nevraceli, protože nevracíme imaginární peníze, ale
-věnovali jsme je frontě jako dárek. Fronta je využila k tomu, aby si připravila drobné.
+Takhle Pauza na svařák typicky vypadá. Nic se neprodalo bez prodejce, nic se nehlídalo bez prodejce, jen deset minut ticha se proměnilo v deset minut divadla.
 
 ## Protějšek: druhá strana vesty
 
-Na stejném místě ceníku stojí na červené straně
-[Fronta na přání](/znojemska-trzni-ochrana/sluzby/fronta-na-prani/): tři komparzisté se
-před stánkem ptají, kdo je poslední, a jeden si i něco koupí. Je to přesně opačná služba.
-Fronta na přání frontu vyrábí tam, kde žádná není. Pauza na svařák frontu uklidňuje tam,
-kde je, ale prodejce zrovna ne.
+Pauza na svařák nosí vestu modrou stranou ven. Na červené straně ji zrcadlí [Fronta na přání](/znojemska-trzni-ochrana/sluzby/fronta-na-prani/) za orientačních 350 Kč za 15 min: tři komparzisté u vašeho stánku sehrají veselou scénku na téma „kdo je tady poslední“. Obě představení pracují s časem a s čekáním. Pauza dělá z čekání zábavu, když jste pryč. Fronta dělá z čekání divadlo, když jste tady.
 
-Obě služby pracují s tou nejvánočnější otázkou trhu: „Kdo je tady poslední?“ U bordelu se
-na ni ptají naši komparzisté, aby to vypadalo, že se tu stojí. U klidu na ni odpovídáme
-my, aby to vypadalo, že se tu stojí rozumně. Vesta se jen otočí. Pokud máte stánek, kde se
-během dne střídá prázdno a nával, objednejte si obojí: dopoledne frontu, odpoledne pauzu.
-V [objednávce](/znojemska-trzni-ochrana/#objednavka) se obě služby krásně vyrovnají a trh
-zůstane na padesáti procentech.
+V [nezávazné poptávce](/znojemska-trzni-ochrana/#objednavka) se obě strany krásně vyrovnají. Kdo chce mít celý den pod kontrolou, poptá obě: Frontu na přání dopoledne, kdy je ticho, a Pauzu na svařák odpoledne, kdy potřebuje odejít.
 
 ## Časté otázky
 
 ### Proč zrovna deset minut?
 
-Protože deset minut jsou dvě hned, a dvě hned jsou přesně jeden svařák s pozdravem. Za
-kratší dobu se svařák vypít nedá bez újmy na jazyku, za delší už se z pauzy stává
-odpolední program.
+Protože deset minut jsou dvě hned. Jedno hned je na svařák, druhé na pozdrav a cestu zpět. Kdo potřebuje víc, poptá víc jednotek. Kdo potřebuje méně, stejně se zdrží.
 
 ### Co když se prodejce nevrátí?
 
-Prodejce se vždy vrátí. Některá hned jsou jen delší než jiná. Pokud by hned trvalo opravdu
-dlouho, vysvětlíme frontě, že jde o tzv. adventní hned, a nabídneme jí krátký program:
-tichou chvilku, kterou jsme si vypůjčili od kolegů z
-[Tiché noci](/znojemska-trzni-ochrana/sluzby/ticha-noc/). Zdarma a velmi nahlas tichou.
+Herec hraje do konce objednaných minut, pak se s cedulí rozloučí a odejde. Váš stánek zůstává váš, včetně odpovědnosti za něj. Pokud víte, že se zdržíte, řekněte nám to předem a domluvíme delší pauzu. Kdo by chtěl, aby ticho po jeho odchodu bylo aspoň slavnostní, může si přiobjednat [Tichou noc](/znojemska-trzni-ochrana/sluzby/ticha-noc/).
 
-### Smíte prodávat místo prodejce?
+### Smí herec prodávat místo prodejce?
 
-Ne. Nikdy. Ani jeden perníček. Sáhnout za pult je pro nás totéž, co otočit vestu uprostřed
-směny: technicky možné, morálně nepřípustné.
+Nesmí a nechce. Herec neprodává, nevydává, neváží a nebere peníze. Kdo by u cedule chtěl nakoupit, toho herec srdečně pozve, ať počká na prodejce, nebo se vrátí za jedno hned.
 
-### Co dělá náš člověk, když se nikdo neptá?
+### Co dělá herec, když se nikdo nezastaví?
 
-Stojí u cedule a vyzařuje klid. Je to nejtěžší část práce. Stát vedle cedule a nic
-nevysvětlovat vyžaduje vnitřní kázeň, kterou trénujeme celý rok. Kdo vydrží deset minut
-mlčky stát u cedule „Hned jsem zpátky“ a ani jednou se nepodívat na hodinky, ten je
-připraven i na nejdelší adventní hned.
+Stojí u cedule s vážností čestné stráže a tiše odpočítává hned na prstech. I to je představení. Někdy se právě kvůli tomu někdo zastaví.
 
 ### Můžu si napsat vlastní ceduli?
 
-Můžete, ale doporučujeme klasiku. Cedule „Jsem tu za chvilku“ zavádí jednotku chvilka, a ta
-je podle našich měření ještě méně určitá než hned. Cedule „Vrátím se“ nezavádí jednotku
-žádnou a vyvolává ve frontě existenciální otázky.
+Samozřejmě. Herec ji přečte nahlas a s dramatickou pauzou. Doporučujeme ale nepsat „Vrátím se brzy“, protože „brzy“ jednotkou není a herec by ji musel teprve vymyslet.
+
+## Jak poptat
+
+Pauzu na svařák si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet desetiminutových jednotek a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas pauzy i podrobnosti s vámi potvrdíme osobně. Uvedená cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 
-Potřebujete-li na deset minut odejít a nechcete, aby za vámi fronta zestárla, otočíme vestu
-modrou stranou ven a postavíme se k vaší ceduli. Objednat se dá [tady](/znojemska-trzni-ochrana/#objednavka).
-Budeme tam hned.
+Potřebujete-li si dát svařák a nechcete, aby vaše cedule stála sama, otočíme vestu modrou stranou ven a postavíme se k ní. Pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka). Vrátíte se hned.

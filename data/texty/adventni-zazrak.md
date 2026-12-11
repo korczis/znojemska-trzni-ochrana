@@ -1,166 +1,105 @@
-Každý prodejce na vánočních trzích o něm slyšel, ale málokdo ho viděl na vlastní oči.
-Zákazník přistoupí k pultu. Ví, co chce. Řekne to jednou větou. Zaplatí přesně, bez hledání
-drobných po kapsách. Poděkuje. A odejde. Žádné „a co je v tom?“, žádné „a máte to i menší?“,
-žádné „počkejte, ještě se zeptám manželky“. Vypráví se o něm u kotlíků jako o bílé vráně
-adventu. My jsme ho naučili chodit na objednávku. **Adventní zázrak**: zákazník ví, co chce,
-zaplatí přesně a poděkuje. Celý stánek je svědkem.
+Každý prodejce na vánočních trzích o něm slyšel, ale málokdo ho viděl na vlastní oči. Zákazník přistoupí k pultu. Ví, co chce. Řekne to jednou větou. Zaplatí přesně, bez hledání drobných. Poděkuje. A odejde. Mezi prodejci se o něm vyprávějí legendy. Znojemská tržní ochrana ho proto u vašeho stánku sehraje jako divadlo: **Adventní zázrak**, scénka o zákazníkovi, jakého si přejete. Celý stánek je svědkem, a všichni vědí, že se dívají na představení.
 
 ## Co to je
 
-Adventní zázrak je nejvyšší služba modré strany vesty Znojemské tržní ochrany. Stojí 750 Kč
-za zázrak. Jednotkou je zázrak, protože nic jiného se tu počítat nedá: nejde o čas, nejde o
-počet lidí, jde o jeden okamžik dokonalé transakce, který se buď stane, nebo nestane. U nás
-se stane.
+Adventní zázrak je komická inscenace, kterou si objednáváte pro svůj vlastní stánek na znojemských adventních trzích. Orientační cena je 750 Kč za zázrak. Přijde vypravěč ve vestě otočené modrou stranou ven a s ním herec v roli „zázračného zákazníka“. Vypravěč zázrak slavnostně ohlásí, herec ho předvede a celý stánek, prodejce i diváci, je svědkem.
 
-Služba funguje na principu příkladu. Když je u stánku moc lidí, nejvíc času nezabírá
-samotný prodej, ale rozhodování. Fronta stojí, protože každý, kdo se dostane k pultu, začne
-teprve tam přemýšlet. Zázrak frontě ukáže, jak to jde jinak. A fronta, která jednou viděla
-zázrak, ho chce zopakovat.
+Je velmi důležité, co Adventní zázrak **není**. Není to předstíraný zákazník, který by měl někoho oklamat. Není to nastrčená fronta, není to umělá poptávka a není to reklama, která se tváří jako náhoda. Zázračný zákazník je od první vteřiny jasně představen jako herec. Nosí odznak „ZÁZRAK“, vypravěč ho ohlásí nahlas a skutečným zákazníkům nikdy nebere místo ve frontě. Kdo se dívá, ví, že se dívá na divadlo. A právě proto se dívá rád.
+
+Je to nejdražší představení modré strany, protože zázraky se nedějí často, a když už se dějí, potřebují vypravěče.
 
 ## Pro koho
 
-Pro stánky, kde je moc lidí a ti lidé neví, co chtějí. Na znojemských adventních trzích to
-poznáte takto:
+Pro stánky ve Znojmě, které chtějí pobavit své zákazníky tím, co všichni na trhu znají:
 
-- první člověk ve frontě se dívá na ceník už čtvrtou minutu a čte ho nahlas, položku po
-  položce, jako by to byla báseň;
-- druhý člověk ve frontě se ptá na rozdíl mezi bílým a červeným svařákem a po vysvětlení se
-  ptá znovu, protože poslouchal jen napůl;
-- třetí člověk ve frontě platí kartou, ale až poté, co dvakrát zkusil hotovost a zjistil, že
-  má jen velkou bankovku a jeden knoflík;
-- za nimi stojí dvacet lidí a každý z nich se v duchu připravuje, jak bude dělat totéž.
-
-Zázrak je vhodný i pro prodejce, kteří už přestali věřit. Na ty působí nejsilněji.
+- jste prodejce, který si tolik přeje zákazníka s přesnými drobnými, že by to rád viděl alespoň v divadle;
+- vaši stálí zákazníci mají smysl pro humor a rádi se zasmějí sami sobě;
+- chcete u svého stánku představení, které je laskavé, krátké a vtipné bez jediného hlasitého slova;
+- hledáte originální chvilku pro večer, kdy se u stánku sejdou přátelé a známí.
 
 ## Jak to probíhá
 
-Zázrak má dva účinkující a jedno publikum. Účinkujícími jsou náš zázračný zákazník a náš
-svědek. Publikem je vaše fronta. Oba účinkující nosí vestu modrou stranou ven, ale zázračný
-zákazník ji nosí pod kabátem, aby nebylo vidět, že jde o službu. Zázrak, o kterém se ví
-předem, není zázrak, ale představení.
-
 ### Příprava
 
-Svědek se postaví kousek od pultu, s výhledem na frontu. Zázračný zákazník se zařadí do
-fronty, nenápadně, jako každý jiný. Čeká. Nepředbíhá. Zázrak se nesmí vecpat, musí přijít
-na řadu.
+Herci přijdou k vašemu stánku a domluví se s vámi, kdy je ta správná chvíle. Ideální je okamžik, kdy u pultu není fronta, nebo krátká pauza mezi zákazníky. Zázrak nikdy nepředbíhá. Pokud čeká skutečný zákazník, zázrak počká na něj, protože skutečný zákazník je ještě větší zázrak.
+
+### Ohlášení
+
+Vypravěč se postaví vedle stánku a slavnostním hlasem oznámí: „Dámy a pánové, za okamžik budete svědky adventního zázraku. Prosím, nemrkejte.“ Lidé kolem se zastaví. Zázračný zákazník s odznakem „ZÁZRAK“ se mezitím zařadí k pultu.
 
 ### Okamžik zázraku
 
-Když zázračný zákazník dojde k pultu, nastane ticho. Svědek to ticho vyrobí tak, že pozvedne
-ruku a lehce ukáže na pult. Zázračný zákazník pak řekne jasně, zřetelně a vlídně: „Jeden
-svařák, prosím.“ Žádné doplňující otázky. Prodejce nalije. Zákazník podá přesnou částku,
-odpočítanou předem, bez jediné mince navíc. Řekne: „Děkuji, hezký advent.“ Vezme svařák a
-odejde. Celé to trvá jedenáct vteřin. Měřili jsme to.
+Herec přistoupí k pultu. Podívá se na ceník jedinkrát. Řekne jednou větou, co chce. Nehledá peněženku, protože ji má v ruce. Zaplatí přesně, protože drobné připravil už doma. Poděkuje. Vypravěč mezitím komentuje každý krok šeptem sportovního komentátora: „Ani se nezeptal, jestli máte i bezlepkové. Neuvěřitelné.“
 
 ### Svědectví
 
-Jakmile zázračný zákazník odejde, svědek se otočí k frontě a klidným hlasem řekne: „Viděli
-jste to všichni?“ Fronta přikývne. Svědek dodá: „Byl to Adventní zázrak.“ Pak podá
-prodejci malé osvědčení o tom, že se u jeho stánku zázrak stal, s datem a podpisem
-svědka. Osvědčení se vystavuje, aby fronta měla na co se dívat, když bude váhat.
+Když zázračný zákazník odejde od pultu, vypravěč požádá diváky o potlesk. Pak vám předá „Osvědčení o zázraku“, malou kartičku, na které stojí, že u vašeho stánku proběhl Adventní zázrak, a hned pod tím, že šlo o divadelní představení.
 
-### Šíření
+### Poděkování
 
-Teď nastane to podstatné. Fronta, která viděla zázrak, se začne chovat jinak. Další zákazník
-se rychle podívá do ceníku, ještě než dojde k pultu. Další si připraví drobné. Další řekne
-„děkuji“ a překvapí tím sám sebe. Zázraky jsou nakažlivé. Za deset minut se fronta zkrátí na
-polovinu a nikdo si nevšimne, že se něco změnilo, kromě prodejce, který má najednou čas na
-nádech.
+Herec i vypravěč se ukloní. Zázračný zákazník si svůj nákup odnese, protože ho zaplatil, a vypravěč na odchodu vyzve diváky: „A teď to zkuste vy.“ Někteří to zkusí. Většinou se jim to povede napůl, a i to je vánoční zázrak.
 
-## Co je v ceně a co ne
+## Souhlas a pravidla hry
 
-Cena je 750 Kč za zázrak. Jeden zázrak, jeden svědek, jedno osvědčení.
+- **Vždy jasně divadlo.** Zázračný zákazník je ohlášen, nosí odznak a nikdo ho nemá zaměnit za běžného zákazníka.
+- **Nikdo není klamán.** Zázrak nevytváří falešnou frontu, falešnou poptávku ani falešné recenze. Je to scénka, ne reklama.
+- **Skuteční zákazníci mají přednost.** Zázrak nikdy nepředbíhá a nikoho nezdržuje.
+- **Jen váš stánek.** Hrajeme u vás, pro vás a vašim divákům. Sousedy ani kolemjdoucí do zázraku nezatahujeme.
+
+## Co je v orientační ceně a co ne
+
+Orientační cena je 750 Kč za zázrak. Konečnou cenu potvrdíme osobně.
 
 ### V ceně
 
-- zázračný zákazník s předem odpočítanou částkou a vestou pod kabátem;
-- svědek, který zázrak ohlásí, potvrdí a vysvětlí frontě;
-- osvědčení o zázraku s datem a podpisem;
-- jeden svařák, který si zázračný zákazník koupí a zaplatí, takže na zázraku ještě vyděláte;
-- nakažlivost zázraku po dobu, kterou fronta vydrží.
+- jeden zázrak u vašeho stánku, ohlášený, předvedený a komentovaný;
+- vypravěč se slavnostním hlasem a šeptem sportovního komentátora;
+- zázračný zákazník s odznakem „ZÁZRAK“;
+- „Osvědčení o zázraku“ pro váš stánek, s poznámkou, že jde o divadlo.
 
 ### Mimo cenu
 
-- opakovaný zázrak u téhož stánku týž den. Zázrak, který se opakuje, se stává běžnou
-  obsluhou, a ta není v naší kompetenci, ale ve vaší;
-- zázrak se zbožím, které není na ceníku. Zázračný zákazník si vždy objedná něco, co máte.
-  Kdyby se zeptal na něco, co nemáte, byl by to jiný druh zázraku, totiž zázrak trpělivosti,
-  a ten neprodáváme;
-- zákazník, který po zázraku zůstane a začne vyprávět, jak se zázraky děly dřív. Ten se
-  předává [Svatému klidu](/znojemska-trzni-ochrana/sluzby/svaty-klid/);
-- fronta, která se rozdělí na dva tábory podle toho, jestli zázrak byl opravdový. Takový spor
-  vyřeší [Hráškové příměří](/znojemska-trzni-ochrana/sluzby/hraskove-primeri/) dvěma miskami.
+- to, co si zázračný zákazník koupí. Platí za to sám, jako každý zákazník, a vy to prodáte jako cokoli jiného;
+- skuteční zákazníci, kteří se po představení začnou chovat zázračně. Ti jsou zdarma, jen je nelze zaručit;
+- povídavý host, který chce vypravěči vysvětlit, že sám byl kdysi zázračným zákazníkem. Ten se předává [Svatému klidu](/znojemska-trzni-ochrana/sluzby/svaty-klid/);
+- dva diváci, kteří se začnou přít, jestli to byl opravdu zázrak. Ty vyřeší [Hráškové příměří](/znojemska-trzni-ochrana/sluzby/hraskove-primeri/) dvěma miskami.
 
-Platba pouze imaginární kartou. Je to jediný způsob platby, při kterém je přesná částka
-vždy zaručena, a proto ho zázrak vyžaduje.
+## Jak to typicky vypadá
 
-## Příběh z terénu
+Stánek s klobásami, sobota večer. Prodejce si objednal zázrak, protože si ho přál vidět aspoň jednou za advent. Herci přijdou a počkají, až se fronta rozpustí. Pak vypravěč ohlásí zázrak.
 
-Na vánočních trzích ve Znojmě jsme jednou předváděli zázrak u stánku s vánočními ozdobami.
-Fronta byla dlouhá a pomalá, protože každý zákazník chtěl vidět každou baňku zblízka a u
-každé se zeptat, jestli je skleněná. Prodejkyně už odpovídala „ano, skleněná“ hlasem, který
-zněl jako zvonění z velké dálky.
+Lidé kolem se zastaví. Zázračný zákazník s odznakem přistoupí k pultu, podívá se na ceník a řekne: „Jednu klobásu s hořčicí, prosím.“ Zaplatí přesně, poděkuje a odejde. Vypravěč šeptem komentuje: „Ani se nezeptal, jestli je hořčice plnotučná.“ Diváci se smějí. Prodejce dostane osvědčení a vyvěsí ho na stánek.
 
-Náš zázračný zákazník došel na řadu, ukázal na jednu červenou baňku a řekl: „Tuhle, prosím.“
-Nezeptal se, jestli je skleněná. Zaplatil přesně. Poděkoval. Svědek se otočil k frontě a
-zeptal se: „Viděli jste to?“ Jedna paní ve frontě si zakryla ústa rukou.
-
-Následující zákaznice ukázala na baňku a řekla: „Tuhle, prosím.“ Pak se zarazila, zčervenala a
-dodala: „A je skleněná? Promiňte, já jen musím.“ Prodejkyně se usmála a řekla, že je. Bylo to
-ale poprvé za celý den, kdy otázka přišla až po rozhodnutí, a ne před ním. Prodejkyně tvrdí,
-že to byl skutečný zázrak. Osvědčení jsme jí na její přání vystavili dvakrát, jednou pro
-stánek a jednou pro sebe.
+Po představení se k pultu postaví pán, který ještě před chvílí byl divákem. Podívá se na ceník jednou, řekne jednou větou, co chce, a zaplatí přesně. Pak se otočí a řekne: „Tak co, byl jsem zázrak?“ Prodejce mu odpoví, že napůl, protože zapomněl poděkovat. Pán se vrátí a poděkuje. Tak Adventní zázrak typicky vypadá.
 
 ## Protějšek: druhá strana vesty
 
-Adventní zázrak uzavírá modrou stranu ceníku a jeho protějšek uzavírá červenou: noční
-prémie [Rozsvícení s pompou](/znojemska-trzni-ochrana/sluzby/rozsviceni-s-pompou/) za
-999 Kč. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku.
-Celé náměstí tleská. Obě služby jsou vrcholem své strany vesty a obě pracují se světlem,
-jen každá jinak. Rozsvícení s pompou rozzáří řetěz, aby se k tichému stánku v noci
-seběhli lidé. Adventní zázrak rozzáří frontu zevnitř, aby u plného stánku lidé zase
-odcházeli.
+Adventní zázrak nosí vestu modrou stranou ven a je nejdražším představením modré strany. Na červené straně ho zrcadlí noční prémie [Rozsvícení s pompou](/znojemska-trzni-ochrana/sluzby/rozsviceni-s-pompou/) za orientačních 999 Kč za stánek: fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Zázrak je tichá oslava jednoho dokonalého okamžiku. Rozsvícení je hlasitá oslava světla.
 
-Obě služby mají společné i to, že končí potleskem, každá ovšem z jiného důvodu. Při
-rozsvícení tleská náměstí, protože se něco rozsvítilo. Při zázraku tleská fronta, protože
-se něco vyřídilo. Rozsvícení s pompou je nejhlasitější okamžik večera: fanfáry, odpočítávání
-od deseti a řetěz, který naskočí přesně na nulu. Adventní zázrak je nejtišší okamžik dne:
-jedenáct vteřin, jedna věta, přesná částka a poděkování. Vesta se otočí, a z noční pompy
-je denní zázrak. Kdo chce zažít obojí, objedná si zázrak na odpoledne a rozsvícení na večer.
-Fronta po zázraku odejde spokojená, stánek po setmění zazáří a vy máte den, který začal
-klidem a skončil světlem. Obě služby se dají sestavit v [objednávce](/znojemska-trzni-ochrana/#objednavka) a
-spolu dělají trh krásně vyrovnaný, i když zázrak je o něco levnější. Světlo je holt dražší
-než slušnost, i když by to mělo být naopak.
+Obě představení se dají sestavit v [nezávazné poptávce](/znojemska-trzni-ochrana/#objednavka) a spolu tvoří nejslavnostnější večer, jaký může stánek zažít. Nejprve zázrak, pak fanfáry. Večer, který začal klidem a skončil světlem.
 
 ## Časté otázky
 
 ### Je zázrak opravdový?
 
-Je opravdový přesně tak, jak opravdová je imaginární karta. To znamená, že funguje, pokud
-v něj věří ten, kdo se dívá. Na znojemských adventních trzích se dívají lidé, kteří věří na
-Vánoce, a tam to funguje spolehlivě.
+Zázrak je divadelní a to říkáme nahlas. Opravdový je jen pocit, který si z něj odnesete. Kdo se zasměje tomu, jak dokonalý zákazník vypadá, ten se příště možná stane trochu dokonalejším zákazníkem sám.
 
 ### Co když zázračného zákazníka někdo pozná?
 
-Zatím se to nestalo, protože zázrační zákazníci vypadají jako nejobyčejnější lidé na trhu.
-Je to jejich hlavní kvalifikace. Pokud by ho přesto někdo poznal, svědek prohlásí, že i
-poznání zázraku je zázrak, a vydá osvědčení o dvojím zázraku za cenu jednoho.
+Pozná ho každý, protože nosí odznak a vypravěč ho ohlásí. To je správně. Zázrak, který by se maskoval, by nebyl zázrak, ale trik, a triky nehrajeme.
 
 ### Mohu se naučit dělat zázrak sám?
 
-Můžete. Stačí vědět, co chcete, zaplatit přesně a poděkovat. Je to jednoduché, a přesto se
-to děje tak vzácně, že to prodáváme za 750 Kč. Až to zvládnete, přijďte nám ukázat.
-Vystavíme vám osvědčení.
+Můžete, ale zázrak je obtížnější, než vypadá. Nejtěžší je přesně zaplatit. Doporučujeme začít s děkováním. To je nejsnazší část a často chybí.
 
-### Proč je to nejdražší služba klidu?
+### Proč je to nejdražší představení klidu?
 
-Protože je nejvzácnější. Hovorného hosta potkáte denně, spor o hrášek každý týden, ale
-zákazníka, který ví, co chce, jen jednou za advent. I s ním je třeba počítat, a my ho
-přivádíme na požádání.
+Protože zázraky jsou vzácné, potřebují vypravěče i zázračného zákazníka a musí se nacvičovat. Jeden zázrak vyžaduje víc příprav než celý [Ježíškův audit](/znojemska-trzni-ochrana/sluzby/jeziskuv-audit/), a to včetně desek.
+
+## Jak poptat
+
+Adventní zázrak si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete představení, počet zázraků a pošlete. Nic neplatíte, nic se nerezervuje a dostupnost tím není potvrzena. Termín, čas i to, co si zázračný zákazník u vás koupí, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 
-Je-li u vašeho stánku moc lidí a nikdo z nich neví, co chce, otočíme vestu modrou stranou ven
-a pošleme do fronty zázrak. [Objednejte si ho](/znojemska-trzni-ochrana/#objednavka). Celý
-stánek bude svědkem.
+Chcete-li aspoň jednou za advent vidět zákazníka, jakého si přejete, sehrajeme vám ho. Pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka). Celý stánek bude svědkem.

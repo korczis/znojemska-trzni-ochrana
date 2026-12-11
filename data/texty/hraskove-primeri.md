@@ -1,167 +1,112 @@
-Některé spory jsou starší než samotné trhy. Patří k nim otázka, jestli do bramborového salátu
-patří hrášek. Kdo ji jednou otevře u stánku s chlebíčky, otevřel ji na celé odpoledne. Na
-jedné straně stojí ti, pro které je salát bez hrášku jen brambory s majonézou. Na druhé ti,
-pro které je hrášek v salátu zrada na rodinné tradici. A mezi nimi stojí prodejce, který
-by rád prodal obojí, ale nemůže, protože fronta se mezitím rozdělila na dva tábory.
-**Hráškové příměří** tento spor neukončí. Ten neukončí nikdo. Ale uzavře ho příměřím:
-přineseme dvě misky, jednu s hráškem, druhou bez, a obě strany podepíšou, že snědly svoji.
+Některé spory jsou starší než samotné trhy. Patří k nim otázka, jestli do bramborového salátu patří hrášek. Kdo ji jednou otevře u stánku s chlebíčky, otevřel ji na celé odpoledne. Argumenty se dědí, babičky se citují a kompromis neexistuje, protože půl hrášku není kompromis, ale urážka obou stran. Pro tyto chvíle hraje Znojemská tržní ochrana slavnostní ceremonii **Hráškové příměří**. Přineseme dvě misky. Jednu s hráškem, druhou bez. Obě strany podepíšou, že snědly svoji.
 
 ## Co to je
 
-Hráškové příměří je diplomatická služba modré strany vesty Znojemské tržní ochrany. Stojí
-390 Kč za spor. Jednotkou je spor, ne účastník, a ne miska. Spor dvou lidí, spor dvou
-rodin i spor dvou generací jedné rodiny se počítá jako jeden spor, pokud se týká jednoho
-hrášku.
+Hráškové příměří je komická mírová ceremonie, kterou si objednáváte pro svůj vlastní stánek na znojemských adventních trzích. Orientační cena je 390 Kč za spor. Přijde herec ve vestě otočené modrou stranou ven, s deskami, dvěma miskami a mírovou smlouvou, a sehraje u vašeho pultu diplomatickou konferenci o hrášku.
 
-Služba nevyjednává o pravdě. Pravda o hrášku neexistuje, nebo existuje v tolika verzích,
-kolik je v Česku babiček. Vyjednáváme o soužití. Cílem není, aby někdo uznal, že se mýlil.
-Cílem je, aby oba odešli sytí, s pocitem vítězství a s podpisem na papíře, který tento
-pocit stvrzuje.
+Hrajeme ji s ochotnými hosty. Spor o hrášek je na trhu tak oblíbený, že se dobrovolníci najdou skoro vždycky: dva přátelé, kteří se škádlí, manželé s třicetiletou tradicí neshody, nebo jen dva kolemjdoucí, kteří se rádi zapojí. Nikoho do ceremonie netlačíme a nikoho nepovažujeme za stranu sporu, dokud se k tomu sám s úsměvem nepřihlásí.
+
+Hráškové příměří není soud. Nerozhoduje, kdo má pravdu. Rozhoduje jen to, že pravdu mají obě strany, každá na své misce.
 
 ## Pro koho
 
-Pro stánky, u kterých se jídlo stalo politikou. Na znojemských adventních trzích to bývají
-nejčastěji:
+Pro stánky ve Znojmě, kde se o hrášku mluví víc, než se ho jí:
 
-- stánky s chlebíčky, kde se spor vede o salát pod šunkou;
-- stánky s bramborovým salátem, kde se vede přímo o podstatu věci;
-- stánky s řízkem, kde se k hrášku připojí ještě spor o to, jestli se řízek jí ve stoje;
-- a překvapivě také stánky se svařákem, protože hovor o hrášku je přenosný a dokáže
-  přeskočit od jednoho kotlíku k druhému rychleji než jiskra.
-
-Poznáte to tak, že u vašeho pultu stojí dva lidé, kteří si nic nekupují, mluví čím dál
-pomaleji a čím dál zřetelněji, a ostatní zákazníci se začnou řadit za ně podle toho,
-komu fandí. Jakmile vznikne druhá fronta, je čas volat.
+- prodáváte chlebíčky, saláty, obložené mísy nebo cokoli, co se bramborovému salátu podobá;
+- máte stálé hosty, kteří se u vašeho pultu přou o recept s láskou a hlasitostí;
+- chcete u svého stánku malé, vtipné představení, které přitáhne pozornost a nikoho neurazí;
+- prostě chcete, aby se o vašem stánku říkalo, že tam byl uzavřen mír.
 
 ## Proč dvě misky, a ne jedna kompromisní
 
-Často se nás ptají, proč nepřinášíme jednu misku s trochou hrášku. Odpověď zní: protože
-jsme to zkoušeli. Kompromisní miska s malým množstvím hrášku nevyhovuje nikomu. Zastánci
-hrášku v ní vidí ústupek, odpůrci hrášku v ní vidí hrášek. Spor se tím nezmírní, jen se
-přesune z otázky „jestli“ na otázku „kolik“, a otázka „kolik“ se dá vést do nekonečna,
-protože hrášek se dá počítat po jedné kuličce.
+Kompromisní miska se zkoušela v dějinách mnohokrát a vždy dopadla stejně. Kdo chce hrášek, považuje tři hrášky za provokaci. Kdo hrášek nechce, považuje tři hrášky za invazi. Jedna miska pro obě strany je recept na válku.
 
-Dvě misky jsou naopak čestné řešení. Každý dostane přesně to, co hájí, a nikdo nemusí
-ustoupit ani o kuličku. Princip je stejný jako u naší vesty: neexistuje fialová vesta.
-Existuje vesta červená a vesta modrá, a ty jsou na jednom kusu látky jen proto, že se
-občas potřebujeme otočit. Smíchat je by znamenalo, že by nás nepoznal nikdo, ani bordel,
-ani klid.
+Dvě misky jsou recept na mír. Každá strana dostane přesně to, v co věří. Nikdo nemusí ustoupit, nikdo nemusí přiznat chybu a nikdo nemusí ochutnat názor druhého. Diplomaté tomu říkají koexistence. My tomu říkáme oběd.
+
+Misky jsou mimochodem rekvizity. Pokud se má něco jíst, je to váš salát z vaší nabídky, který prodáte a vydáte vy, podle svých pravidel. My přinášíme jen ceremonii, desky a slavnostní ticho před podpisem.
 
 ## Jak to probíhá
 
-Náš diplomatický tým nastupuje vždy ve dvou. Jeden nese misky, druhý desky. Oba mají vestu
-modrou stranou ven, protože červená strana by spor zbytečně zahřála.
-
 ### Krok první: uznání obou stran
 
-Přistoupíme a zdvořile se představíme. Pak řekneme větu, která tvoří základ celé služby:
-„Oba máte pravdu.“ Je to jediná věta, se kterou obě strany souhlasí okamžitě. Pak je
-požádáme, aby se na chvíli odmlčely, protože pravda, kterou mají, si zaslouží písemnou
-formu.
+Herec se postaví k vašemu pultu a slavnostně se zeptá, jestli jsou přítomny strany hráškového sporu, které by si přály uzavřít příměří. Dobrovolníci se přihlásí. Herec jim podá ruku a oběma řekne totéž: „Váš postoj je historicky podložený.“ Je to jediná věta, kterou lze říct oběma stranám zároveň, a proto ji říkáme jako první.
 
 ### Krok druhý: misky
 
-Na pult postavíme dvě misky stejné velikosti, stejného tvaru a stejné barvy. Na jedné je
-malá papírová vlaječka s nápisem „s hráškem“, na druhé „bez hrášku“. Obsah misek je
-salát, který si u vás objednáme a zaplatíme v rámci příměří. Prodejce tedy prodá dvě
-porce, což je obvykle o dvě porce víc, než by prodal během sporu.
+Herec postaví na pult dvě misky. Jedna má štítek „S HRÁŠKEM“, druhá „BEZ“. Vysvětlí, že obě misky jsou rovnocenné, mají stejný průměr, stejnou hloubku a stejné postavení v mezinárodním právu bramborových salátů.
 
 ### Krok třetí: rovnocenné nasycení
 
-Každá strana dostane svou misku. Dohlížíme na to, aby nikdo nenahlížel do misky protistrany,
-nekomentoval ji a nedělal výrazy. Pokud někdo udělá výraz, jemně mu připomeneme, že jeho
-vlastní miska chladne.
+Každá strana si vezme svou misku. Pokud si přejí skutečně jíst, prodáte jim svůj salát vy, každé straně podle jejího přesvědčení. Herec mezitím pronese krátkou řeč o dějinách hrášku, které si vymýšlí s takovou jistotou, že by jí uvěřil i hrášek.
 
 ### Krok čtvrtý: podpis
 
-Na závěr předložíme každé straně listinu nazvanou Hráškové příměří. Stojí v ní jediná věta:
-„Podepsaný snědl svoji misku a shledal ji správnou.“ Obě strany podepíšou. Jedna kopie
-zůstává u nás, jedna u účastníka a třetí visí u prodejce na stánku jako připomínka, že i
-tady byl jednou mír.
+Na stůl přijde mírová smlouva. Má jeden článek: „Strany prohlašují, že každá snědla svoji.“ Obě strany podepíšou. Herec smlouvu orazítkuje razítkem, které nemá žádnou úřední platnost, ale vydává velmi uspokojivý zvuk.
 
 ### Krok pátý: rozchod
 
-Strany si podají ruce. Nevyžadujeme objetí, ale bylo zaznamenáno. Fronta se spojí zpět do
-jedné. Prodejce si oddychne. My si odneseme prázdné misky a desky.
+Herec smlouvu předá stranám na památku, ukloní se a pogratuluje vám k historickému okamžiku u vašeho stánku. Strany odcházejí v míru. Obvykle se cestou začnou přít o to, jestli se do vánočky dávají rozinky. To už ale není náš spor.
 
-## Co je v ceně a co ne
+## Souhlas a pravidla hry
 
-Cena je 390 Kč za spor, tedy za jedno příměří, bez ohledu na počet zúčastněných.
+- **Jen dobrovolníci.** Strany sporu jsou hosté, kteří se do ceremonie sami a rádi přihlásili. Nikoho nevybíráme, nikoho neoznačujeme a nikoho nezesměšňujeme.
+- **Jen váš stánek.** Ceremonie se koná u vašeho pultu. Sousední stánky ani jejich recepty do ní nevstupují.
+- **Jídlo je vaše.** Co se prodává a jí, prodáváte a vydáváte vy. Herec nese jen rekvizity.
+- **Smlouva je hra.** Mírová smlouva je suvenýr. Nikoho k ničemu nezavazuje, a už vůbec ne k hrášku.
+
+## Co je v orientační ceně a co ne
+
+Orientační cena je 390 Kč za spor. Jednotka je spor, ne miska, a ne počet hrášků. Konečnou cenu potvrdíme osobně.
 
 ### V ceně
 
-- dvoučlenný diplomatický tým ve vestách otočených na klid;
-- dvě misky s vlaječkami a jejich naplnění salátem od vás, nakoupeným za imaginární kartu;
-- tři vyhotovení listiny Hráškové příměří;
-- jedno podání rukou, případně jeho zprostředkování, pokud se strany samy neodhodlají.
+- jedna mírová ceremonie u vašeho stánku se dvěma ochotnými stranami;
+- dvě obřadní misky se štítky, které si po ceremonii odneseme, protože se nám ještě budou hodit;
+- jedna mírová smlouva s podpisy a razítkem pro strany na památku;
+- krátký projev o dějinách hrášku, s fakty vymyšlenými na místě a za to s plným nasazením.
 
 ### Mimo cenu
 
-- spor o jiné ingredience. Spor o kyselou okurku, spor o vajíčko a spor o mrkev v salátu
-  jsou samostatné spory a účtují se zvlášť. Kdo by chtěl řešit všechny najednou, čeká ho
-  dlouhý večer a velké misky;
-- osamělý hovorný host, který o hrášku jen vypráví a nikoho nepřesvědčuje. To není spor,
-  to je monolog, a ten převezme [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/);
-- spor, který přerostl ve zpěv. Kdyby jedna strana začala skládat píseň o hrášku, předáme
-  případ [Koledové karanténě](/znojemska-trzni-ochrana/sluzby/koledova-karantena/).
+- samotný salát. Ten je váš a prodáváte ho vy;
+- spor, který není sporem, ale monologem. Jeden host, který o hrášku mluví sám se sebou, je námět pro [Svatý klid](/znojemska-trzni-ochrana/sluzby/svaty-klid/);
+- spor, který se změní ve zpěv. Kdo začne o hrášku zpívat, patří do choreografie [Koledové karantény](/znojemska-trzni-ochrana/sluzby/koledova-karantena/).
 
-## Příběh z terénu
+## Jak to typicky vypadá
 
-Na vánočních trzích ve Znojmě jsme jednou řešili spor, který trval tři generace. U stánku s
-chlebíčky stála babička, její dcera a vnuk. Babička byla pro hrášek, dcera proti, a vnuk
-oznámil, že je mu to jedno, čímž si proti sobě poštval obě. Prodejce už stihl říct
-„chlebíček s čím?“ asi dvanáctkrát a pokaždé dostal tři různé odpovědi.
+Stánek s chlebíčky, sobota odpoledne. U pultu stojí dva přátelé a přou se, jestli se do salátu dává hrášek. Prodejce se usmívá, protože ten spor slyší potřetí za den. Herec v modré vestě přistoupí a zeptá se, jestli by pánové nechtěli uzavřít příměří. Oba se zasmějí a řeknou, že ano, ale jen za podmínky, že vyhrají.
 
-Náš tým přinesl ne dvě, ale tři misky, protože vnuk trval na tom, že chce misku „jak to
-přijde“. Vymysleli jsme na místě třetí vlaječku s nápisem „s hráškem, který se dá vybrat“.
-Babička snědla svou, dcera svou a vnuk vybral hrášek a dal ho babičce. Babička to označila
-za nejhezčí chvíli adventu.
+Herec jim slíbí, že vyhrají oba. Postaví na pult dvě misky. Prodejce do každé nandá salát podle přání, jeden s hráškem, druhý bez. Pánové si salát zaplatí, snědí ho a podepíšou smlouvu. Kolem se zatím zastaví několik lidí, protože podpis mírové smlouvy u chlebíčků není na trhu každý den k vidění. Dva z nich si pak také koupí salát, jeden s hráškem a druhý bez, „aby to bylo vyrovnané“.
 
-Listinu podepsali všichni tři. Prodejce ji pověsil na stánek. Druhý den k ní přišla jiná
-rodina a podle podpisů uzavřela příměří sama, bez nás. Byli jsme na to hrdí, i když jsme
-za to nic nedostali. Klid, který se šíří sám, je cílem každé modré vesty.
+Tak Hráškové příměří obvykle vypadá. Spor zůstal nerozhodnut, salát prodán a mír uzavřen.
 
 ## Protějšek: druhá strana vesty
 
-Na stejném místě ceníku stojí na červené straně
-[Koleda na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/). Tam složíme a zazpíváme
-koledu o vašem zboží a za druhou sloku platíte, i když už ji zpívá půl náměstí. Obě služby
-pracují s publikem. Koleda na míru ho shromažďuje. Hráškové příměří ho rozpouští zpátky do
-jedné spořádané fronty.
+Hráškové příměří nosí vestu modrou stranou ven. Na červené straně ho zrcadlí [Koleda na míru](/znojemska-trzni-ochrana/sluzby/koleda-na-miru/) za orientačních 400 Kč za sloku. Tam složíme a zazpíváme koledu o vašem zboží, třeba i o salátu. Příměří ukončuje spor, koleda ho může rozdmýchat, pokud se ve druhé sloce objeví hrášek.
 
-A je mezi nimi tajné spojení. Nejlepší koledy na míru, které jsme kdy složili, byly o
-bramborovém salátu. A nejtvrdší spory, které jsme kdy usmiřovali, začaly koledou o
-bramborovém salátu, ve které někdo zapomněl zmínit hrášek. Vesta se otáčí podle toho, co
-zrovna hoří. Kdo chce zkusit obě strany, poskládá si je v
-[objednávce](/znojemska-trzni-ochrana/#objednavka).
+Obě představení se dají kombinovat v [nezávazné poptávce](/znojemska-trzni-ochrana/#objednavka). Nejprve koleda o salátu, pak ceremonie o hrášku, a stánek má za jedno odpoledne vlastní hymnu i vlastní mírovou smlouvu.
 
 ## Časté otázky
 
 ### Kdo má tedy pravdu, hrášek, nebo bez?
 
-Na to neodpovídáme ani na objednávku, ani mimo ni. Kolega, který se jednou pokusil o
-kompromisní odpověď „půl hrášku“, musel vysvětlovat, jak se hrášek půlí, až do zavírací
-hodiny.
+Obě strany. To je podstata příměří. Kdybychom rozhodli, už by to nebylo příměří, ale vítězství, a vítězství na trhu nikdo nechce, protože se pak nemá o čem mluvit.
 
 ### Co když jedna strana odmítne podepsat?
 
-Nechá se jí ještě jedna lžička vlastního salátu. Zatím nikdo neodolal. Kdo má plná ústa
-vlastní pravdy, podepíše cokoli, co jeho pravdu stvrzuje.
+Pak nepodepíše a herec poděkuje za účast. Smlouva je hra a do hry nikoho nenutíme. Zkušenost je ale taková, že kdo stojí u misky se svým salátem, podepisuje rád.
 
-### Je listina právně závazná?
+### Je smlouva právně závazná?
 
-Je přesně tak závazná jako imaginární karta, kterou se platí. To znamená, že ji uznávají
-všichni, kdo věří na Vánoce. Na znojemských adventních trzích je to většina.
+Není. Je to divadelní rekvizita a suvenýr. Závazná je jen pro hrášek, a ten se k ní nevyjádřil.
 
 ### Řešíte i spory o svařák?
 
-Ano, ale tam je častější spor o hřebíček než o hrášek. Pro odbornou stránku věci
-doporučujeme kolegy z červené strany, totiž
-[Svařákového someliéra](/znojemska-trzni-ochrana/sluzby/svarakovy-somelier/). Pozor, ten spor
-neuklidní, ten ho povýší na degustaci.
+Spor o hřebíček a skořici je samostatná disciplína. Na tu je na červené straně [Svařákový someliér](/znojemska-trzni-ochrana/sluzby/svarakovy-somelier/). Pozor, ten spor neukončuje, ale ochutnává.
+
+## Jak poptat
+
+Hráškové příměří si poptáte v [objednávkovém panelu](/znojemska-trzni-ochrana/#objednavka) jako nezávaznou poptávku: vyberete ceremonii, počet sporů a pošlete. Nic neplatíte a nic se nerezervuje. Termín i podrobnosti, třeba jaký salát prodáváte a kam postavit misky, s vámi potvrdíme osobně. Cena je orientační; konečnou řekneme při potvrzení.
 
 ---
 
-Pokud se u vašeho stánku fronta rozdělila podle hrášku, otočíme vestu modrou stranou ven a
-přijdeme se dvěma miskami. [Objednávka](/znojemska-trzni-ochrana/#objednavka) je hned vedle
-ceníku. Mír je za rohem a má lžičku.
+Je-li u vašeho stánku spor, který nemá řešení, přijdeme se dvěma miskami a ceremonií. Pošlete [nezávaznou poptávku](/znojemska-trzni-ochrana/#objednavka). Hrášek si každý vybere sám.
