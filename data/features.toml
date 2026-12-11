@@ -81,3 +81,13 @@ page = "/projekt/"
 interactive = true
 api = "/api/v1/matrix.json"
 mcp = "matice"
+
+[[feature]]
+id = "sluzby"
+name = "Stránky služeb"
+tests = ["tests/unit/pages.test.mjs", "tests/e2e/sluzby.spec.mjs"]
+gate = "test:e2e"
+page = "/sluzby/"
+interactive = true
+api = "/api/v1/sluzby.json"
+mcp = "sluzba"

@@ -24,7 +24,8 @@
       <tbody>
         {%- for path, item in api.paths %}
         <tr class="border-b border-gray-200 dark:border-gray-700" data-endpoint="{{ path }}">
-          <th scope="row" class="px-4 py-3 font-mono font-medium text-gray-900 dark:text-white"><a href="{{ config.extra.site_root }}{{ path }}" class="hover:underline">GET {{ path }}</a></th>
+          <th scope="row" class="px-4 py-3 font-mono font-medium text-gray-900 dark:text-white">{%- if "{id}" in path %}{% set example = path | replace(from="{id}", to=item.get.parameters[0].schema.enum[0]) %}{% else %}{% set example = path %}{% endif -%}
+            <a href="{{ config.extra.site_root }}{{ example }}" class="hover:underline">GET {{ path }}</a></th>
           <td class="px-4 py-3 font-mono">{{ item.get.operationId }}</td>
           <td class="px-4 py-3">{{ item.get.summary }}</td>
         </tr>

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{#- The service index /sluzby/ and every group page (a side: /sluzby/bordel/, /sluzby/klid/,
+    /sluzby/balicky/; a kind: /sluzby/druh/<kind>/), rendered from /api/v1/sluzby.json
+    (scripts/pages.mjs). A group page names its group in extra.group and extra.family. -#}
+
+{% block vars %}
+{%- set idx = load_data(path="static/api/v1/sluzby.json") -%}
+{%- set og_image = idx.og -%}
+{%- set og_image_alt = idx.indexAlt -%}
+{% endblock vars %}
+
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+
+{% block content %}
+{%- set idx = load_data(path="static/api/v1/sluzby.json") -%}
+{%- set bp = config.extra.base_path -%}
+{%- set group = page.extra.group | default(value="") -%}
+{%- set chip = "inline-flex items-center px-4 py-2 text-sm font-medium rounded-full border snap-start whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500" -%}
+{%- set off = "bg-white border-gray-300 text-gray-700 hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700" -%}
+{%- set on = "bg-gray-900 border-gray-900 text-white dark:bg-white dark:border-white dark:text-gray-900" -%}
+
+<nav class="flex mb-6" aria-label="Drobečková navigace">
+  <ol class="inline-flex items-center gap-1 text-sm md:gap-2">
+    <li><a href="{{ bp }}" class="font-medium text-gray-700 hover:text-primary-700 dark:text-gray-300 dark:hover:text-white" data-breadcrumb>Ceník</a></li>
+    <li class="inline-flex items-center"><svg class="w-3 h-3 mx-1 text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg><a href="{{ bp }}sluzby/" class="font-medium {% if group %}text-gray-700 hover:text-primary-700 dark:text-gray-300 dark:hover:text-white{% else %}text-gray-500 dark:text-gray-400{% endif %}" data-breadcrumb{% if not group %} aria-current="page"{% endif %}>Služby</a></li>
+    {%- if group %}
+    <li class="inline-flex items-center" aria-current="page"><svg class="w-3 h-3 mx-1 text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg><a href="{{ current_url }}" class="font-medium text-gray-500 dark:text-gray-400" data-breadcrumb>{{ page.extra.label }}</a></li>
+    {%- endif %}
+  </ol>
+</nav>
+
+<header class="max-w-3xl pb-8">
+  <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{{ page.title }}</h1>
+  <p class="mt-4 text-lg text-gray-600 dark:text-gray-300" data-explains="sluzby">
+    Každá služba Znojemské tržní ochrany má vlastní stránku: ilustraci, cenu, protějšek z druhé
+    strany, kalkulačku a objednávku. Všechno se odvozuje z jednoho ceníku. {{ page.description }}
+  </p>
+</header>
+
+<nav aria-label="Skupiny služeb" class="-mx-4 mb-6">
+  <ul class="flex gap-2 px-4 pb-2 overflow-x-auto snap-x" data-groups>
+    <li><a href="{{ bp }}sluzby/" class="{{ chip }} {% if not group %}{{ on }}{% else %}{{ off }}{% endif %}"{% if not group %} aria-current="page"{% endif %}>Vše ({{ idx.count }})</a></li>
+    {%- for g in idx.groups %}
+    <li><a href="{{ bp }}{{ g.path }}" class="{{ chip }} {% if group == g.key %}{{ on }}{% else %}{{ off }}{% endif %}"{% if group == g.key %} aria-current="page"{% endif %} data-group-link="{{ g.key }}">{{ g.label }} ({{ g.pages | length }})</a></li>
+    {%- endfor %}
+    {%- for g in idx.kinds %}
+    <li><a href="{{ bp }}{{ g.path }}" class="{{ chip }} {% if group == g.key %}{{ on }}{% else %}{{ off }}{% endif %}"{% if group == g.key %} aria-current="page"{% endif %} data-group-link="{{ g.key }}">{{ g.label }} ({{ g.pages | length }})</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+
+<div class="flex flex-col gap-2 mb-8 sm:flex-row sm:items-center sm:justify-between" data-interactive="sluzby">
+  <label for="hledat" class="sr-only">Hledat službu</label>
+  <div class="relative w-full sm:max-w-sm">
+    <div class="absolute inset-y-0 flex items-center pointer-events-none start-0 ps-3"><svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 20 20"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z"/></svg></div>
+    <input type="search" id="hledat" placeholder="Hledat: svařák, koleda, ticho…" class="block w-full p-3 text-sm text-gray-900 border border-gray-300 ps-10 rounded-xl bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+  </div>
+  <p class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite"><output id="nalezeno" class="font-semibold tabular-nums"></output></p>
+</div>
+
+{%- if not group %}
+{#- The index: bordel | klid side by side (symmetry), then the bundles. -#}
+<div class="grid gap-10 lg:grid-cols-2">
+  {%- for g in idx.groups %}
+  {%- if g.key != "balicky" %}
+  <section id="{{ g.key }}" aria-labelledby="h-{{ g.key }}" data-group="{{ g.key }}">
+    <h2 id="h-{{ g.key }}" class="mb-1 text-2xl font-bold"><a href="{{ bp }}{{ g.path }}" class="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm {% if g.key == 'bordel' %}text-red-700 dark:text-red-400{% else %}text-primary-700 dark:text-primary-400{% endif %}">{{ g.label }}</a></h2>
+    <p class="mb-5 text-gray-500 dark:text-gray-400">{{ g.lead }}</p>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {%- for p in g.pages %}{{ <service_card p={p} bp={bp} /> }}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div>
+{%- for g in idx.groups %}
+{%- if g.key == "balicky" %}
+<section id="balicky" class="mt-12" aria-labelledby="h-balicky" data-group="balicky">
+  <h2 id="h-balicky" class="mb-1 text-2xl font-bold"><a href="{{ bp }}{{ g.path }}" class="text-green-700 hover:underline dark:text-green-400">{{ g.label }}</a></h2>
+  <p class="mb-5 text-gray-500 dark:text-gray-400">{{ g.lead }}</p>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {%- for p in g.pages %}{{ <service_card p={p} bp={bp} /> }}{% endfor %}
+  </div>
+</section>
+{%- endif %}
+{%- endfor %}
+<script type="application/ld+json">{{ idx.jsonld | safe }}</script>
+{%- else %}
+{#- A group page: its services and its own ItemList (a side group or a kind group). -#}
+{%- for g in idx.groups %}
+{%- if g.key == group and g.family == page.extra.family %}
+<section id="{{ g.key }}" aria-label="{{ g.label }}" data-group="{{ g.key }}">
+  <p class="mb-5 text-gray-500 dark:text-gray-400">{{ g.lead }}</p>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {%- for p in g.pages %}{{ <service_card p={p} bp={bp} /> }}{% endfor %}
+  </div>
+</section>
+<script type="application/ld+json">{{ g.jsonld | safe }}</script>
+{%- endif %}
+{%- endfor %}
+{%- for g in idx.kinds %}
+{%- if g.key == group and g.family == page.extra.family %}
+<section id="{{ g.key }}" aria-label="{{ g.label }}" data-group="{{ g.key }}">
+  <p class="mb-5 text-gray-500 dark:text-gray-400">{{ g.lead }}</p>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {%- for p in g.pages %}{{ <service_card p={p} bp={bp} /> }}{% endfor %}
+  </div>
+</section>
+<script type="application/ld+json">{{ g.jsonld | safe }}</script>
+{%- endif %}
+{%- endfor %}
+{%- endif %}
+<p id="nic" class="hidden py-10 text-center text-gray-500 dark:text-gray-400">Nic takového v ceníku není. Zkuste jiné slovo.</p>
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ config.extra.base_path }}js/sluzba.mjs"></script>
+{% endblock scripts %}

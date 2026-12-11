@@ -1,7 +1,8 @@
-// The MCP tools: the price list, a quote for an order, balancing an order to 50:50 and the
-// existence matrix. Each tool is a pure function of its arguments and the repository data.
+// The MCP tools: the price list, a quote for an order, balancing an order to 50:50, the
+// existence matrix and the page of one service. Each tool is a pure function of its arguments and the repository data.
 import { balanceOrder, formatOrder, quote } from '../static/js/quote.mjs';
-import { loadCenik } from '../scripts/lib.mjs';
+import { loadCenik, readToml } from '../scripts/lib.mjs';
+import { servicePages } from '../scripts/pages.mjs';
 
 const orderSchema = {
   type: 'object',
@@ -55,6 +56,22 @@ export const TOOLS = [
     run: async (_args, root) => {
       const { computeMatrix } = await import('../scripts/matrix.mjs');
       return computeMatrix(root);
+    },
+  },
+  {
+    name: 'sluzba',
+    description:
+      'Stránka jedné služby nebo balíčku: cena, protějšek, balíčky, související, FAQ a JSON-LD.',
+    inputSchema: {
+      type: 'object',
+      properties: { id: { type: 'string', description: 'id služby, např. vanocni-bordel' } },
+      required: ['id'],
+    },
+    run: (args, root) => {
+      const pages = servicePages(loadCenik(root), readToml(root, 'zola.toml').base_url);
+      const page = pages.find((p) => p.id === args.id);
+      if (!page) throw new Error(`neznámá služba: ${args.id}`);
+      return page;
     },
   },
 ];

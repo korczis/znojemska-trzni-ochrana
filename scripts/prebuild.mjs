@@ -3,12 +3,16 @@
 //   static/js/vendor/   flowbite.min.js and echarts.min.js from node_modules (locked versions)
 //   static/api/v1/cenik.json, static/api/v1/matrix.json, static/api/openapi.json
 //   static/revision.txt the commit this build is of (GITHUB_SHA in CI, else git HEAD)
+//   the service pages (scripts/pages.mjs): content/sluzby/**, static/api/v1/sluzby{,/<id>}.json,
+//   static/ilustrace/<id>.svg and the social cards static/og/*.png (1200x630)
 // usage: node scripts/prebuild.mjs [--root <dir>]
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { argRoot, loadCenik, openapi, readToml } from './lib.mjs';
 import { computeMatrix } from './matrix.mjs';
+import { card, illustration, png } from './illustrate.mjs';
+import { cards, contentFiles, serviceIndex, servicePages } from './pages.mjs';
 import { TOOLS } from '../mcp/tools.mjs';
 
 const VENDOR = {
@@ -20,7 +24,9 @@ function write(root, file, data) {
   mkdirSync(dirname(join(root, file)), { recursive: true });
   writeFileSync(
     join(root, file),
-    typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`,
+    typeof data === 'string' || data instanceof Uint8Array
+      ? data
+      : `${JSON.stringify(data, null, 2)}\n`,
   );
 }
 
@@ -39,6 +45,22 @@ const tools = TOOLS.map(({ name, description, inputSchema }) => ({
   inputSchema,
 }));
 write(root, 'static/api/v1/mcp-tools.json', { server: 'node mcp/server.mjs', tools });
+
+// The service pages: every generated tree is rebuilt whole, so a removed service leaves nothing.
+for (const dir of ['content/sluzby', 'static/api/v1/sluzby', 'static/ilustrace', 'static/og']) {
+  rmSync(join(root, dir), { recursive: true, force: true });
+}
+const pages = servicePages(cenik, baseUrl);
+const index = serviceIndex(cenik, baseUrl, pages);
+for (const { file, text } of contentFiles(root, cenik, pages, index)) write(root, file, text);
+for (const page of pages) {
+  write(root, `static/api/v1/sluzby/${page.id}.json`, page);
+  write(root, `static/${page.illustration}`, illustration(page, page.alt));
+}
+write(root, 'static/api/v1/sluzby.json', index);
+for (const { file, item, ...text } of cards(cenik, pages)) {
+  write(root, `static/${file}`, await png(card(item, text)));
+}
 const matrix = computeMatrix(root);
 write(root, 'static/api/v1/matrix.json', matrix);
 const sha =
@@ -47,5 +69,5 @@ const sha =
 write(root, 'static/revision.txt', `${sha}\n`);
 console.log(
   `prebuild: ${cenik.counts.total} services, ` +
-    `${matrix.features.length} features, ${matrix.gaps} gaps`,
+    `${matrix.features.length} features, ${matrix.gaps} gaps, ${pages.length} service pages`,
 );

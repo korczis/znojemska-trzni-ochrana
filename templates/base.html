@@ -2,14 +2,44 @@
 {%- set cenik = load_data(path="static/api/v1/cenik.json") -%}
 {%- set revision = load_data(path="static/revision.txt", format="plain") | trim -%}
 {%- set bp = config.extra.base_path -%}
+{%- set social = load_data(path="static/api/v1/sluzby.json") -%}
+{#- A page sets og_title, og_description, og_type, og_image (a path under the site) and
+    og_image_alt in its vars block; every other page gets the site's defaults. -#}
 {%- block vars %}{% endblock vars -%}
+{%- if og_title is defined %}{% set seo_title = og_title -%}
+{%- elif page is defined %}{% set seo_title = page.title ~ " · " ~ config.title -%}
+{%- elif section is defined and section.title %}{% set seo_title = section.title ~ " · " ~ config.title -%}
+{%- else %}{% set seo_title = config.title %}{% endif -%}
+{%- if og_description is defined %}{% set seo_description = og_description -%}
+{%- elif page is defined and page.description %}{% set seo_description = page.description -%}
+{%- elif section is defined and section.description %}{% set seo_description = section.description -%}
+{%- else %}{% set seo_description = config.description %}{% endif -%}
+{%- set seo_url = current_url | default(value=config.base_url) -%}
+{%- set seo_image = config.base_url ~ og_image | default(value=social.social.image) -%}
+{%- set seo_image_alt = og_image_alt | default(value=social.social.alt) -%}
 <html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
-  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:type" content="{{ og_type | default(value="website") }}">
+  <meta property="og:title" content="{{ seo_title }}">
+  <meta property="og:description" content="{{ seo_description }}">
+  <meta property="og:url" content="{{ seo_url }}">
+  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:secure_url" content="{{ seo_image }}">
+  <meta property="og:image:type" content="{{ social.social.type }}">
+  <meta property="og:image:width" content="{{ social.social.width }}">
+  <meta property="og:image:height" content="{{ social.social.height }}">
+  <meta property="og:image:alt" content="{{ seo_image_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:description" content="{{ seo_description }}">
+  <meta name="twitter:image" content="{{ seo_image }}">
+  <meta name="twitter:image:alt" content="{{ seo_image_alt }}">
   <meta name="theme-color" content="#111827">
   {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
   <link rel="icon" href="{{ bp }}favicon.svg" type="image/svg+xml">
@@ -26,23 +56,26 @@
   <script type="module" src="{{ bp }}js/site.mjs"></script>
   {% block head %}{% endblock head %}
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white antialiased">
+<body id="top" class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white antialiased">
   {%- set here = current_path | default(value="/") -%}
   {%- set links = [
-    ["", "Ceník"], ["#objednavka", "Objednávka"], ["rozsviceni-s-pompou/", "Rozsvícení s pompou"],
+    ["", "Ceník"], ["sluzby/", "Služby"], ["#objednavka", "Objednávka"],
+    ["rozsviceni-s-pompou/", "Rozsvícení s pompou"],
     ["api/", "API a MCP"], ["projekt/", "Projekt"]
   ] -%}
   <nav class="fixed top-0 z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl p-4 mx-auto">
-      <a href="{{ bp }}" class="flex items-center space-x-3">
+      <a href="{{ bp }}" class="flex items-center min-w-0 space-x-3">
         <svg class="w-8 h-8" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16 2 4 6v9c0 7.5 5.2 13 12 15 6.8-2 12-7.5 12-15V6z" class="fill-gray-900 dark:fill-white"/>
           <path d="M16 6v20c-4.6-1.8-8-5.8-8-11V9z" class="fill-red-600"/>
           <path d="M16 6v20c4.6-1.8 8-5.8 8-11V9z" class="fill-primary-600"/>
         </svg>
-        <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">{{ config.title }}</span>
+        <span class="self-center text-lg font-semibold whitespace-nowrap sm:hidden dark:text-white" aria-hidden="true">Tržní ochrana</span>
+        <span class="self-center hidden text-xl font-semibold whitespace-nowrap sm:inline dark:text-white">{{ config.title }}</span>
+        <span class="sr-only sm:hidden">{{ config.title }}</span>
       </a>
-      <div class="flex items-center gap-1 md:order-2">
+      <div class="flex items-center gap-1 shrink-0 md:order-2">
         <button id="theme-toggle" type="button" aria-label="Přepnout tmavý režim" aria-pressed="false"
           class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
           <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
@@ -57,7 +90,7 @@
       <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-main">
         <ul class="flex flex-col p-4 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:p-0 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-800 dark:border-gray-700">
           {%- for link in links %}
-          {%- set active = ("/" ~ link[0]) == here %}
+          {%- set active = ("/" ~ link[0]) == here or (link[0] == "sluzby/" and "/sluzby/" in here) %}
           <li>
             <a href="{{ bp }}{{ link[0] }}"{% if active %} aria-current="page"{% endif %}
               class="block px-3 py-2 rounded-sm md:p-0 {% if active %}text-white bg-primary-700 md:bg-transparent md:text-primary-700 md:dark:text-primary-500{% else %}text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-700 dark:text-white md:dark:hover:text-primary-500 dark:hover:bg-gray-700 md:dark:hover:bg-transparent{% endif %}">{{ link[1] }}</a>
@@ -72,17 +105,65 @@
     {% block content %}{% endblock content %}
   </main>
 
-  <footer class="bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-    <div class="w-full max-w-screen-xl p-4 mx-auto md:flex md:items-center md:justify-between">
-      <span class="text-sm text-gray-500 dark:text-gray-400">
-        {{ cenik.meta.disclaimer }} {{ cenik.meta.motto }}
-      </span>
-      <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 md:mt-0 gap-4">
-        <li><a href="{{ bp }}api/" class="hover:underline">API</a></li>
-        <li><a href="{{ bp }}projekt/" class="hover:underline">Matice existence</a></li>
-        <li><a href="{{ config.extra.repo }}" class="hover:underline">GitHub</a></li>
-        <li><a href="{{ config.extra.repo }}/commit/{{ revision }}" class="font-mono hover:underline" data-revision>{{ revision | truncate(length=7, end="") }}</a></li>
-      </ul>
+  {#- The fat footer: every service, the specials, the project and the technologies, all
+      derived from the price list. Pro footer-sections block, adapted. -#}
+  {%- set flink = "text-gray-500 hover:text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm dark:text-gray-400 dark:hover:text-white" -%}
+  <footer class="bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700" data-footer>
+    <div class="max-w-screen-xl px-4 py-10 mx-auto lg:py-14">
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+        {%- for side in ["bordel", "klid"] %}
+        <nav aria-label="{{ cenik.labels.sides[side].label }}" data-footer-column="{{ side }}">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">
+            <a href="{{ bp }}sluzby/{{ side }}/" class="{{ flink }} !text-gray-900 dark:!text-white">{{ cenik.labels.sides[side].label }}</a>
+          </h2>
+          <ul class="space-y-3 text-sm">
+            {%- for s in cenik.sides[side] %}
+            <li><a href="{{ bp }}sluzby/{{ s.id }}/" class="{{ flink }}">{{ s.name }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+        {%- endfor %}
+        <nav aria-label="Speciály" data-footer-column="specialy">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Speciály</h2>
+          <ul class="space-y-3 text-sm">
+            {%- for b in cenik.bundles %}
+            <li><a href="{{ bp }}sluzby/{{ b.id }}/" class="{{ flink }}">{{ b.name }}</a></li>
+            {%- endfor %}
+            <li><a href="{{ bp }}sluzby/{{ cenik.premium.id }}/" class="{{ flink }}">{{ cenik.premium.name }}</a></li>
+            <li><a href="{{ bp }}{{ cenik.premium.page }}/" class="{{ flink }}">Leták: {{ cenik.premium.name }}</a></li>
+            <li><a href="{{ bp }}sluzby/" class="{{ flink }}">Všechny služby</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Projekt" data-footer-column="projekt">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Projekt</h2>
+          <ul class="space-y-3 text-sm">
+            <li><a href="{{ bp }}api/" class="{{ flink }}">API a MCP</a></li>
+            <li><a href="{{ bp }}projekt/" class="{{ flink }}">Matice existence</a></li>
+            <li><a href="{{ config.extra.repo }}" class="{{ flink }}">GitHub</a></li>
+            <li><a href="{{ bp }}sitemap.xml" class="{{ flink }}">Mapa webu</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Technologie" data-footer-column="technologie">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Technologie</h2>
+          <ul class="space-y-3 text-sm">
+            <li><a href="{{ bp }}technologie/" class="{{ flink }}">Přehled</a></li>
+            <li><a href="{{ bp }}technologie/majordomus/" class="{{ flink }}">Majordomus</a></li>
+            <li><a href="{{ bp }}technologie/algoglyph/" class="{{ flink }}">Algoglyph</a></li>
+            <li><a href="{{ bp }}technologie/prismatic/" class="{{ flink }}">Prismatic</a></li>
+          </ul>
+        </nav>
+      </div>
+      <hr class="my-8 border-gray-200 dark:border-gray-700">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+          <span class="font-semibold text-gray-900 dark:text-white">{{ cenik.meta.motto }}</span>
+          {{ cenik.meta.disclaimer }}
+        </p>
+        <div class="flex items-center gap-4 text-sm">
+          <a href="#top" class="{{ flink }}" data-back-to-top>Nahoru &uarr;</a>
+          <a href="{{ config.extra.repo }}/commit/{{ revision }}" class="{{ flink }} font-mono" data-revision>{{ revision | truncate(length=7, end="") }}</a>
+        </div>
+      </div>
     </div>
   </footer>
   <script src="{{ bp }}js/vendor/flowbite.min.js" defer></script>

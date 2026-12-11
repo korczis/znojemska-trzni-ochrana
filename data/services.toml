@@ -1,6 +1,7 @@
 # The one source of truth for the price list. Everything else (the site, the JSON API, the
 # OpenAPI document, the README tables and figure, the MCP server) is derived from this file.
 # Order is derived too: classic first, then advent specials by price, the night premium last.
+# `motifs` names the drawn motifs of the service's illustration (scripts/illustrate.mjs MOTIFS).
 
 [meta]
 name = "Znojemská tržní ochrana"
@@ -25,6 +26,7 @@ noc = "Noční prémie"
 
 [[service]]
 id = "vanocni-bordel"
+motifs = ["kelimek", "bubliny"]
 name = "Vánoční bordel"
 side = "bordel"
 kind = "klasika"
@@ -34,6 +36,7 @@ description = "U vedlejšího stánku rozjedeme nekonečnou debatu o tom, jestli
 
 [[service]]
 id = "fronta-na-prani"
+motifs = ["fronta"]
 name = "Fronta na přání"
 side = "bordel"
 kind = "advent"
@@ -43,6 +46,7 @@ description = "Tři komparzisté se před vaším stánkem ptají, kdo je posled
 
 [[service]]
 id = "koleda-na-miru"
+motifs = ["noty", "stanek"]
 name = "Koleda na míru"
 side = "bordel"
 kind = "advent"
@@ -52,6 +56,7 @@ description = "Složíme a zazpíváme koledu o vašem zboží. Za druhou sloku 
 
 [[service]]
 id = "svarakovy-somelier"
+motifs = ["kelimek", "hvezda"]
 name = "Svařákový someliér"
 side = "bordel"
 kind = "advent"
@@ -61,6 +66,7 @@ description = "Slavnostně zhodnotíme vůni hřebíčku, pevnou strukturu a dlo
 
 [[service]]
 id = "mikulasska-reklamace"
+motifs = ["cert"]
 name = "Mikulášská reklamace"
 side = "bordel"
 kind = "advent"
@@ -70,6 +76,7 @@ description = "Čert přijde reklamovat uhlí. Účtenku samozřejmě sežral."
 
 [[service]]
 id = "zivy-betlem-bez-scenare"
+motifs = ["betlem"]
 name = "Živý betlém bez scénáře"
 side = "bordel"
 kind = "advent"
@@ -79,6 +86,7 @@ description = "Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec při
 
 [[service]]
 id = "rozsviceni-s-pompou"
+motifs = ["fanfara", "zare"]
 name = "Rozsvícení s pompou"
 side = "bordel"
 kind = "noc"
@@ -93,6 +101,7 @@ page = "rozsviceni-s-pompou"
 
 [[service]]
 id = "svaty-klid"
+motifs = ["bubliny", "vesta"]
 name = "Svatý klid"
 side = "klid"
 kind = "klasika"
@@ -102,6 +111,7 @@ description = "Hovorného hosta převezmeme. Od té chvíle je hrášek v salát
 
 [[service]]
 id = "ticha-noc"
+motifs = ["sbor", "mesic"]
 name = "Tichá noc"
 side = "klid"
 kind = "advent"
@@ -111,6 +121,7 @@ description = "Sbor nastoupí, tři minuty slavnostně mlčí a ukloní se. Př�
 
 [[service]]
 id = "jeziskuv-audit"
+motifs = ["diplom"]
 name = "Ježíškův audit"
 side = "klid"
 kind = "advent"
@@ -120,6 +131,7 @@ description = "Přijdeme s deskami, třikrát vážně přikývneme a vystavíme
 
 [[service]]
 id = "adventni-zazrak"
+motifs = ["hvezda"]
 name = "Adventní zázrak"
 side = "klid"
 kind = "advent"
@@ -129,6 +141,7 @@ description = "Zákazník ví, co chce, zaplatí přesně a poděkuje. Celý st�
 
 [[service]]
 id = "hraskove-primeri"
+motifs = ["miska"]
 name = "Hráškové příměří"
 side = "klid"
 kind = "advent"
@@ -138,6 +151,7 @@ description = "Přineseme dvě misky. Jednu s hráškem, druhou bez. Obě strany
 
 [[service]]
 id = "koledova-karantena"
+motifs = ["noty", "kelimek"]
 name = "Koledová karanténa"
 side = "klid"
 kind = "advent"
@@ -147,6 +161,7 @@ description = "Když se u vás rozjede čtvrtá sloka, odvedeme zpěváky na ča
 
 [[service]]
 id = "pauza-na-svarak"
+motifs = ["cedule", "kelimek"]
 name = "Pauza na svařák"
 side = "klid"
 kind = "advent"
@@ -156,6 +171,7 @@ description = "Pohlídáme ceduli „Hned jsem zpátky“ a každému vysvětlí
 
 [[bundle]]
 id = "vanocni-dvojka"
+motifs = ["vesta"]
 name = "Vánoční dvojka"
 price = 450
 includes = ["vanocni-bordel", "svaty-klid"]

@@ -44,3 +44,29 @@
   </div>
 </div>
 {% endcomponent %}
+
+{#- One service as a card (Pro related-articles / card blocks, adapted): the whole card is the
+    link to its page (stretched link), the side and kind chips stay links of their own above it. -#}
+{% component service_card(p, bp: string) %}
+<article class="relative flex flex-col h-full overflow-hidden transition bg-white border border-gray-200 shadow-sm group rounded-2xl hover:shadow-md motion-safe:hover:-translate-y-0.5 focus-within:ring-4 focus-within:ring-primary-300 dark:bg-gray-800 dark:border-gray-700 dark:focus-within:ring-primary-800" data-card="{{ p.id }}" data-name="{{ p.name }} {{ p.description }}">
+  <img src="{{ bp }}{{ p.illustration }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" class="w-full h-auto aspect-[4/3]">
+  <div class="flex flex-col flex-1 p-5">
+    <div class="relative z-10 flex flex-wrap gap-2 mb-3">
+      {{ <side_chip p={p} bp={bp} /> }}
+      {%- if p.kindLabel != p.sideLabel %}
+      <a href="{{ bp }}{{ p.kindPath }}" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:text-gray-300">{{ p.kindLabel }}</a>
+      {%- endif %}
+    </div>
+    <h3 class="text-lg font-bold leading-snug text-gray-900 dark:text-white">
+      <a href="{{ bp }}{{ p.path }}" class="focus:outline-none after:absolute after:inset-0" data-card-link>{{ p.name }}</a>
+    </h3>
+    <p class="mt-2 text-sm text-gray-500 line-clamp-3 dark:text-gray-400">{{ p.description }}</p>
+    <p class="pt-4 mt-auto font-semibold text-gray-900 tabular-nums dark:text-white">{{ p.priceLine }}</p>
+  </div>
+</article>
+{% endcomponent %}
+
+{#- The side of a service as a chip that leads to the side's page. -#}
+{% component side_chip(p, bp: string) %}
+<a href="{{ bp }}{{ p.sidePath }}" data-side-chip="{{ p.side }}" class="relative z-10 text-xs font-medium px-2.5 py-0.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if p.side == 'bordel' %}bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900 dark:text-red-300{% elif p.side == 'klid' %}bg-primary-100 text-primary-800 hover:bg-primary-200 dark:bg-primary-900 dark:text-primary-300{% else %}bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-300{% endif %}">{{ p.sideLabel }}</a>
+{% endcomponent %}

@@ -18,7 +18,7 @@ test('the repository has no gap', () => {
   const m = computeMatrix(ROOT);
   assert.equal(m.gaps, 0, m.problems.join('\n'));
   const out = run('scripts/matrix.mjs', ['--check']).out;
-  assert.match(out, /7 features, 0 gaps/);
+  assert.match(out, new RegExp(`${m.features.length} features, 0 gaps`));
 });
 
 test('every kind of gap is found and refused', () => {

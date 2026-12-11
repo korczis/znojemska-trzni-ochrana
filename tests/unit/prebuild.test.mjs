@@ -13,18 +13,27 @@ test('prebuild derives the API, the vendored scripts and the revision', () => {
   const sha = 'a'.repeat(40);
   const { code, out } = run('scripts/prebuild.mjs', ['--root', root], { env: { GITHUB_SHA: sha } });
   assert.equal(code, 0, out);
-  assert.match(out, /14 services, 7 features, 0 gaps/);
+  assert.match(out, /14 services, \d+ features, 0 gaps, 15 service pages/);
   assert.equal(readFileSync(join(root, 'static/revision.txt'), 'utf8'), `${sha}\n`);
   const cenik = json(root, 'static/api/v1/cenik.json');
   const api = json(root, 'static/api/openapi.json');
   assert.equal(api.servers[0].url, 'https://korczis.github.io/znojemska-trzni-ochrana');
   for (const path of Object.keys(api.paths).filter((p) => p.endsWith('.json'))) {
-    assert.ok(readFileSync(join(root, 'static', path)), `${path} exists`);
+    for (const id of api.paths[path].get.parameters?.[0]?.schema.enum ?? ['']) {
+      const file = path.replace('{id}', id);
+      assert.ok(readFileSync(join(root, 'static', file)), `${file} exists`);
+    }
+  }
+  for (const id of ['vanocni-bordel', 'vanocni-dvojka']) {
+    const png = readFileSync(join(root, `static/og/${id}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+    assert.match(readFileSync(join(root, `static/ilustrace/${id}.svg`), 'utf8'), /^<svg/);
+    assert.match(readFileSync(join(root, `content/sluzby/${id}.md`), 'utf8'), /template = /);
   }
   assert.equal(cenik.counts.total, 14);
   assert.deepEqual(
     json(root, 'static/api/v1/mcp-tools.json').tools.map((t) => t.name),
-    ['cenik', 'kalkulace', 'dorovnat', 'matice'],
+    ['cenik', 'kalkulace', 'dorovnat', 'matice', 'sluzba'],
   );
   assert.ok(readFileSync(join(root, 'static/js/vendor/echarts.min.js')).length > 100000);
 });
