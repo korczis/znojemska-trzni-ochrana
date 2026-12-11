@@ -35,7 +35,7 @@ test('orders round-trip through the address', () => {
   assert.deepEqual(order, { 'vanocni-bordel': 3, 'svaty-klid': 1 });
   assert.equal(formatOrder({ ...order, 'ticha-noc': 0 }), 'vanocni-bordel:3,svaty-klid:1');
   assert.deepEqual(parseOrder(null, ids), {});
-  assert.deepEqual(parseOrder('zapal-stanek:500', ids), { 'zapal-stanek': MAX_QTY });
+  assert.deepEqual(parseOrder('rozsviceni-s-pompou:500', ids), { 'rozsviceni-s-pompou': MAX_QTY });
 });
 
 test('setQty clamps and removes', () => {
@@ -66,7 +66,7 @@ test('verdicts', () => {
 });
 
 test('quote applies the bundle once per pair', () => {
-  const q = quote(cenik, { 'vanocni-bordel': 3, 'svaty-klid': 2, 'zapal-stanek': 1 });
+  const q = quote(cenik, { 'vanocni-bordel': 3, 'svaty-klid': 2, 'rozsviceni-s-pompou': 1 });
   assert.equal(q.gross, 3 * 200 + 2 * 300 + 999);
   assert.deepEqual(q.bundles, [
     { id: 'vanocni-dvojka', name: 'Vánoční dvojka', count: 2, discount: 100 },
@@ -74,7 +74,7 @@ test('quote applies the bundle once per pair', () => {
   assert.equal(q.total, q.gross - 100);
   assert.deepEqual(
     q.lines.map((l) => l.id),
-    ['vanocni-bordel', 'zapal-stanek', 'svaty-klid'].sort(
+    ['vanocni-bordel', 'rozsviceni-s-pompou', 'svaty-klid'].sort(
       (a, b) =>
         cenik.services.findIndex((s) => s.id === a) - cenik.services.findIndex((s) => s.id === b),
     ),
@@ -84,7 +84,7 @@ test('quote applies the bundle once per pair', () => {
 
 test('balanceOrder settles any order within the tolerance', () => {
   for (const order of [
-    { 'zapal-stanek': 3 },
+    { 'rozsviceni-s-pompou': 3 },
     { 'adventni-zazrak': 5 },
     { 'vanocni-bordel': 1 },
     { 'pauza-na-svarak': 1 },

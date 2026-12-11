@@ -28,7 +28,7 @@ test('every kind of gap is found and refused', () => {
     assert.ok(text.includes(from), `${file} has ${from}`);
     writeFileSync(join(root, file), text.replace(from, to));
   };
-  edit('tests/e2e/leaflet.spec.mjs', '@feature zapal-stanek', '@feature nic');
+  edit('tests/e2e/leaflet.spec.mjs', '@feature rozsviceni-s-pompou', '@feature nic');
   edit('README.md', '**Dorovnání 50:50**', '**Vyrovnání**');
   edit('data/features.toml', 'gate = "matrix"', 'gate = "neexistuje"');
   edit('data/features.toml', 'page = "/projekt/"', 'page = "/projekt/#chybi"');
@@ -39,8 +39,8 @@ test('every kind of gap is found and refused', () => {
   const m = computeMatrix(root);
   const problems = m.problems.join('\n');
   for (const text of [
-    'zapal-stanek.tests',
-    'zapal-stanek.deployed',
+    'rozsviceni-s-pompou.tests',
+    'rozsviceni-s-pompou.deployed',
     'dorovnani.docs',
     'matice.enforced',
     'matice.visible',
@@ -120,7 +120,7 @@ test('a gap links to the feature record; an attribute in the content file links 
   edit('templates/matrix.html', 'data-explains="matice"', 'data-x="matice"');
   edit('content/projekt.md', '+++\n', '+++\n<p data-explains="matice"></p>\n');
   edit('README.md', '**Dorovnání 50:50**', 'Dorovnání 50:50');
-  edit('tests/e2e/leaflet.spec.mjs', '@feature zapal-stanek', '@feature nic');
+  edit('tests/e2e/leaflet.spec.mjs', '@feature rozsviceni-s-pompou', '@feature nic');
   const m = computeMatrix(root);
   const row = (id) => m.features.find((f) => f.id === id).cells;
   const link = linker(root);
@@ -129,10 +129,10 @@ test('a gap links to the feature record; an attribute in the content file links 
   assert.equal(row('matice').explained.href, `${link.blob('content/projekt.md')}#L${line}`);
   assert.equal(row('dorovnani').docs.href, link.blob('README.md', 'Dorovnání 50:50'));
   assert.equal(link.at('README.md', 0), link.blob('README.md'));
-  const record = link.blob('data/features.toml', 'id = "zapal-stanek"');
-  assert.equal(row('zapal-stanek').tests.ok, false);
-  assert.equal(row('zapal-stanek').tests.href, record);
-  assert.equal(row('zapal-stanek').deployed.href, record);
+  const record = link.blob('data/features.toml', 'id = "rozsviceni-s-pompou"');
+  assert.equal(row('rozsviceni-s-pompou').tests.ok, false);
+  assert.equal(row('rozsviceni-s-pompou').tests.href, record);
+  assert.equal(row('rozsviceni-s-pompou').deployed.href, record);
   assert.equal(link.blob('nic.txt'), link.blob('nic.txt', 'nic'));
   assert.equal(link.site('/api/'), `${readToml(root, 'zola.toml').extra.site_root}/api/`);
 });
