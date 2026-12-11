@@ -1,7 +1,7 @@
 # Znojemská tržní ochrana
 
-Fiktivní ceník adventních služeb pro vánoční trhy: **bordel**, nebo **klid**, vždy půl na půl.
-Recese, ne nabídka. Platba pouze imaginární kartou.
+Katalog zážitkových a eventových služeb pro vánoční trhy: **bordel**, nebo **klid**, vždy půl na půl.
+Výběr a kalkulace slouží k nezávazné poptávce; termín, rozsah a realizace vyžadují individuální potvrzení.
 
 **Web:** https://korczis.github.io/znojemska-trzni-ochrana/ ·
 **API:** [/api/](https://korczis.github.io/znojemska-trzni-ochrana/api/) ·
@@ -59,7 +59,7 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 
 **Vánoční dvojka · 450 Kč** (místo 500 Kč): Vánoční bordel + Svatý klid. Jedna vesta, dvě strany.
 
-*Fiktivní ceník. Platba pouze imaginární kartou.*
+*Zážitkové služby na individuální poptávku. Dostupnost, rozsah a realizace pouze po potvrzení.*
 <!-- generated:end prices -->
 
 ## Jak to funguje
