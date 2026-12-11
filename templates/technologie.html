@@ -6,17 +6,15 @@
 {%- block vars %}
 {%- set t = load_data(path="static/api/v1/technologie.json") -%}
 {%- set doc = t.byPath[current_path] -%}
+{%- set og_title = doc.title -%}
+{%- set og_description = doc.description -%}
+{%- set og_type = "article" -%}
 {%- endblock vars %}
 
 {% block title %}{{ doc.title }} · {{ config.title }}{% endblock title %}
 {% block description %}{{ doc.description }}{% endblock description %}
 
 {% block head %}
-  <meta property="og:title" content="{{ doc.title }}">
-  <meta property="og:description" content="{{ doc.description }}">
-  <meta property="og:url" content="{{ current_url }}">
-  <meta property="og:locale" content="cs_CZ">
-  <meta property="og:site_name" content="{{ config.title }}">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [
     {"@type": "TechArticle", "headline": {{ doc.title | json_encode() | safe }},

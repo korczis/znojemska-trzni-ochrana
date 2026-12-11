@@ -127,6 +127,29 @@ test('the map maximizes, Escape restores, and the address keeps it', async ({ pa
   await expect(page).not.toHaveURL(/max=1/);
 });
 
+test('back and forward restore the maximized frame with the root', async ({ page, request }) => {
+  const v = await vitrina(request);
+  const branch = v.pages.children.find((n) => n.children.length && n.kind !== 'anchor');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('vitrina/');
+  await ready(page);
+  const frameEl = page.locator('#ia-frame');
+  await page.locator('#ia-frame [data-frame-max]').click();
+  await expect(frameEl).toHaveClass(/frame-max/);
+  await clickNode(page, branch.path);
+  await expect(page.locator('[data-ia-name]')).toHaveText(branch.name);
+  await page.keyboard.press('Escape');
+  await expect(frameEl).not.toHaveClass(/frame-max/);
+  await page.goBack();
+  await expect(page).toHaveURL(/max=1/);
+  await expect(page).not.toHaveURL(/uzel=/);
+  await expect(frameEl).toHaveClass(/frame-max/);
+  await expect(page.locator('[data-ia-name]')).toHaveText(v.pages.name);
+  await page.goForward();
+  await expect(frameEl).not.toHaveClass(/frame-max/);
+  await expect(page.locator('[data-ia-name]')).toHaveText(branch.name);
+});
+
 test('the sub-nav marks the section in view', async ({ page }) => {
   await page.goto('vitrina/');
   await ready(page);

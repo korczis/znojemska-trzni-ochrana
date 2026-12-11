@@ -7,8 +7,8 @@
     og_image_alt in its vars block; every other page gets the site's defaults. -#}
 {%- block vars %}{% endblock vars -%}
 {%- if og_title is defined %}{% set seo_title = og_title -%}
-{%- elif page is defined %}{% set seo_title = page.title ~ " · " ~ config.title -%}
-{%- elif section is defined and section.title %}{% set seo_title = section.title ~ " · " ~ config.title -%}
+{%- elif page is defined and page.title != config.title %}{% set seo_title = page.title ~ " · " ~ config.title -%}
+{%- elif section is defined and section.title and section.title != config.title and section.path != "/" %}{% set seo_title = section.title ~ " · " ~ config.title -%}
 {%- else %}{% set seo_title = config.title %}{% endif -%}
 {%- if og_description is defined %}{% set seo_description = og_description -%}
 {%- elif page is defined and page.description %}{% set seo_description = page.description -%}
@@ -59,9 +59,9 @@
 <body id="top" class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white antialiased">
   {%- set here = current_path | default(value="/") -%}
   {%- set links = [
-    ["", "Ceník"], ["sluzby/", "Služby"], ["#objednavka", "Objednávka"],
+    ["", "Ceník"], ["sluzby/", "Služby"], ["#objednavka", "Poptávka"],
     ["rozsviceni-s-pompou/", "Rozsvícení s pompou"],
-    ["api/", "API a MCP"], ["projekt/", "Projekt"]
+    ["technologie/", "Technologie"], ["projekt/", "Projekt"]
   ] -%}
   <nav class="fixed top-0 z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
     <div class="flex flex-wrap items-center justify-between max-w-screen-xl p-4 mx-auto">
@@ -90,7 +90,7 @@
       <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-main">
         <ul class="flex flex-col p-4 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:p-0 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-800 dark:border-gray-700">
           {%- for link in links %}
-          {%- set active = ("/" ~ link[0]) == here or (link[0] == "sluzby/" and "/sluzby/" in here) %}
+          {%- set active = ("/" ~ link[0]) == here or (link[0] in ["sluzby/", "technologie/"] and ("/" ~ link[0]) in here) %}
           <li>
             <a href="{{ bp }}{{ link[0] }}"{% if active %} aria-current="page"{% endif %}
               class="block px-3 py-2 rounded-sm md:p-0 {% if active %}text-white bg-primary-700 md:bg-transparent md:text-primary-700 md:dark:text-primary-500{% else %}text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-700 dark:text-white md:dark:hover:text-primary-500 dark:hover:bg-gray-700 md:dark:hover:bg-transparent{% endif %}">{{ link[1] }}</a>
@@ -138,6 +138,7 @@
           <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Projekt</h2>
           <ul class="space-y-3 text-sm">
             <li><a href="{{ bp }}api/" class="{{ flink }}">API a MCP</a></li>
+            <li><a href="{{ bp }}vitrina/" class="{{ flink }}">Výkladní skříň</a></li>
             <li><a href="{{ bp }}projekt/" class="{{ flink }}">Matice existence</a></li>
             <li><a href="{{ config.extra.repo }}" class="{{ flink }}">GitHub</a></li>
             <li><a href="{{ bp }}sitemap.xml" class="{{ flink }}">Mapa webu</a></li>

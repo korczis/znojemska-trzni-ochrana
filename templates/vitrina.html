@@ -84,20 +84,14 @@
   </div>
   {#- The same map as links: the chart's text alternative, and a sitemap. -#}
   <div class="grid gap-6 mt-8 sm:grid-cols-2 lg:grid-cols-3" data-sitemap>
-    {%- for n in v.pages.children %}
+    {%- for n in v.outline %}
     <div>
       <a href="{{ n.url }}" class="font-semibold text-gray-900 hover:underline dark:text-white" data-node="{{ n.path }}">{{ n.name }}</a>
-      {%- for r in n.redirects | default(value=[]) %}<span class="block text-xs text-gray-500 dark:text-gray-400">přesměrování z <a href="{{ r.url }}" class="underline">{{ r.path }}</a></span>{% endfor %}
-      {%- if n.children | length > 0 %}
+      {%- for r in n.redirects %}<span class="block text-xs text-gray-500 dark:text-gray-400">přesměrování z <a href="{{ r.url }}" class="underline">{{ r.path }}</a></span>{% endfor %}
+      {%- if n.descendants | length > 0 %}
       <ul class="mt-1 space-y-1 text-sm text-gray-600 dark:text-gray-400">
-        {%- for c in n.children %}
-        <li><a href="{{ c.url }}" class="hover:underline" data-node="{{ c.path }}">{{ c.name }}</a>
-          {%- if c.children | length > 0 %}
-          <ul class="mt-1 ml-4 space-y-1">
-            {%- for g in c.children %}<li><a href="{{ g.url }}" class="hover:underline" data-node="{{ g.path }}">{{ g.name }}</a></li>{% endfor %}
-          </ul>
-          {%- endif %}
-        </li>
+        {%- for c in n.descendants %}
+        <li style="margin-inline-start: {{ (c.depth - 1) }}rem" data-depth="{{ c.depth }}"><a href="{{ c.url }}" class="hover:underline" data-node="{{ c.path }}">{{ c.name }}</a></li>
         {%- endfor %}
       </ul>
       {%- endif %}

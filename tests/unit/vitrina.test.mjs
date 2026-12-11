@@ -9,6 +9,10 @@ import {
   computeVitrina,
   contentPages,
   flatten,
+  flows,
+  isComment,
+  outline,
+  uses,
   frontMatter,
   pageMap,
   pageResolver,
@@ -44,6 +48,8 @@ test('the page map is the content tree; an alias is a redirect, never a page', (
     api.children.map((n) => n.path),
     Object.keys(paths),
   );
+  const templated = api.children.find((n) => n.path.includes('{'));
+  assert.doesNotMatch(templated.url, /\{/, 'a templated endpoint links to an example');
   const anchors = readToml(ROOT, 'data/features.toml').feature.filter((f) => f.page.includes('#'));
   for (const f of anchors) {
     assert.ok(nodes.find((n) => n.path === f.page).name.includes(f.name), f.page);
@@ -104,6 +110,7 @@ test('every component is found on the lines it names and shows on its pages', ()
     assert.ok(c.uses.length && c.pages.length, c.id);
     for (const use of c.uses) {
       assert.match(line(ROOT, use), pattern, `${c.id} at ${use.file}:${use.line}`);
+      assert.ok(!isComment(line(ROOT, use)), `${c.id} cites code, not a comment`);
       assert.notEqual(use.file, 'templates/vitrina.html', 'the showcase is no evidence');
       assert.ok(use.url.endsWith(`/${use.file}#L${use.line}`), use.url);
     }
@@ -167,6 +174,7 @@ test('every dependency, Zola and node:test, with the features the code uses', ()
       for (const use of f.uses) {
         assert.ok(all.includes(use.file), use.file);
         assert.match(line(ROOT, use), pattern, `${f.name} at ${use.file}:${use.line}`);
+        assert.ok(!isComment(line(ROOT, use)), `${f.name} cites code, not a comment`);
       }
     }
   }
@@ -195,4 +203,87 @@ test('a source file shows on the pages that load it', () => {
   assert.deepEqual(paths(['content/projekt.md']), ['/projekt/']);
   assert.ok(paths(['static/js/quote.mjs']).includes('/'), 'quote.mjs runs on the home page');
   assert.ok(paths(['static/js/viz.mjs']).includes('/vitrina/'), 'viz.mjs draws the showcase');
+});
+
+test('evidence is a code line: comments name a feature, they never use one', () => {
+  for (const c of ['// x', '  # x', '/* x', ' * x', '{# x #}']) assert.ok(isComment(c), c);
+  for (const c of ['#!/bin/sh', 'a // b', '**bold**', 'x = 1', '<a href="#top">'])
+    assert.ok(!isComment(c), c);
+  const root = tempRepo();
+  writeFileSync(join(root, 'x.mjs'), '// uses echarts.init here\nconst c = echarts.init(el);\n');
+  const link = { at: (file, n) => `${file}#L${n}` };
+  assert.deepEqual(uses(root, link, ['x.mjs'], /echarts\.init/), [
+    { file: 'x.mjs', line: 2, url: 'x.mjs#L2' },
+  ]);
+  // Pinned: the vendored Flowbite bundle is cited at the VENDOR map, not the header comment.
+  const flowbite = v.libraries.find((l) => l.name === 'flowbite');
+  const prebuild = flowbite.features
+    .flatMap((f) => f.uses)
+    .find((u) => u.file === 'scripts/prebuild.mjs');
+  assert.match(line(ROOT, prebuild), /^\s+'flowbite\.min\.js':/);
+  const c8 = v.libraries.flatMap((l) => l.features).find((f) => f.name === 'NODE_V8_COVERAGE');
+  assert.deepEqual(
+    c8.uses.map((u) => u.file),
+    ['scripts/verify.sh'],
+  );
+});
+
+test('the matrix flow omits the column when no column has a written reason', () => {
+  const ctx = {
+    cenik: loadCenik(ROOT),
+    matrix: { columns: ['tests'], features: [{ name: 'A', cells: { tests: { ok: true } } }] },
+    has: () => false,
+    site: 'https://x',
+  };
+  const step = flows(ctx).find((f) => f.id === 'matice').steps[2];
+  assert.equal(step.path, '/projekt/?stav=na');
+  assert.doesNotMatch(step.url, /undefined/);
+});
+
+test('drafts are skipped, a redirect section redirects, a page bundle is its directory', () => {
+  const root = tempRepo();
+  writeFileSync(join(root, 'content/koncept.md'), '+++\ntitle = "K"\ndraft = true\n+++\n');
+  mkdirSync(join(root, 'content/stare'));
+  writeFileSync(
+    join(root, 'content/stare/_index.md'),
+    '+++\ntitle = "Staré"\nredirect_to = "projekt/"\n+++\n',
+  );
+  mkdirSync(join(root, 'content/balik'));
+  writeFileSync(join(root, 'content/balik/index.md'), '+++\ntitle = "Balík"\n+++\n');
+  const pages = contentPages(root);
+  assert.ok(!pages.some((p) => p.path === '/koncept/'), 'a draft is not rendered');
+  const bundle = pages.find((p) => p.file === 'content/balik/index.md');
+  assert.deepEqual([bundle.path, bundle.parent, bundle.index], ['/balik/', '/', false]);
+  const map = flatten(pageMap(root, pages));
+  assert.ok(!map.some((n) => n.path === '/stare/'), 'a redirect is no page');
+  assert.ok(map.find((n) => n.path === '/projekt/').redirects.some((r) => r.path === '/stare/'));
+  assert.equal(map.find((n) => n.path === '/balik/').kind, 'page');
+});
+
+test('the sitemap outline keeps every level, however deep', () => {
+  const leaf = (path, children = []) => ({ path, name: path, url: path, children });
+  const map = leaf('/', [leaf('/a/', [leaf('/a/b/', [leaf('/a/b/c/', [leaf('/a/b/c/d/')])])])]);
+  assert.deepEqual(
+    outline(map)[0].descendants.map((d) => [d.path, d.depth]),
+    [
+      ['/a/b/', 1],
+      ['/a/b/c/', 2],
+      ['/a/b/c/d/', 3],
+    ],
+  );
+  const deepest = Math.max(...v.outline.flatMap((n) => n.descendants.map((d) => d.depth)));
+  assert.ok(deepest >= 2, 'the technologie subpages reach a fourth level of the site');
+  const all = v.outline.flatMap((n) => [n.path, ...n.descendants.map((d) => d.path)]);
+  assert.deepEqual(
+    all,
+    nodes.slice(1).map((n) => n.path),
+  );
+});
+
+test('the integrated tree has the technology section and the service flow', () => {
+  assert.equal(v.technologie.path, '/technologie/');
+  assert.ok(v.flows.some((f) => f.id === 'sluzba'));
+  const root = tempRepo();
+  rmSync(join(root, 'content/technologie'), { recursive: true, force: true });
+  assert.equal(computeVitrina(root).technologie, null, 'no technology page without it');
 });

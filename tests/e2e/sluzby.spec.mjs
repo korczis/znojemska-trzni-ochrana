@@ -209,7 +209,9 @@ test('the sub-nav follows the reader and a chip opens its tab', async ({ page, r
   const c = await cenik(request);
   const s = c.sides.klid[0];
   await page.goto(`sluzby/${s.id}/`);
-  await page.locator('#kalkulacka').scrollIntoViewIfNeeded();
+  // The section at the top of the view, as a reader who scrolled to it sees it (the long text
+  // above it makes "if needed" stop with the section at the bottom edge, outside the spy band).
+  await page.locator('#kalkulacka').evaluate((el) => el.scrollIntoView({ block: 'start' }));
   await expect(page.locator('[data-spy-link="kalkulacka"]')).toHaveAttribute(
     'aria-current',
     'true',
@@ -356,4 +358,25 @@ test.describe('on a phone', () => {
       ).toBeLessThanOrEqual(360);
     }
   });
+});
+
+// Every page of the sitemap, as a crawler reads it: one og:title, one og:description, and the
+// site's name never twice in a title.
+test('every page has exactly one social title, and none repeats the site name', async ({
+  request,
+}) => {
+  const c = await cenik(request);
+  const xml = await (await request.get('sitemap.xml')).text();
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(locs.length).toBeGreaterThan(30);
+  const site = locs.reduce((a, b) => (a.length <= b.length ? a : b)); // the home page
+  for (const loc of locs) {
+    const html = await (await request.get(loc.slice(site.length))).text();
+    for (const prop of ['og:title', 'og:description', 'og:image', 'og:url']) {
+      const n = html.split(`property="${prop}"`).length - 1;
+      expect(n, `${prop} on ${loc}`).toBe(1);
+    }
+    const title = /property="og:title" content="([^"]*)"/.exec(html)[1];
+    expect(title.split(c.meta.name).length - 1, `${loc}: ${title}`).toBeLessThanOrEqual(1);
+  }
 });

@@ -138,8 +138,10 @@ $('[data-ia-crumbs]').addEventListener('click', (e) => {
   const crumb = e.target.closest('[data-crumb]');
   if (crumb) reroot(crumb.dataset.crumb);
 });
+// Back and forward restore the whole address: the root (?uzel=) and the maximized frame (?max=).
 window.addEventListener('popstate', () => {
   state.root = rootOf(window.location.search);
+  iaFrame.apply(new URLSearchParams(window.location.search).get('max') === '1');
   render();
 });
 document.addEventListener('theme-change', render);

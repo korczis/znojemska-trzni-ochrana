@@ -41,22 +41,29 @@ export function frontMatter(text) {
   return m ? parse(m[1]) : {};
 }
 
-// Every content file as Zola renders it: _index.md is its section, a page nests in its section.
+// Every content file as Zola renders it: _index.md is its section, a page nests in its section,
+// a page bundle (x/index.md) is the page /x/, a draft is not rendered, and a section with
+// redirect_to is a redirect to its target, never a page.
 export function contentPages(root, dir = 'content', section = '/') {
   const out = [];
   const entries = readdirSync(join(root, dir), { withFileTypes: true }).sort((a, b) =>
     a.name.localeCompare(b.name),
   );
+  const up = section.replace(/[^/]+\/$/, '');
   for (const e of entries.filter((x) => x.isFile() && x.name.endsWith('.md'))) {
     const file = `${dir}/${e.name}`;
     const fm = frontMatter(read(root, file));
+    if (fm.draft) continue;
     const index = e.name === '_index.md';
-    const path = index ? section : `${section}${fm.slug ?? e.name.replace(/\.md$/, '')}/`;
-    const parent = index ? section.replace(/[^/]+\/$/, '') : section;
+    const bundle = e.name === 'index.md';
+    const path = index || bundle ? section : `${section}${fm.slug ?? e.name.replace(/\.md$/, '')}/`;
+    const parent = index || bundle ? up : section;
     const template =
       fm.template ?? (index ? (section === '/' ? 'index.html' : 'section.html') : 'page.html');
     const aliases = (fm.aliases ?? []).map((a) => `/${a.replace(/^\//, '')}`);
-    out.push({ path, parent, file, index, title: fm.title ?? path, template, aliases, fm });
+    const page = { path, parent, file, index, title: fm.title ?? path, template, aliases, fm };
+    if (index && fm.redirect_to) page.redirect = `/${fm.redirect_to.replace(/^\/|\/$/g, '')}/`;
+    out.push(page);
   }
   for (const e of entries.filter((x) => x.isDirectory())) {
     out.push(...contentPages(root, `${dir}/${e.name}`, `${section}${e.name}/`));
@@ -66,6 +73,22 @@ export function contentPages(root, dir = 'content', section = '/') {
 
 export function flatten(node) {
   return [node, ...node.children.flatMap(flatten)];
+}
+
+// The sitemap as Tera can render it without recursion: each top-level node with all of its
+// descendants in document order, each carrying its depth below that node (1, 2, 3, ...).
+export function outline(map) {
+  const walk = (node, depth) => [
+    { path: node.path, name: node.name, url: node.url, depth },
+    ...node.children.flatMap((c) => walk(c, depth + 1)),
+  ];
+  return map.children.map((n) => ({
+    path: n.path,
+    name: n.name,
+    url: n.url,
+    redirects: n.redirects ?? [],
+    descendants: n.children.flatMap((c) => walk(c, 1)),
+  }));
 }
 
 export function pageMap(root, pages = contentPages(root)) {
@@ -81,6 +104,8 @@ export function pageMap(root, pages = contentPages(root)) {
     children: [],
   });
   const byPath = new Map();
+  const redirecting = pages.filter((p) => p.redirect);
+  pages = pages.filter((p) => !p.redirect);
   for (const p of pages) {
     const kind = p.path === '/' ? 'home' : p.index ? 'section' : 'page';
     const description = p.fm.description ?? (p.path === '/' ? config.description : '');
@@ -88,6 +113,9 @@ export function pageMap(root, pages = contentPages(root)) {
     byPath.set(p.path, node(p.path, p.title, kind, description, { redirects }));
   }
   const home = byPath.get('/');
+  for (const r of redirecting) {
+    byPath.get(r.redirect)?.redirects.push({ path: r.path, url: `${site}${r.path}` });
+  }
   // The anchors of a page that the feature registry points at, named by its features.
   const anchors = new Map();
   for (const f of readToml(root, 'data/features.toml').feature.filter((x) =>
@@ -106,7 +134,10 @@ export function pageMap(root, pages = contentPages(root)) {
   if (api) {
     const paths = openapi(loadCenik(root), config.base_url).paths;
     for (const [path, item] of Object.entries(paths)) {
-      api.children.push(node(path, path, 'api', item.get.summary));
+      // A templated path links to its first example, never to the literal {id}.
+      const example = item.get.parameters?.[0]?.schema?.enum?.[0];
+      const url = example ? `${site}${path.replace(/\{[^}]+\}/, example)}` : undefined;
+      api.children.push(node(path, path, 'api', item.get.summary, url ? { url } : {}));
     }
   }
   return home;
@@ -161,13 +192,16 @@ export const FLOWBITE = [
   ['modal', 'Modal', `${FB}/components/modal/`, /data-modal-target=/],
 ].map(([id, name, docs, pattern]) => ({ id, name, docs, pattern }));
 
-// The first line of each file that matches, as a GitHub link.
-function uses(root, link, list, pattern) {
+// A comment line (JS, CSS, shell, TOML, YAML): it names a feature, it never uses one.
+export const isComment = (line) => /^\s*(\/\/|#(?!!)|\/\*|\*(?!\*)|\{#)/.test(line);
+
+// The first code line of each file that matches, as a GitHub link; comments are never evidence.
+export function uses(root, link, list, pattern) {
   const out = [];
   for (const file of list) {
     const i = read(root, file)
       .split('\n')
-      .findIndex((line) => pattern.test(line));
+      .findIndex((line) => !isComment(line) && pattern.test(line));
     if (i >= 0) out.push({ file, line: i + 1, url: link.at(file, i + 1) });
   }
   return out;
@@ -225,11 +259,13 @@ export function flows(ctx) {
           `/projekt/${q({ q: feature.name })}`,
         ],
         ['Jen nevztahuje se', 'Buňky s písemným důvodem.', `/projekt/${q({ stav: 'na' })}`],
-        [
-          'Jeden sloupec',
-          `Jen sloupec ${column}.`,
-          `/projekt/${q({ stav: 'na', sloupec: column })}`,
-        ],
+        column
+          ? [
+              'Jeden sloupec',
+              `Jen sloupec ${column}.`,
+              `/projekt/${q({ stav: 'na', sloupec: column })}`,
+            ]
+          : ['Jeden sloupec', 'Zatím žádný sloupec s důvodem.', `/projekt/${q({ stav: 'na' })}`],
       ],
     },
   ];
@@ -595,6 +631,7 @@ export function computeVitrina(root, matrix = computeMatrix(root)) {
     .reduce((a, b) => a + b, 0);
   return {
     pages: map,
+    outline: outline(map),
     components,
     flows: journeys,
     tokens,
