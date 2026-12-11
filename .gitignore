@@ -11,3 +11,6 @@ static/revision.txt
 .DS_Store
 .ai/local/
 .ai/repo/**/.tmp.*
+content/sluzby/
+static/ilustrace/
+static/og/

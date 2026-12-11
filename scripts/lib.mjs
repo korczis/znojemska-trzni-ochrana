@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'smol-toml';
 import { SIDES, sortServices } from '../static/js/quote.mjs';
+import { MOTIFS } from './illustrate.mjs';
 
 export const ROOT = resolve(import.meta.dirname, '..');
 
@@ -28,6 +29,11 @@ export function invariants(raw) {
     if (!SIDES.includes(s.side)) problems.push(`${s.id}: unknown side ${s.side}`);
     if (!Object.hasOwn(raw.kinds, s.kind)) problems.push(`${s.id}: unknown kind ${s.kind}`);
     if (!(Number.isInteger(s.price) && s.price > 0)) problems.push(`${s.id}: price ${s.price}`);
+  }
+  for (const item of [...services, ...(raw.bundle ?? [])]) {
+    const motifs = item.motifs ?? [];
+    if (!motifs.length) problems.push(`${item.id}: no motifs`);
+    for (const m of motifs) if (!MOTIFS[m]) problems.push(`${item.id}: unknown motif ${m}`);
   }
   const count = (side) => services.filter((s) => s.side === side).length;
   if (count('bordel') !== count('klid')) {
@@ -99,6 +105,30 @@ export function openapi(cenik, baseUrl) {
           responses: { 200: json('Matice', 'Matrix') },
         },
       },
+      '/api/v1/sluzby.json': {
+        get: {
+          operationId: 'sluzby',
+          summary: 'Stránky služeb: strany, druhy, balíčky a odkazy na stránky',
+          responses: { 200: { description: 'Index stránek služeb' } },
+        },
+      },
+      '/api/v1/sluzby/{id}.json': {
+        get: {
+          operationId: 'sluzba',
+          summary: 'Jedna stránka služby: cena, sousedé, protějšek, ilustrace, JSON-LD',
+          parameters: [
+            {
+              name: 'id',
+              in: 'path',
+              required: true,
+              schema: {
+                enum: [...cenik.services.map((s) => s.id), ...cenik.bundles.map((b) => b.id)],
+              },
+            },
+          ],
+          responses: { 200: json('Stránka služby', 'ServicePage') },
+        },
+      },
       '/api/v1/mcp-tools.json': {
         get: {
           operationId: 'mcpTools',
@@ -168,6 +198,21 @@ export function openapi(cenik, baseUrl) {
               },
             },
             bundles: { type: 'array', items: { $ref: '#/components/schemas/Bundle' } },
+          },
+        },
+        ServicePage: {
+          type: 'object',
+          required: ['id', 'type', 'name', 'price', 'url', 'illustration', 'og', 'jsonld'],
+          properties: {
+            id: { type: 'string' },
+            type: { enum: ['service', 'bundle'] },
+            name: { type: 'string' },
+            price: { type: 'integer' },
+            priceLine: { type: 'string' },
+            url: { type: 'string', description: 'Absolutní adresa stránky' },
+            illustration: { type: 'string', description: 'SVG ilustrace (cesta od kořene webu)' },
+            og: { type: 'string', description: 'PNG 1200x630 pro sociální sítě' },
+            jsonld: { type: 'string', description: 'schema.org JSON-LD stránky' },
           },
         },
         Matrix: {

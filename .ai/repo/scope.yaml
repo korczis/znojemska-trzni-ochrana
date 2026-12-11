@@ -114,6 +114,9 @@ out:
       - static/css/
       - static/js/vendor/
       - static/revision.txt
+      - content/sluzby/
+      - static/ilustrace/
+      - static/og/
       - .serve/
       - test-results/
       - playwright-report/
