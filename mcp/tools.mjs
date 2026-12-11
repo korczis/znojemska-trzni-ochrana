@@ -1,5 +1,6 @@
 // The MCP tools: the price list, a quote for an order, balancing an order to 50:50, the
-// existence matrix and the page of one service. Each tool is a pure function of its arguments and the repository data.
+// existence matrix, the page of one service and the showcase. Each tool is a pure function of
+// its arguments and the repository data.
 import { balanceOrder, formatOrder, quote } from '../static/js/quote.mjs';
 import { loadCenik, readToml } from '../scripts/lib.mjs';
 import { servicePages } from '../scripts/pages.mjs';
@@ -72,6 +73,25 @@ export const TOOLS = [
       const page = pages.find((p) => p.id === args.id);
       if (!page) throw new Error(`neznámá služba: ${args.id}`);
       return page;
+    },
+  },
+  {
+    name: 'vitrina',
+    description:
+      'Výkladní skříň: mapa webu, komponenty Flowbite, UX toky, design tokeny a knihovny s features.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sekce: {
+          enum: ['pages', 'components', 'flows', 'tokens', 'libraries'],
+          description: 'Jen jedna sekce',
+        },
+      },
+    },
+    run: async (args, root) => {
+      const { computeVitrina } = await import('../scripts/vitrina.mjs');
+      const v = computeVitrina(root);
+      return args.sekce ? { [args.sekce]: v[args.sekce] } : v;
     },
   },
 ];

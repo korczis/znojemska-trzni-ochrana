@@ -129,6 +129,13 @@ export function openapi(cenik, baseUrl) {
           responses: { 200: json('Stránka služby', 'ServicePage') },
         },
       },
+      '/api/v1/vitrina.json': {
+        get: {
+          operationId: 'vitrina',
+          summary: 'Výkladní skříň: mapa webu, komponenty, UX toky, tokeny, knihovny',
+          responses: { 200: json('Výkladní skříň', 'Vitrina') },
+        },
+      },
       '/api/v1/mcp-tools.json': {
         get: {
           operationId: 'mcpTools',
@@ -213,6 +220,20 @@ export function openapi(cenik, baseUrl) {
             illustration: { type: 'string', description: 'SVG ilustrace (cesta od kořene webu)' },
             og: { type: 'string', description: 'PNG 1200x630 pro sociální sítě' },
             jsonld: { type: 'string', description: 'schema.org JSON-LD stránky' },
+          },
+        },
+        Vitrina: {
+          type: 'object',
+          properties: {
+            pages: {
+              type: 'object',
+              description: 'Strom stránek: path, name, kind, url, children',
+            },
+            components: { type: 'array' },
+            flows: { type: 'array' },
+            tokens: { type: 'object' },
+            libraries: { type: 'array' },
+            counts: { type: 'object' },
           },
         },
         Matrix: {

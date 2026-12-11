@@ -1,7 +1,7 @@
 // @feature sluzby
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadCenik, readToml } from '../../scripts/lib.mjs';
 import {
@@ -127,6 +127,7 @@ test('the index groups every page by side and by kind', () => {
 test('content files: a written text wins, else a derived body with headings', () => {
   const root = tempRepo();
   const index = serviceIndex(cenik, baseUrl, pages);
+  rmSync(join(root, 'data/texty'), { recursive: true, force: true });
   assert.match(body(root, cenik, byId['ticha-noc']), /^## Co je v ceně/);
   mkdirSync(join(root, 'data/texty'), { recursive: true });
   writeFileSync(

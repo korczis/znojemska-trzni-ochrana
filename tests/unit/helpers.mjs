@@ -1,5 +1,7 @@
 // A scratch copy of the repository for entry-point tests: scripts run with --root <copy>, so a
-// test never writes into the real tree. node_modules is linked, not copied.
+// test never writes into the real tree. node_modules is linked, not copied, and derived trees
+// (the vendored scripts, the generated service pages) are left out, so a copy is the same
+// whether or not prebuild has run in the real tree.
 import { cpSync, mkdtempSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -15,17 +17,23 @@ const KEEP = [
   'mcp',
   'tests',
   'docs',
+  'styles',
   'README.md',
   'package.json',
   'zola.toml',
+  '.zola-version',
+  '.prettierrc.json',
+  'playwright.config.mjs',
 ];
+
+const DERIVED = ['static/js/vendor', 'content/sluzby'];
 
 export function tempRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'zto-'));
   for (const item of KEEP) {
     cpSync(join(ROOT, item), join(dir, item), {
       recursive: true,
-      filter: (src) => !src.includes('/static/js/vendor'),
+      filter: (src) => !DERIVED.some((d) => `${src}/`.startsWith(`${join(ROOT, d)}/`)),
     });
   }
   symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
