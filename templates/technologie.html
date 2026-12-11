@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+{#- Every page of /technologie/. Titles, order, breadcrumbs, previous and next, and every list
+    (rules, gates, hooks, projections, mesh, plates, repositories) come from
+    static/api/v1/technologie.json, which scripts/technologie.mjs derives at build time; the prose
+    is the page's Markdown. A section (technologie-section.html) only swaps the body. -#}
+{%- block vars %}
+{%- set t = load_data(path="static/api/v1/technologie.json") -%}
+{%- set doc = t.byPath[current_path] -%}
+{%- endblock vars %}
+
+{% block title %}{{ doc.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ doc.description }}{% endblock description %}
+
+{% block head %}
+  <meta property="og:title" content="{{ doc.title }}">
+  <meta property="og:description" content="{{ doc.description }}">
+  <meta property="og:url" content="{{ current_url }}">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="{{ config.title }}">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "TechArticle", "headline": {{ doc.title | json_encode() | safe }},
+     "description": {{ doc.description | json_encode() | safe }}, "inLanguage": "cs",
+     "url": {{ current_url | json_encode() | safe }},
+     "isPartOf": {"@type": "WebSite", "name": {{ config.title | json_encode() | safe }}, "url": {{ config.base_url | json_encode() | safe }}}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Ceník", "item": {{ config.base_url | json_encode() | safe }}}
+      {%- for c in doc.crumbs %},
+      {"@type": "ListItem", "position": {{ loop.index + 1 }}, "name": {{ c.title | json_encode() | safe }}, "item": {{ c.url | json_encode() | safe }}}
+      {%- endfor %},
+      {"@type": "ListItem", "position": {{ doc.crumbs | length + 2 }}, "name": {{ doc.title | json_encode() | safe }}}
+    ]}
+  ]}
+  </script>
+{% endblock head %}
+
+{% block content %}
+{%- set root = config.extra.site_root -%}
+{%- set bp = config.extra.base_path -%}
+{%- set m = t.majordomus -%}
+{%- set a = t.algoglyph -%}
+{%- set p = t.prismatic -%}
+{%- set card = "p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" -%}
+{%- set link = "font-medium text-primary-700 hover:underline dark:text-primary-400" -%}
+{%- set eyebrow = "text-sm font-semibold tracking-wide uppercase text-primary-700 dark:text-primary-400" -%}
+{%- set h2 = "mb-6 text-2xl font-bold tracking-tight text-center text-gray-900 md:text-3xl dark:text-white" -%}
+{%- set btn = "inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center rounded-lg focus:ring-4" -%}
+{%- set primary = btn ~ " text-white bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 dark:focus:ring-primary-900" -%}
+{%- set secondary = btn ~ " text-gray-900 bg-white border border-gray-300 hover:bg-gray-100 focus:ring-gray-100 dark:text-white dark:bg-gray-800 dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700" -%}
+{%- set badge = "inline-block px-2.5 py-0.5 text-xs font-medium rounded-sm" -%}
+
+<nav class="flex mb-8" aria-label="Drobečková navigace" data-crumbs>
+  <ol class="inline-flex flex-wrap items-center gap-1 md:gap-2">
+    <li class="inline-flex items-center"><a href="{{ bp }}" class="text-sm font-medium text-gray-700 hover:text-primary-700 dark:text-gray-400 dark:hover:text-white">Ceník</a></li>
+    {%- for c in doc.crumbs %}
+    <li class="inline-flex items-center"><svg class="w-3 h-3 mx-1 text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg><a href="{{ root }}{{ c.path }}" class="text-sm font-medium text-gray-700 hover:text-primary-700 dark:text-gray-400 dark:hover:text-white">{{ c.short }}</a></li>
+    {%- endfor %}
+    <li aria-current="page" class="inline-flex items-center"><svg class="w-3 h-3 mx-1 text-gray-400" aria-hidden="true" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg><span class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ doc.short }}</span></li>
+  </ol>
+</nav>
+
+<header class="max-w-3xl mx-auto text-center">
+  <p class="{{ eyebrow }}">Technologie{% if doc.crumbs | length > 1 %} · {{ doc.crumbs[1].short }}{% endif %}</p>
+  <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 md:text-5xl dark:text-white">{{ doc.title }}</h1>
+  <p class="mt-5 text-lg text-gray-500 md:text-xl dark:text-gray-400">{{ doc.description }}</p>
+  <div class="flex flex-col justify-center gap-3 mt-8 sm:flex-row">
+    {%- if doc.block == "majordomus" or doc.crumbs | length > 1 and doc.crumbs[1].path == "/technologie/majordomus/" %}
+    <a href="{{ m.site }}" class="{{ primary }}">majordomus.dev</a>
+    <a href="{{ m.repo }}" class="{{ secondary }}">Zdroj Majordomu</a>
+    {%- elif doc.block == "algoglyph" or doc.crumbs | length > 1 and doc.crumbs[1].path == "/technologie/algoglyph/" %}
+    <a href="{{ a.site }}" class="{{ primary }}">Otevřít Algoglyph</a>
+    <a href="{{ a.repo }}" class="{{ secondary }}">Zdroj Algoglyphu</a>
+    {%- elif doc.block == "prismatic" %}
+    <a href="{{ p.site }}" class="{{ primary }}">Web Prismaticu</a>
+    <a href="{{ root }}/technologie/majordomus/" class="{{ secondary }}">Majordomus z rodiny Prismatic</a>
+    {%- else %}
+    <a href="{{ bp }}" class="{{ primary }}">Do ceníku</a>
+    <a href="{{ config.extra.repo }}" class="{{ secondary }}">Zdroj webu na GitHubu</a>
+    {%- endif %}
+  </div>
+</header>
+
+{#- Derived facts, one band per page kind, always symmetric (2, 3 or 4 equal columns). -#}
+{%- if doc.block == "prehled" %}
+<section class="grid gap-6 mt-16 md:grid-cols-3" aria-label="Tři projekty">
+  {%- for kid in doc.children %}
+  <a href="{{ root }}{{ kid.path }}" class="flex flex-col {{ card }} hover:bg-gray-50 dark:hover:bg-gray-700" data-tile>
+    <span class="text-4xl font-extrabold text-gray-900 dark:text-white">
+      {%- if loop.index == 1 %}{{ m.counts.total }}{% elif loop.index == 2 %}{{ a.plates | length }}{% else %}{{ p.repos | length }}{% endif -%}
+    </span>
+    <span class="text-sm text-gray-500 dark:text-gray-400">
+      {%- if loop.index == 1 %}pravidel v .ai/{% elif loop.index == 2 %}desek Algoglyphu k algoritmům webu{% else %}veřejných repozitářů rodiny{% endif -%}
+    </span>
+    <span class="mt-4 text-xl font-bold text-gray-900 dark:text-white">{{ kid.short }}</span>
+    <span class="mt-2 text-gray-500 grow dark:text-gray-400">{{ kid.description }}</span>
+    <span class="mt-4 {{ link }}">Číst dál →</span>
+  </a>
+  {%- endfor %}
+</section>
+{%- elif doc.block == "majordomus" or doc.block == "pravidla" %}
+<dl class="grid grid-cols-2 gap-4 mt-12 md:grid-cols-4" aria-label="Majordomus v číslech">
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Pravidel</dt><dd class="text-3xl font-extrabold" data-count-rules>{{ m.counts.total }}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Blokujících</dt><dd class="text-3xl font-extrabold">{{ m.counts.class.blocking }}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Podmínek dokončení</dt><dd class="text-3xl font-extrabold">{{ m.finish | length }}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Bran CI</dt><dd class="text-3xl font-extrabold">{{ m.gates | length }}</dd></div>
+</dl>
+{%- elif doc.block == "hotovo" %}
+<section class="grid gap-4 mt-12 md:grid-cols-3" aria-label="Výstupní kódy brány">
+  <div class="{{ card }} text-center"><p class="text-5xl font-extrabold text-green-700 dark:text-green-400">{{ m.deployed.done }}</p><p class="mt-2 font-semibold">Hotovo</p><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Na trunku, servírováno a ověřeno.</p></div>
+  <div class="{{ card }} text-center"><p class="text-5xl font-extrabold text-red-700 dark:text-red-400">{{ m.deployed.notYet }}</p><p class="mt-2 font-semibold">Ještě ne</p><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Řádek výstupu říká, který fakt chybí.</p></div>
+  <div class="{{ card }} text-center"><p class="text-5xl font-extrabold text-gray-500 dark:text-gray-400">{{ m.deployed.unknown }}</p><p class="mt-2 font-semibold">Nelze zjistit</p><p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Síť, gh nebo odpověď, které nejde věřit.</p></div>
+</section>
+{%- elif doc.block == "mesh" %}
+<dl class="grid grid-cols-2 gap-4 mt-12 md:grid-cols-4" aria-label="Mesh v číslech">
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Mesh</dt><dd class="text-2xl font-extrabold">{% if m.mesh.enabled %}zapnutý{% else %}vypnutý{% endif %}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Hledání v síti</dt><dd class="text-2xl font-extrabold">{% if m.mesh.multicast %}multicast{% else %}ručně{% endif %}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Politika</dt><dd class="text-2xl font-extrabold font-mono [overflow-wrap:anywhere]">{{ m.mesh.policy }}</dd></div>
+  <div class="{{ card }} text-center"><dt class="text-sm text-gray-500 dark:text-gray-400">Důvěryhodných klíčů</dt><dd class="text-2xl font-extrabold">{{ m.mesh.trusted }}</dd></div>
+</dl>
+{%- elif doc.block == "projekce" %}
+<section class="grid gap-4 mt-12 md:grid-cols-3" aria-label="Instrukční soubory">
+  {%- for pr in m.projections %}
+  <a href="{{ pr.href }}" class="{{ card }} text-center hover:bg-gray-50 dark:hover:bg-gray-700" data-projection>
+    <p class="font-mono text-2xl font-extrabold">{{ pr.target }}</p>
+    <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">pro {{ pr.provider }} · {% if pr.mode == "region" %}region mezi značkami{% else %}celý soubor{% endif %}</p>
+  </a>
+  {%- endfor %}
+</section>
+{%- endif %}
+
+<article class="max-w-3xl mx-auto mt-16 text-base leading-7 text-gray-600 dark:text-gray-300 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-gray-900 dark:[&_h2]:text-white [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:mt-2 [&_a]:font-medium [&_a]:text-primary-700 [&_a]:underline dark:[&_a]:text-primary-400 [&_strong]:text-gray-900 dark:[&_strong]:text-white [&_code]:rounded [&_code]:bg-gray-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-sm [&_code]:[overflow-wrap:anywhere] dark:[&_code]:bg-gray-700" data-body>
+  {% block body %}{{ page.content | safe }}{% endblock body %}
+</article>
+
+{#- The derived lists of the page. -#}
+{%- if doc.block == "majordomus" %}
+<section class="mt-16" aria-labelledby="hooks-h">
+  <h2 id="hooks-h" class="{{ h2 }}">Git hooky</h2>
+  <div class="grid gap-6 md:grid-cols-2">
+    {%- for h in m.hooks %}
+    <div class="{{ card }}" data-hook="{{ h.name }}">
+      <a href="{{ h.href }}" class="font-mono text-lg font-bold {{ link }}">.githooks/{{ h.name }}</a>
+      <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ h.purpose }}</p>
+      <ul class="mt-4 space-y-2">
+        {%- for c in h.commands %}<li><code class="block px-2 py-1 text-sm bg-gray-100 rounded dark:bg-gray-700 [overflow-wrap:anywhere]">{{ c }}</code></li>{% endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- elif doc.block == "pravidla" %}
+<section class="mt-16" aria-labelledby="rules-h">
+  <h2 id="rules-h" class="{{ h2 }}">Všechna pravidla v platnosti</h2>
+  <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" data-interactive="technologie" data-rules>
+    <div class="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
+      <div class="w-full md:w-1/3">
+        <label for="rules-q" class="sr-only">Hledat pravidlo</label>
+        <input type="search" id="rules-q" data-rules-q autocomplete="off" placeholder="Hledat pravidlo" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white">
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Původ pravidla">
+        {%- set origins = [["", "Vše", m.counts.total], ["majordomus", "Majordomus", m.counts.origin.majordomus], ["fleet", "Flotila", m.counts.origin.fleet], ["project", "Projekt", m.counts.origin.project]] %}
+        {%- for o in origins %}
+        <button type="button" data-rules-origin="{{ o[0] }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 aria-pressed:bg-primary-700 aria-pressed:text-white dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:hover:bg-gray-600 dark:aria-pressed:bg-primary-600">{{ o[1] }} <span class="ms-1 opacity-75">{{ o[2] }}</span></button>
+        {%- endfor %}
+      </div>
+      <div>
+        <label for="rules-class" class="sr-only">Třída</label>
+        <select id="rules-class" data-rules-class class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+          <option value="">Obě třídy</option>
+          <option value="blocking">Blokující ({{ m.counts.class.blocking }})</option>
+          <option value="advisory">Doporučující ({{ m.counts.class.advisory }})</option>
+        </select>
+      </div>
+    </div>
+    <p class="px-4 pb-2 text-sm text-gray-500 dark:text-gray-400" aria-live="polite">Zobrazeno <strong data-rules-shown>{{ m.counts.total }}</strong> z {{ m.counts.total }}. Filtr se ukládá do adresy.</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+          <tr><th scope="col" class="px-4 py-3">Pravidlo</th><th scope="col" class="px-4 py-3">Třída</th><th scope="col" class="hidden px-4 py-3 sm:table-cell">Původ</th><th scope="col" class="hidden px-4 py-3 md:table-cell">Vynucuje</th></tr>
+        </thead>
+        <tbody>
+          {%- for r in m.rules %}
+          <tr class="border-b border-gray-200 dark:border-gray-700" data-rule="{{ r.id }}" data-origin="{{ r.origin }}" data-class="{{ r.class }}" data-text="{{ r.id }} {{ r.title }} {{ r.statement }}">
+            <th scope="row" class="px-4 py-3 font-normal">
+              <a href="{{ r.href }}" class="font-mono text-xs {{ link }} [overflow-wrap:anywhere]">{{ r.id }}@{{ r.version }}</a>
+              <span class="block mt-1 font-semibold text-gray-900 dark:text-white">{{ r.title }}</span>
+              <span class="block mt-1">{{ r.statement }}</span>
+            </th>
+            <td class="px-4 py-3 align-top"><span class="{{ badge }} {% if r.class == 'blocking' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300{% else %}bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300{% endif %}">{% if r.class == "blocking" %}blokující{% else %}doporučující{% endif %}</span></td>
+            <td class="hidden px-4 py-3 align-top sm:table-cell">{% if r.origin == "majordomus" %}Majordomus{% elif r.origin == "fleet" %}Flotila{% else %}Projekt{% endif %}</td>
+            <td class="hidden px-4 py-3 font-mono text-xs align-top md:table-cell">{{ r.enforcedBy | join(sep=", ") }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="hidden p-4 text-center" data-rules-empty>Žádné pravidlo neodpovídá filtru.</p>
+  </div>
+</section>
+{%- elif doc.block == "hotovo" %}
+<section class="grid gap-6 mt-16 md:grid-cols-2">
+  <div class="{{ card }}">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Dokončovací kontrakt</h2>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">verification.finish_requires v .ai/repo/policy.yaml, každá podmínka s pravidlem, které ji drží</p>
+    <ol class="mt-4 space-y-3">
+      {%- for f in m.finish %}
+      <li data-finish="{{ f.key }}"><code class="text-sm">{{ f.key }}</code>{% if f.rule %} <a href="{{ f.rule.href }}" class="block text-sm {{ link }}">{{ f.rule.title }}</a>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+  <div class="{{ card }}">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Brány CI</h2>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400"><a href="{{ config.extra.repo }}/blob/main/.ai/repo/ci/gates.yaml" class="{{ link }}">.ai/repo/ci/gates.yaml</a>, joby nasazení: {{ m.deployed.jobs | join(sep=", ") }}</p>
+    <ul class="mt-4 space-y-4">
+      {%- for g in m.gates %}
+      <li data-gate="{{ g.id }}">
+        <span class="font-semibold text-gray-900 dark:text-white">{{ g.id }}</span>
+        <span class="{{ badge }} ms-2 {% if g.atFinish %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300{% else %}bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-300{% endif %}">{% if g.atFinish %}při dokončení{% else %}v každém CI{% endif %}</span>
+        {%- if g.network %}<span class="{{ badge }} ms-1 bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">síť</span>{% endif %}
+        <code class="block mt-1 text-sm [overflow-wrap:anywhere]">{{ g.runs }}</code>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- elif doc.block == "mesh" %}
+<section class="grid gap-6 mt-16 md:grid-cols-2">
+  <div class="{{ card }}">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Cesta worktree</h2>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Přečteno z <a href="{{ config.extra.repo }}/blob/main/AGENTS.md" class="{{ link }}">AGENTS.md</a></p>
+    <code class="block p-3 mt-4 font-mono text-lg bg-gray-100 rounded dark:bg-gray-700 [overflow-wrap:anywhere]" data-worktree>{{ m.worktree }}</code>
+  </div>
+  <div class="{{ card }}">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Konfigurace meshe</h2>
+    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Přečteno z <a href="{{ config.extra.repo }}/blob/main/.ai/repo/mesh/mesh.yaml" class="{{ link }}">.ai/repo/mesh/mesh.yaml</a></p>
+    <p class="mt-4">Neznámý stroj: <code>{{ m.mesh.policy }}</code>. Zapsaných veřejných klíčů: <strong>{{ m.mesh.trusted }}</strong>. Klíče samotné stránka neukazuje.</p>
+  </div>
+</section>
+{%- elif doc.block == "algoglyph" or doc.block == "dorovnani" or doc.block == "razeni" %}
+{%- if doc.block == "dorovnani" or doc.block == "razeni" %}
+{%- set kind = "balance" -%}{%- if doc.block == "razeni" %}{%- set kind = "sort" -%}{%- endif %}
+<section class="mt-16" aria-labelledby="stepper-h">
+  <h2 id="stepper-h" class="{{ h2 }}">Krok za krokem na skutečném ceníku</h2>
+  <div class="{{ card }}" data-interactive="technologie" data-stepper="{{ kind }}" data-frame>
+    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      {%- if kind == "balance" %}
+      <div class="grid grid-cols-3 gap-3 md:w-1/2">
+        <div class="col-span-2">
+          <label for="start-id" class="block mb-1 text-sm font-medium text-gray-900 dark:text-white">Začít od služby</label>
+          <select id="start-id" data-start-id class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+            {%- for s in cenik.services %}<option value="{{ s.id }}"{% if s.id == a.start.id %} selected{% endif %}>{{ s.name }} ({{ s.price }} Kč, {{ cenik.labels.sides[s.side].label }})</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="start-qty" class="block mb-1 text-sm font-medium text-gray-900 dark:text-white">Kusů</label>
+          <select id="start-qty" data-start-qty class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-primary-500 focus:border-primary-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+            {%- for n in [1, 2, 3, 4, 5] %}<option value="{{ n }}"{% if n == a.start.qty %} selected{% endif %}>{{ n }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      {%- else %}
+      <p class="text-sm text-gray-500 dark:text-gray-400 md:w-1/2">Výchozí stav: služby v pořadí, v jakém stojí v <a href="{{ config.extra.repo }}/blob/main/data/services.toml" class="{{ link }}">data/services.toml</a>.</p>
+      {%- endif %}
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Ovládání kroků">
+        <button type="button" data-step-first class="qty-btn w-auto px-3">Začátek</button>
+        <button type="button" data-step-prev class="qty-btn w-auto px-3">Zpět</button>
+        <button type="button" data-step-next class="qty-btn w-auto px-3">Další krok</button>
+        <button type="button" data-step-last class="qty-btn w-auto px-3">Konec</button>
+        <button type="button" data-step-play aria-pressed="false" class="qty-btn w-auto px-3">Přehrát</button>
+        <button type="button" data-frame-max aria-pressed="false" class="qty-btn w-auto px-3">Maximalizovat</button>
+      </div>
+    </div>
+    <p class="mt-4 text-sm font-medium text-gray-900 dark:text-white" aria-live="polite">Krok <span data-step-n>0</span> z <span data-step-total>0</span>: <span data-step-text></span></p>
+    <div data-chart-box class="w-full mt-4 h-80" role="img" aria-label="{% if kind == 'balance' %}Podíl bordelu a klidu v objednávce po každém kroku dorovnání, s pásmem rovnováhy 45 až 55 %.{% else %}Ceny služeb v aktuálním pořadí řazení, barva podle druhu.{% endif %}"></div>
+    <ol class="grid gap-2 mt-4 text-sm sm:grid-cols-2" data-step-list></ol>
+  </div>
+</section>
+{%- endif %}
+<section class="mt-16" aria-labelledby="plates-h">
+  <h2 id="plates-h" class="{{ h2 }}">Desky Algoglyphu</h2>
+  <div class="grid gap-6 md:grid-cols-2">
+    {%- for pl in a.plates %}{% if doc.block == "algoglyph" or pl.algorithm == doc.slug %}
+    <a href="{{ pl.url }}" class="{{ card }} hover:bg-gray-50 dark:hover:bg-gray-700" data-plate="{{ pl.id }}">
+      <p class="text-lg font-bold text-gray-900 dark:text-white">{{ pl.title }}</p>
+      <p class="mt-2 text-gray-500 dark:text-gray-400">{{ pl.why }}</p>
+      <p class="mt-3 {{ link }}">Otevřít desku →</p>
+    </a>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+{%- elif doc.block == "prismatic" %}
+<section class="mt-16" aria-labelledby="platform-h">
+  <div class="max-w-3xl p-8 mx-auto text-center {{ card }}">
+    <h2 id="platform-h" class="text-xl font-bold text-gray-900 dark:text-white">Prismatic Platform</h2>
+    <p class="mt-3 text-gray-600 dark:text-gray-300">{{ p.platform }}</p>
+    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Repozitář platformy je soukromý, proto na něj stránka neodkazuje.</p>
+  </div>
+</section>
+<section class="mt-16" aria-labelledby="repos-h">
+  <h2 id="repos-h" class="{{ h2 }}">Veřejné repozitáře rodiny</h2>
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {%- for r in p.repos %}
+    <div class="flex flex-col {{ card }}" data-repo="{{ r.name }}">
+      <a href="{{ r.url }}" class="font-mono text-lg font-bold {{ link }} [overflow-wrap:anywhere]">{{ r.name }}</a>
+      <p class="mt-2 text-gray-500 grow dark:text-gray-400">{{ r.role }}</p>
+      {%- if r.homepage %}
+      <a href="{{ r.homepage }}" class="mt-3 text-sm {{ link }} [overflow-wrap:anywhere]">Web projektu →</a>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+{%- if doc.children | length > 0 and doc.block != "prehled" %}
+<section class="mt-16" aria-labelledby="kids-h">
+  <h2 id="kids-h" class="{{ h2 }}">Podstránky</h2>
+  <div class="grid gap-6 {% if doc.children | length == 2 %}md:grid-cols-2{% else %}md:grid-cols-2 lg:grid-cols-4{% endif %}">
+    {%- for kid in doc.children %}
+    <a href="{{ root }}{{ kid.path }}" class="flex flex-col {{ card }} hover:bg-gray-50 dark:hover:bg-gray-700" data-child>
+      <span class="text-lg font-bold text-gray-900 dark:text-white">{{ kid.short }}</span>
+      <span class="mt-2 text-sm text-gray-500 grow dark:text-gray-400">{{ kid.description }}</span>
+      <span class="mt-3 {{ link }}">Otevřít →</span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<p class="max-w-3xl mx-auto mt-16 text-sm text-center text-gray-500 dark:text-gray-400" data-explains="technologie">
+  Seznamy a čísla na této stránce se nepíšou ručně: při každém buildu je odvozuje
+  <a href="{{ config.extra.repo }}/blob/main/scripts/technologie.mjs" class="{{ link }}">scripts/technologie.mjs</a>
+  z <code>.ai/</code>, <code>.githooks/</code>, ceníku a <code>data/technologie.toml</code>. Stejná data
+  vrací <a href="{{ root }}/api/v1/technologie.json" class="{{ link }}">/api/v1/technologie.json</a>
+  a nástroj MCP <code>technologie</code>. Text stránky:
+  <a href="{{ doc.href }}" class="{{ link }}" data-source>{{ doc.file }}</a>.
+</p>
+
+<nav class="grid gap-4 mt-12 sm:grid-cols-2" aria-label="Předchozí a další stránka" data-pager>
+  {%- if doc.prev %}
+  <a href="{{ root }}{{ doc.prev.path }}" rel="prev" class="{{ card }} hover:bg-gray-50 dark:hover:bg-gray-700" data-prev>
+    <span class="text-sm text-gray-500 dark:text-gray-400">← Předchozí</span>
+    <span class="block mt-1 font-semibold text-gray-900 dark:text-white">{{ doc.prev.short }}</span>
+  </a>
+  {%- else %}<span class="hidden sm:block"></span>{% endif %}
+  {%- if doc.next %}
+  <a href="{{ root }}{{ doc.next.path }}" rel="next" class="{{ card }} text-right hover:bg-gray-50 dark:hover:bg-gray-700" data-next>
+    <span class="text-sm text-gray-500 dark:text-gray-400">Další →</span>
+    <span class="block mt-1 font-semibold text-gray-900 dark:text-white">{{ doc.next.short }}</span>
+  </a>
+  {%- endif %}
+</nav>
+
+<section class="p-8 mt-12 text-center rounded-lg bg-gray-900 dark:bg-gray-800" aria-label="Zpátky k nabídce">
+  <p class="text-2xl font-bold text-white">Teorie stačí. Bordel, nebo klid?</p>
+  <p class="mt-2 text-gray-400">Všechno výše počítá jedna cenová logika. Vyzkoušejte ji na objednávce.</p>
+  <div class="flex flex-col justify-center gap-3 mt-6 sm:flex-row">
+    <a href="{{ bp }}#objednavka" class="{{ primary }}">Sestavit objednávku</a>
+    <a href="{{ bp }}" class="{{ btn }} text-white border border-gray-600 hover:bg-gray-700 focus:ring-gray-700">Celý ceník</a>
+  </div>
+</section>
+<script type="application/json" id="cenik-data">{{ cenik | json_encode() | safe }}</script>
+<script type="application/json" id="technologie-data">{{ a.order | json_encode() | safe }}</script>
+{% endblock content %}
+
+{% block scripts %}
+<script src="{{ config.extra.base_path }}js/vendor/echarts.min.js"></script>
+<script type="module" src="{{ config.extra.base_path }}js/technologie.mjs"></script>
+{% endblock scripts %}

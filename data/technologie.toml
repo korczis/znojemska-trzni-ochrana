@@ -1,0 +1,79 @@
+# The /technologie/ section: what cannot be read from the repository itself. Rules, gates, hooks,
+# projections, the mesh and the pages are derived by scripts/technologie.mjs from .ai/,
+# .githooks/, AGENTS.md and content/technologie/; this file holds only the outside facts, each
+# one checked by `node scripts/technologie.mjs --check-links` (every URL answers, every Algoglyph
+# plate is live in its catalogue, every repository is public).
+
+[majordomus]
+name = "Majordomus"
+site = "https://majordomus.dev/"
+repo = "https://github.com/korczis/prismatic-majordomus"
+tagline = "Agenti říkají, že je hotovo. Majordomus chce důkaz."
+
+[algoglyph]
+name = "Algoglyph"
+site = "https://korczis.github.io/algoglyph/"
+repo = "https://github.com/korczis/algoglyph"
+tagline = "Algoritmy a fyzika nakreslené jako glyfy, které se dají číst."
+
+# Plates of the Algoglyph catalogue (live ones only) that explain an algorithm of this site.
+[[algoglyph.plate]]
+id = "insertion-sort"
+title = "Insertion sort"
+algorithm = "razeni-ceniku"
+why = "Krokovač řazení ceníku na tomto webu je právě řazení vkládáním: každá služba se zasune doleva na své místo."
+
+[[algoglyph.plate]]
+id = "timsort"
+title = "Timsort"
+algorithm = "razeni-ceniku"
+why = "Array.prototype.sort, které volá sortServices, je ve V8 (Chrome, Node) implementováno jako Timsort: stabilní a adaptivní."
+
+[[algoglyph.plate]]
+id = "bin-packing"
+title = "Bin packing"
+algorithm = "dorovnani-50-50"
+why = "First fit decreasing plní koše od největšího kusu, který se vejde. Dorovnání 50:50 bere stejně nejdražší službu, která se vejde do rozdílu."
+
+[[algoglyph.plate]]
+id = "knapsack-dp"
+title = "Knapsack by dynamic programming"
+algorithm = "dorovnani-50-50"
+why = "Přesné řešení stejné otázky (které služby nejlépe vyplní rozdíl) dává dynamické programování batohu. Hladový krok je rychlejší a na tomto ceníku stačí."
+
+[prismatic]
+name = "Prismatic"
+tagline = "Rodina projektů, ze které vzešel Majordomus i pravidla flotily."
+platform = "Prismatic Platform je rozšiřitelná AI infrastruktura pro zpravodajské, analytické a datově řízené aplikace: modulární architektura, orchestrace AI agentů, správa strukturovaných i nestrukturovaných dat, napojení externích zdrojů a obohacování signálů."
+site = "https://korczis.github.io/prismatic-site/"
+
+# Public repositories of the Prismatic family (each checked public on GitHub).
+[[prismatic.repo]]
+name = "prismatic-majordomus"
+url = "https://github.com/korczis/prismatic-majordomus"
+homepage = "https://majordomus.dev/"
+role = "Majordomus: dohled nad AI vrstvou tohoto repozitáře, jeho pravidla, brány a dokončovací kontrakt."
+
+[[prismatic.repo]]
+name = "prismatic-site"
+url = "https://github.com/korczis/prismatic-site"
+homepage = "https://korczis.github.io/prismatic-site/"
+role = "Veřejný web platformy Prismatic: architektura, aplikace, rozhodnutí a doktrína."
+
+[[prismatic.repo]]
+name = "prismatic-boxer"
+url = "https://github.com/korczis/prismatic-boxer"
+homepage = "https://korczis.github.io/prismatic-boxer/"
+role = "Sesterský web flotily. Pravidlo flotily o matici existence jmenuje jeho matici jako první šablonu, kterou tento web následuje."
+
+[[prismatic.repo]]
+name = "prismatic-flipperzero"
+url = "https://github.com/korczis/prismatic-flipperzero"
+homepage = "https://korczis.github.io/prismatic-flipperzero/"
+role = "Offline znalostní engine pro Flipper Zero, další projekt stejné flotily pod stejnými pravidly."
+
+[[prismatic.repo]]
+name = "prismatic-sdk"
+url = "https://github.com/prismatic-reality-com/prismatic-sdk"
+# Its homepage (prismatic-reality.com) refused TLS on 2026-12-11; linked only when it answers.
+role = "Elixir SDK pro API platformy Prismatic."

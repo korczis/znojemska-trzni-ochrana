@@ -101,3 +101,13 @@ page = "/vitrina/"
 interactive = true
 api = "/api/v1/vitrina.json"
 mcp = "vitrina"
+
+[[feature]]
+id = "technologie"
+name = "Technologie"
+tests = ["tests/unit/technologie.test.mjs", "tests/e2e/technologie.spec.mjs"]
+gate = "test:e2e"
+page = "/technologie/"
+interactive = true
+api = "/api/v1/technologie.json"
+mcp = "technologie"

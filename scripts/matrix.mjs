@@ -58,14 +58,23 @@ export function handWritten(markdown) {
 // The content file of a page path and the template it renders with.
 export function pageSources(root, page) {
   const path = page.split('#')[0];
-  const file = path === '/' ? 'content/_index.md' : `content/${path.replace(/^\/|\/$/g, '')}.md`;
+  const bare = path.replace(/^\/|\/$/g, '');
+  // A page is content/<path>.md; a section (a page with children) is content/<path>/_index.md.
+  const leaf = path === '/' ? 'content/_index.md' : `content/${bare}.md`;
+  const file = read(root, leaf) || !bare ? leaf : `content/${bare}/_index.md`;
   const content = read(root, file);
   const named = /^template\s*=\s*"([^"]+)"/m.exec(content);
-  const template = `templates/${named ? named[1] : 'index.html'}`;
+  // The template and every template it extends: the page renders all of them.
+  const chain = [`templates/${named ? named[1] : 'index.html'}`];
+  for (let up; (up = /{%\s*extends\s+"([^"]+)"/.exec(read(root, chain.at(-1))));) {
+    chain.push(`templates/${up[1]}`);
+  }
   // A page template may name its own slug; read it as the page renders it.
   const slug = path.replace(/^\/|\/$/g, '');
-  const source = (content + read(root, template)).replaceAll('{{ page.slug }}', slug);
-  return { file, content, template, source };
+  const source = [content, ...chain.map((t) => read(root, t))]
+    .join('')
+    .replaceAll('{{ page.slug }}', slug);
+  return { file, content, template: chain[0], chain, source };
 }
 
 export function computeMatrix(root) {
@@ -86,9 +95,11 @@ export function computeMatrix(root) {
     const marked = (attr) => {
       const needle = `${attr}="${f.id}"`;
       const slug = f.page.split('#')[0].replace(/^\/|\/$/g, '');
-      const template = read(root, page.template).replaceAll('{{ page.slug }}', slug);
-      const line = lineOf(template, needle);
-      return line ? `${link.blob(page.template)}#L${line}` : link.blob(page.file, needle);
+      const lines = page.chain.map((t) =>
+        lineOf(read(root, t).replaceAll('{{ page.slug }}', slug), needle),
+      );
+      const at = lines.findIndex(Boolean);
+      return at >= 0 ? `${link.blob(page.chain[at])}#L${lines[at]}` : link.blob(page.file, needle);
     };
     const record = link.blob('data/features.toml', `id = "${f.id}"`);
     const reason = (column) =>

@@ -5,7 +5,8 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 
 **Web:** https://korczis.github.io/znojemska-trzni-ochrana/ ·
 **API:** [/api/](https://korczis.github.io/znojemska-trzni-ochrana/api/) ·
-**Matice existence:** [/projekt/](https://korczis.github.io/znojemska-trzni-ochrana/projekt/)
+**Matice existence:** [/projekt/](https://korczis.github.io/znojemska-trzni-ochrana/projekt/) ·
+**Technologie:** [/technologie/](https://korczis.github.io/znojemska-trzni-ochrana/technologie/)
 
 ![Přetahovaná: bordel táhne doleva, klid doprava](docs/pretahovana.svg)
 
@@ -40,8 +41,8 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   kalkulačka přes `quote.mjs`, záložky, FAQ, obsah textu a objednávka `?o=<id>:<n>`.
   Rejstřík jde hledat (`/sluzby/?q=svarak`).
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages (včetně `/api/v1/sluzby/<id>.json`)
-  a stdio MCP server s nástroji `cenik`, `kalkulace`, `dorovnat`, `matice`, `sluzba` a
-  `vitrina`.
+  a stdio MCP server s nástroji `cenik`, `kalkulace`, `dorovnat`, `matice`, `sluzba`,
+  `vitrina` a `technologie`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
   vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
   důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
@@ -54,6 +55,15 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   a stránkami, UX toky s předvyplněným stavem v adrese, design tokeny bordel a klid v zrcadle
   (světlý i tmavý) a každá knihovna z `package.json` plus Zola a node:test s funkcemi, které
   kód opravdu používá. Strojově `/api/v1/vitrina.json` a MCP nástroj `vitrina`.
+- **Technologie**: sekce `/technologie/` s podstránkami o tom, co pro web dělají
+  [Majordomus](https://majordomus.dev/) (pravidla `.ai/`, dokončovací kontrakt, brána
+  `scripts/deployed.mjs`, hooky, worktree a mesh, projekce `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`),
+  [Algoglyph](https://korczis.github.io/algoglyph/) (dorovnání 50:50 a řazení ceníku krok za
+  krokem na skutečném ceníku, `?start=&ks=&krok=`) a rodina Prismatic. Seznamy (všechna pravidla
+  s filtrem `?q=&puvod=&trida=`, brány, hooky, desky, veřejné repozitáře) odvozuje
+  `scripts/technologie.mjs` z `.ai/`, `.githooks/` a `data/technologie.toml` do
+  `/api/v1/technologie.json`; `node scripts/technologie.mjs --check-links` ověří každý vnější
+  odkaz, že každá deska Algoglyphu je živá a každý repozitář veřejný.
 
 ## Ceník
 
@@ -93,7 +103,8 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 flowchart LR
   data[data/services.toml] --> prebuild[scripts/prebuild.mjs]
   features[data/features.toml] --> matrix[scripts/matrix.mjs]
-  prebuild --> api[static/api: cenik.json, openapi.json, matrix.json]
+  ai[.ai/ + .githooks/ + data/technologie.toml] --> tech[scripts/technologie.mjs] --> prebuild
+  prebuild --> api[static/api: cenik.json, openapi.json, matrix.json, technologie.json]
   matrix --> api
   api --> zola[Zola build]
   zola --> pages[GitHub Pages]
@@ -150,6 +161,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Stránky služeb | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Výkladní skříň | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Technologie | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->

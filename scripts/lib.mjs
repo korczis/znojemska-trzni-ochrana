@@ -136,6 +136,16 @@ export function openapi(cenik, baseUrl) {
           responses: { 200: json('Výkladní skříň', 'Vitrina') },
         },
       },
+      '/api/v1/technologie.json': {
+        get: {
+          operationId: 'technologie',
+          summary:
+            'Majordomus, Algoglyph a Prismatic: jejich role v tomto webu (pravidla, brány, algoritmy)',
+          responses: {
+            200: { description: 'Odvozeno z .ai/, .githooks/ a data/technologie.toml' },
+          },
+        },
+      },
       '/api/v1/mcp-tools.json': {
         get: {
           operationId: 'mcpTools',

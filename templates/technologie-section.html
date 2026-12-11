@@ -1,0 +1,4 @@
+{% extends "technologie.html" %}
+{#- A section of /technologie/ (the overview, Majordomus, Algoglyph): the page layout with the
+    section's own Markdown. -#}
+{% block body %}{{ section.content | safe }}{% endblock body %}

@@ -67,6 +67,15 @@ test('helpers read what a person wrote and where a page renders', () => {
   assert.equal(pageSources(ROOT, '/#cenik').template, 'templates/index.html');
   assert.equal(pageSources(ROOT, '/api/').template, 'templates/api.html');
   assert.equal(pageSources(ROOT, '/nic/').content, '');
+  // A section is content/<path>/_index.md; its template's whole extends chain renders.
+  const section = pageSources(ROOT, '/technologie/');
+  assert.equal(section.file, 'content/technologie/_index.md');
+  assert.deepEqual(section.chain, [
+    'templates/technologie-section.html',
+    'templates/technologie.html',
+    'templates/base.html',
+  ]);
+  assert.match(section.source, /data-explains="technologie"/);
 });
 
 test('lineOf: the first line holding the text, from a line on; 0 when none', () => {
@@ -92,10 +101,15 @@ test('every cell links to its evidence, read from the files it judged', () => {
     assert.equal(c.enforced.href, at('scripts/verify.sh', `yarn -s ${f.gate}`));
     assert.equal(c.visible.href, `${site}${f.page}`);
     assert.match(c.deployed.href, new RegExp(`/blob/main/tests/e2e/.+\\.spec\\.mjs$`));
-    const template = pageSources(ROOT, f.page).template;
     const slug = f.page.split('#')[0].replace(/^\/|\/$/g, '');
-    const rendered = file(template).replaceAll('{{ page.slug }}', slug);
-    assert.equal(c.explained.href, at(template, `data-explains="${f.id}"`, 1, rendered));
+    // The template of the chain (the page's and every one it extends) that holds the attribute.
+    const rendered = (t) => file(t).replaceAll('{{ page.slug }}', slug);
+    const holder = (attr) => {
+      const template = pageSources(ROOT, f.page).chain.find((t) => rendered(t).includes(attr));
+      return [template, rendered(template)];
+    };
+    const [template, text] = holder(`data-explains="${f.id}"`);
+    assert.equal(c.explained.href, at(template, `data-explains="${f.id}"`, 1, text));
     const record = lineOf(file('data/features.toml'), `id = "${f.id}"`);
     for (const col of ['interactive', 'api', 'mcp']) {
       if (f[`${col}_reason`]) {
@@ -103,7 +117,8 @@ test('every cell links to its evidence, read from the files it judged', () => {
       }
     }
     if (!f.interactive_reason) {
-      assert.equal(c.interactive.href, at(template, `data-interactive="${f.id}"`, 1, rendered));
+      const [where, text] = holder(`data-interactive="${f.id}"`);
+      assert.equal(c.interactive.href, at(where, `data-interactive="${f.id}"`, 1, text));
     }
     if (!f.api_reason) assert.equal(c.api.href, `${site}${f.api}`);
     if (!f.mcp_reason) assert.equal(c.mcp.href, at('mcp/tools.mjs', `name: '${f.mcp}'`));
