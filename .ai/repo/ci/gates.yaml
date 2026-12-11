@@ -1,0 +1,24 @@
+# The CI model of this repository, read by majordomus (doctor, check, finish). The executor is
+# .github/workflows/pages.yml: CI (job ci) runs the whole gate on the very build that deploys,
+# Deploy publishes it, Verify production runs the e2e suite against it.
+version: 1
+gates:
+  - id: verify
+    job: ci
+    always: true
+    runs: yarn verify
+    summary: lint, build, derived files current, existence matrix without gaps, unit and e2e tests, and every judged line covered
+  # fleet.done-means-deployed-and-verified: work is done only on the trunk, served by production
+  # and verified there. No edit to a file changes a deployment, so no path class selects this
+  # gate; `majordomus finish --outcome completed` runs it live (majordomus.publication-currency,
+  # turned on by publication_current in .ai/repo/policy.yaml) and refuses unless it exits 0.
+  - id: deployed
+    job: verify
+    at-finish: true
+    network: true
+    runs: node scripts/deployed.mjs
+    summary: HEAD is on origin/main, production's revision.txt names a build that contains it, and CI, Deploy and Verify production passed on that build (0 done, 10 not yet, 12 cannot tell)
+classes:
+  - id: everything
+    paths: ['**']
+    gates: full

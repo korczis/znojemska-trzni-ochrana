@@ -1,7 +1,12 @@
 #!/bin/sh
-# The local Zola is the pinned one (the tested build is the deployed build), the code is
-# formatted, and the derived README is current.
+# The Majordomus layer is healthy, the local Zola is the pinned one (the tested build is the
+# deployed build), the code is formatted, and the derived README is current.
 set -eu
+if ! command -v majordomus >/dev/null 2>&1; then
+  echo "pre-commit: majordomus is required (https://majordomus.dev)" >&2
+  exit 1
+fi
+MAJORDOMUS_DOCTOR_CONTEXT=commit majordomus doctor || exit $?
 pin="$(tr -d '[:space:]' < .zola-version)"
 have="$(zola --version 2>/dev/null | awk '{print $2}')"
 if [ "$pin" != "$have" ]; then

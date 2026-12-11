@@ -3,24 +3,14 @@
 Znojemská tržní ochrana: a fictional Advent price list (bordel / klid, 50:50) as a Zola site on
 GitHub Pages, with a static JSON API, a stdio MCP server and an existence matrix. Public repo.
 
-- **One source of truth:** `data/services.toml` (price list) and `data/features.toml` (feature
-  registry). Everything else is derived: `scripts/prebuild.mjs` writes `static/api/` and
-  `static/revision.txt`, `scripts/readme.mjs` the README regions and `docs/pretahovana.svg`.
-  Never hand-edit text between `<!-- generated:begin x -->` markers; run `just readme`.
-- **One pricing logic:** `static/js/quote.mjs`, used by the page, the MCP server and the build.
-- **UI:** Tailwind 4 + Flowbite (markup adapted from the owner's Flowbite Pro templates; no Pro
-  source files in this public repo). Zola 0.23 renders Tera 2: components, not macros
-  (`templates/components.html`), `x[0]` indexing, no `filter`/`trim_*_matches`.
-- **Charts:** ECharts through `static/js/viz.mjs` only (`ecInit` is the one `echarts.init`).
-- **Gate:** `just verify` (= `scripts/verify.sh`, the same in CI). It fails on unformatted code,
-  a stale README, a matrix gap, a failing unit or e2e test, or any line of `static/js`,
-  `scripts`, `mcp` that no test ran (`scripts/coverage.mjs`). Every new line ships its test; UI
-  is tested by Playwright in a real Chromium. Tag a test with `@feature <id>`.
-- **Done** means: on `main`, deployed, and the **Verify production** job green for that commit
-  (`just deployed` compares production's `/revision.txt` with `origin/main`).
-- **Adding a feature:** add it to `data/features.toml`, then make every column of the matrix
-  true (tests, README, gate, page, `data-explains`, `data-interactive`, API path, MCP tool) or
-  give the column a written `*_reason`.
+The project's rules live in `.ai/repo/rules/project/`, not here (with the vendored baseline
+and fleet pack under `.ai/repo/rules/vendor/`; `majordomus rules list` shows the effective set):
+
+- `project.derived-from-data`: `data/` is the one source; derived files are regenerated.
+- `project.one-pricing-logic`: all pricing goes through `static/js/quote.mjs`.
+- `project.ui-stack`: Tailwind 4 + Flowbite without Pro sources, Tera 2, ECharts via `viz.mjs`.
+- `project.verify-gate`: `just verify` is the gate; every changed line ships its test.
+- `project.feature-registry`: a feature enters `data/features.toml` with every column proven.
 
 ## Commands
 
@@ -39,3 +29,47 @@ GitHub Pages, with a static JSON API, a stdio MCP server and an existence matrix
 - `yarn coverage` only judges what `verify.sh` collected (`NODE_V8_COVERAGE`, `COVERAGE_DIR`);
   run the whole gate to check coverage. An exemption goes in `data/coverage-exemptions.toml`
   (none exist yet) with a written reason.
+
+<!-- majordomus:begin 4fe564d9100b 294efe4fb028e737 -->
+# AGENTS.md
+
+This file is a bootstrap, not the rulebook. Read `README.md` for what this
+repository is. The provider-neutral AI context and governance layer lives under
+[`.ai/`](.ai/), and everything normative is there.
+
+Before substantive planning, implementation, review or repository mutation:
+
+1. read [`.ai/README.md`](.ai/README.md) and follow its discovery protocol,
+2. load the effective rules under `.ai/repo/rules/` and resolve their dependencies,
+3. load only the skills, workflows and knowledge the task is about,
+4. never load `.ai/local/` implicitly; it is this checkout's own state and not context.
+
+This repository is supervised by Majordomus. Run `majordomus context` before working,
+take the task lifecycle from `.ai/repo/workflows/task-lifecycle.md`, and expect `check`
+and `finish` to refuse work outside the task's scope. The default profile is
+`implementation`; the checkpoint interval it sets is `15m`.
+
+Before working under a path, run `majordomus context resolve <path>` (or read the
+`README.md` chain from `.ai/` down to that directory): each document adds to its
+ancestors and the nearest one does not replace them. A provider's own nested-file
+loading is an optimisation; the Majordomus resolution is what applies.
+
+A capability you add or change has use cases: run `majordomus usecase impact` and the
+scenarios it names, and close a coverage gap (`majordomus usecase coverage`) with a use
+case that executes, per `.ai/repo/workflows/use-cases.md`; `finish` refuses a required
+gap.
+
+Linked git worktrees of this repository live at `<repository>-wt/<branch>` — the primary
+checkout's sibling named with `-wt`, then the branch name with its hierarchy kept — derived
+from git and never chosen or registered; the primary checkout hosts the trunk. Before
+implementing, run `majordomus worktree` to see which branch and worktree you are in and
+whether that is where the branch belongs; start new work with `majordomus worktree create
+<branch>` and continue in the path it prints; bring a misplaced worktree home with
+`majordomus worktree migrate` rather than continuing where you are. `majordomus worktree
+guard` refuses a feature branch committed elsewhere wherever the pre-commit hook asks it;
+the policy's `enforcement` says whether it does, and `majordomus doctor` proves the wiring.
+
+A `.majordomus/` directory, if one exists, is an optional installation of the tool and not
+repository context. Do not duplicate shared rules into this file: it is generated, and a
+rule that exists here and nowhere else is a bug.
+<!-- majordomus:end -->

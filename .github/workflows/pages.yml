@@ -91,7 +91,7 @@ jobs:
       - name: Production serves this commit
         run: |
           for attempt in $(seq 1 40); do
-            if curl -fsS "${BASE_URL}revision.txt?nocache=${GITHUB_SHA}" | grep -qx "$GITHUB_SHA"; then
+            if curl -fsS "${BASE_URL}revision.txt?nocache=${GITHUB_SHA}-${attempt}-$(date +%s)" | grep -qx "$GITHUB_SHA"; then
               echo "production serves $GITHUB_SHA (attempt $attempt)"; exit 0
             fi
             sleep 15

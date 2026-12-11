@@ -1,0 +1,8 @@
+#!/bin/sh
+# A push must satisfy the active Majordomus task's finish contract (scope, verification, notes).
+set -eu
+if ! command -v majordomus >/dev/null 2>&1; then
+  echo "pre-push: majordomus is required (https://majordomus.dev)" >&2
+  exit 1
+fi
+majordomus finish --check </dev/null || exit $?

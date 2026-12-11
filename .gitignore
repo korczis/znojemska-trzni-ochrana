@@ -9,3 +9,5 @@ static/js/vendor/
 static/api/
 static/revision.txt
 .DS_Store
+.ai/local/
+.ai/repo/**/.tmp.*

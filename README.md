@@ -126,3 +126,8 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 ## Licence
 
 MIT. UI je postavené na Tailwindu a Flowbite.
+
+## AI agenti
+
+Repozitář je pod dohledem [Majordomu](https://majordomus.dev). Agent začíná v
+[AGENTS.md](AGENTS.md), pravidla a policy jsou v [`.ai/`](.ai/).

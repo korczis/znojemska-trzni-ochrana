@@ -32,13 +32,7 @@ format:
 mcp:
     node mcp/server.mjs
 
-# Does production serve origin/main? Exit 1 when it is behind.
+# Done? HEAD on origin/main, served by production, CI, Deploy and Verify production passed there.
+# Exit 0 done, 10 not yet, 12 cannot tell (the at-finish gate of .ai/repo/ci/gates.yaml).
 deployed:
-    #!/bin/sh
-    set -eu
-    git fetch -q origin main
-    want="$(git rev-parse origin/main)"
-    have="$(curl -fsS "https://korczis.github.io/znojemska-trzni-ochrana/revision.txt?nocache=$want" | tr -d '[:space:]')"
-    echo "origin/main $want"
-    echo "production  $have"
-    test "$want" = "$have"
+    node scripts/deployed.mjs
