@@ -7,6 +7,7 @@ export const INK = '#111111';
 export const PAPER = '#f4efe4';
 export const ACCENT = { bordel: '#c8102e', klid: '#1d4ed8', both: '#c8102e' };
 const KLID = ACCENT.klid;
+const GLOW = '#ffd23f';
 
 // Each motif draws into a 200x200 box with the palette { ink, paper, accent }.
 export const MOTIFS = {
@@ -154,6 +155,35 @@ export const MOTIFS = {
         })
         .join(''),
   },
+  fanfara: {
+    label: 'fanfára',
+    draw: (p) =>
+      `<path fill="${p.ink}" d="M24 92h70l60-40v96l-60-40H24z"/>` +
+      `<rect fill="${p.ink}" x="10" y="88" width="20" height="24" rx="4"/>` +
+      `<path fill="${p.accent}" d="M44 118h22l-6 30H50z"/>` +
+      `<path fill="${p.paper}" d="M60 96h10v8H60zM76 96h10v8H76z"/>` +
+      `<path fill="none" stroke="${p.ink}" stroke-width="6" stroke-linecap="round" ` +
+      `d="M166 64l22-18M170 100h26M166 136l22 18"/>`,
+  },
+  zare: {
+    label: 'řetěz světel v plné záři',
+    draw: (p) =>
+      `<path fill="none" stroke="${p.ink}" stroke-width="4" d="M24 62Q100 132 176 62"/>` +
+      [0, 1, 2, 3, 4, 5, 6]
+        .map((i) => {
+          const t = i / 6;
+          const x = 24 + 152 * t;
+          const y = 50 + 140 * t * (1 - t) + 12;
+          const fill = i % 3 === 1 ? p.accent : GLOW;
+          return (
+            `<circle fill="${GLOW}" opacity="0.35" cx="${x}" cy="${y}" r="20"/>` +
+            `<circle fill="${fill}" stroke="${p.ink}" stroke-width="3" cx="${x}" cy="${y}" r="10"/>`
+          );
+        })
+        .join('') +
+      `<path fill="none" stroke="${GLOW}" stroke-width="4" stroke-linecap="round" ` +
+      `d="M100 150v22M72 146l-8 18M128 146l8 18"/>`,
+  },
   mesic: {
     label: 'měsíc nad trhem',
     draw: (p) =>
@@ -244,7 +274,9 @@ export function illustration(item, alt) {
 // Words into lines of at most `max` characters (a word longer than that stands alone).
 export function wrap(text, max) {
   const lines = [];
-  for (const word of text.split(' ')) {
+  // Czech typography: a one-letter word (s, v, k, a ...) never ends a line.
+  const words = text.replace(/(^| )(\S) /g, '$1$2\u00a0').split(' ');
+  for (const word of words) {
     const last = lines.at(-1);
     if (last !== undefined && `${last} ${word}`.length <= max)
       lines[lines.length - 1] = `${last} ${word}`;

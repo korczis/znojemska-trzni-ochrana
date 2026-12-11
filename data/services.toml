@@ -85,17 +85,17 @@ unit = "výstup"
 description = "Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák."
 
 [[service]]
-id = "zapal-stanek"
-motifs = ["mesic", "stanek", "retez"]
-name = "Zapal stánek"
+id = "rozsviceni-s-pompou"
+motifs = ["fanfara", "zare"]
+name = "Rozsvícení s pompou"
 side = "bordel"
 kind = "noc"
 price = 999
 unit = "stánek"
-description = "Noční prémiová služba. Pod rouškou noci rozsvítíme vánoční řetěz. Stánek zůstává."
-tagline = ["Pod rouškou noci.", "Rozsvítíme řetěz.", "Stánek zůstává."]
-subtitle = "noční prémiová služba Znojemské tržní ochrany"
-page = "zapal-stanek"
+description = "Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Celé náměstí tleská."
+tagline = ["Fanfáry.", "Odpočítávání.", "Stánek v plné záři."]
+subtitle = "noční prémie Znojemské tržní ochrany"
+page = "rozsviceni-s-pompou"
 
 # Klid
 

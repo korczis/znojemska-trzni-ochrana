@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // The existence matrix: every feature of data/features.toml against every surface it owes,
-// each cell with its evidence or a written reason. A cell with neither is a gap.
+// each cell with its evidence or a written reason. A cell with neither is a gap. Every cell
+// carries `href`, derived from the files it read: the evidence (a GitHub line or a page of the
+// site, as a path under its root), or for a gap and a reason the feature's own record.
 // usage: node scripts/matrix.mjs [--check] [--root <dir>]
 //   prints the matrix; --check exits 1 when any cell is a gap (gate `matrix`).
 import { existsSync, readFileSync } from 'node:fs';
@@ -27,12 +29,30 @@ const ok = (evidence) => ({ ok: true, evidence });
 const gap = (problem) => ({ ok: false, problem });
 const na = (reason) => ({ ok: true, na: true, evidence: reason });
 
+// The 1-based line of the first line holding `needle` at or after line `from`, or 0.
+export function lineOf(text, needle, from = 1) {
+  const i = text.split('\n').findIndex((line, n) => n + 1 >= from && line.includes(needle));
+  return i + 1;
+}
+
+// Where evidence lives: a file on GitHub (at a line when there is one), a path of the site.
+export function linker(root) {
+  const { repo, site_root: site } = readToml(root, 'zola.toml').extra;
+  const at = (file, line) => `${repo}/blob/main/${file}${line ? `#L${line}` : ''}`;
+  const blob = (file, needle, from) =>
+    at(file, needle ? lineOf(read(root, file), needle, from) : 0);
+  return { at, blob, site: (path) => `${site}${path}` };
+}
+
 // One mark per cell: evidence, not applicable (with a reason), or a gap.
 export const mark = (cell) => (cell.ok ? (cell.na ? '·' : '✓') : '✗');
 
-// The README outside its generated regions: what a person wrote.
+// The README outside its generated regions: what a person wrote. A region becomes as many empty
+// lines as it had, so a line found here is the same line in the file.
 export function handWritten(markdown) {
-  return markdown.replace(/<!-- generated:begin (\S+) -->[\s\S]*?<!-- generated:end \1 -->/g, '');
+  return markdown.replace(/<!-- generated:begin (\S+) -->[\s\S]*?<!-- generated:end \1 -->/g, (m) =>
+    m.replace(/[^\n]/g, ''),
+  );
 }
 
 // The content file of a page path and the template it renders with.
@@ -55,12 +75,28 @@ export function computeMatrix(root) {
   const verify = read(root, 'scripts/verify.sh');
   const paths = openapi(loadCenik(root), 'https://example.invalid/').paths;
   const tools = new Set(TOOLS.map((t) => t.name));
+  const link = linker(root);
   const rows = features.map((f) => {
     const page = pageSources(root, f.page);
     const anchor = f.page.split('#')[1];
     const tagged = f.tests.filter((t) => read(root, t).includes(`@feature ${f.id}`));
     const e2e = tagged.filter((t) => t.startsWith('tests/e2e/'));
     const has = (attr) => page.source.includes(`${attr}="${f.id}"`);
+    // The line of the attribute in the file that carries it: the template, else the content.
+    const marked = (attr) => {
+      const needle = `${attr}="${f.id}"`;
+      const slug = f.page.split('#')[0].replace(/^\/|\/$/g, '');
+      const template = read(root, page.template).replaceAll('{{ page.slug }}', slug);
+      const line = lineOf(template, needle);
+      return line ? `${link.blob(page.template)}#L${line}` : link.blob(page.file, needle);
+    };
+    const record = link.blob('data/features.toml', `id = "${f.id}"`);
+    const reason = (column) =>
+      link.blob(
+        'data/features.toml',
+        `${column}_reason`,
+        lineOf(read(root, 'data/features.toml'), `id = "${f.id}"`),
+      );
     const cells = {
       tests:
         tagged.length === f.tests.length
@@ -97,6 +133,21 @@ export function computeMatrix(root) {
           ? ok(`tool ${f.mcp}`)
           : gap(`${f.mcp} is not an MCP tool`),
     };
+    const hrefs = {
+      tests: link.blob(tagged[0] ?? 'data/features.toml'),
+      docs: link.at(
+        'README.md',
+        lineOf(readme, readme.includes(`**${f.name}**`) ? `**${f.name}**` : f.name),
+      ),
+      enforced: link.blob('scripts/verify.sh', `yarn -s ${f.gate}`),
+      visible: link.site(f.page),
+      deployed: link.blob(e2e[0] ?? 'data/features.toml'),
+      explained: marked('data-explains'),
+      interactive: f.interactive_reason ? reason('interactive') : marked('data-interactive'),
+      api: f.api_reason ? reason('api') : link.site(f.api),
+      mcp: f.mcp_reason ? reason('mcp') : link.blob('mcp/tools.mjs', `name: '${f.mcp}'`),
+    };
+    for (const c of COLUMNS) cells[c].href = cells[c].ok ? hrefs[c] : record;
     return { id: f.id, name: f.name, page: f.page, cells };
   });
   const gaps = rows.flatMap((r) =>

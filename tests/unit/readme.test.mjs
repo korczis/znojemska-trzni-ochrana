@@ -14,7 +14,10 @@ test('the README and its figure are derived, and a stale one is refused', () => 
   );
   const svg = readFileSync(join(root, 'docs/pretahovana.svg'), 'utf8');
   assert.match(svg, /<svg/);
-  assert.ok(svg.includes('Zapal stánek') && svg.includes('Pauza na svařák'), 'labels rendered');
+  assert.ok(
+    svg.includes('Rozsvícení s pompou') && svg.includes('Pauza na svařák'),
+    'labels rendered',
+  );
   assert.doesNotMatch(svg, /\d\.\d{2,}/, 'one decimal at most');
 
   const readme = join(root, 'README.md');

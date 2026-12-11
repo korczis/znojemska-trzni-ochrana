@@ -20,9 +20,9 @@ test('the price list is 50:50 and derived in order', () => {
       `${side} advent by price`,
     );
   }
-  assert.equal(c.premium.id, 'zapal-stanek');
+  assert.equal(c.premium.id, 'rozsviceni-s-pompou');
   assert.equal(c.premium.price, 999);
-  assert.equal(c.byPage['zapal-stanek'].id, 'zapal-stanek');
+  assert.equal(c.byPage['rozsviceni-s-pompou'].id, 'rozsviceni-s-pompou');
   assert.equal(c.sides.bordel.at(-1).kind, 'noc', 'the night premium closes its side');
   const [dvojka] = c.bundles;
   assert.equal(dvojka.full, 500);

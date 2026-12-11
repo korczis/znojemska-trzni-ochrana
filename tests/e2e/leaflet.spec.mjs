@@ -1,4 +1,4 @@
-// @feature zapal-stanek
+// @feature rozsviceni-s-pompou
 import { test, expect, cenik } from './fixtures.mjs';
 
 test('the leaflet prints the premium from the data', async ({ page, request }) => {
@@ -9,6 +9,18 @@ test('the leaflet prints the premium from the data', async ({ page, request }) =
   await expect(page.locator('[data-price]')).toHaveText(`${s.price} Kč / ${s.unit}`);
   await expect(page.locator('[data-tagline] p')).toHaveText(s.tagline);
   await expect(page.locator('#retez .bulb')).toHaveCount(11);
+});
+
+test('the old address /zapal-stanek/ redirects to the renamed leaflet', async ({ request }) => {
+  // Zola writes an alias page that replaces the location with the absolute production URL, so
+  // the target is read from the page: locally a navigation would leave the test server.
+  const c = await cenik(request);
+  const alias = await request.get('zapal-stanek/');
+  expect(alias.ok()).toBe(true);
+  const body = await alias.text();
+  const target = new RegExp(`window\\.location\\.replace\\(target`);
+  expect(body).toMatch(target);
+  expect(body).toContain(`/znojemska-trzni-ochrana/${c.premium.page}/"`);
 });
 
 test('the chain lights up, is remembered, and the leaflet prints', async ({ page, request }) => {

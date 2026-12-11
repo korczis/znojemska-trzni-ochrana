@@ -22,7 +22,7 @@ test('the landing shows both sides 50:50 in derived order', async ({ page, reque
   await expect(premium).toContainText(c.premium.name);
   await expect(premium).toContainText(c.premium.tagline.join(' '));
   await premium.click();
-  await expect(page).toHaveURL(/zapal-stanek\/$/);
+  await expect(page).toHaveURL(/rozsviceni-s-pompou\/$/);
 });
 
 test('the theme toggle switches and is remembered', async ({ page }) => {

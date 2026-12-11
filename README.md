@@ -19,12 +19,16 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 - **Dorovnání 50:50**: přidá služby slabší strany, až bordel tvoří 50 % ± 5 % objednávky.
 - **Přetahovaná**: graf (ECharts), bordel táhne doleva, klid doprava; metrika ceník nebo
   objednávka (`?m=objednavka`), maximalizace (`?max=1`, Escape obnoví).
-- **Zapal stánek**: noční prémie za 999 Kč s vlastním linorytovým letákem k tisku; řetěz na
-  letáku jde rozsvítit (`?svit=1`).
+- **Rozsvícení s pompou**: noční prémie za 999 Kč (fanfáry, odpočítávání, stánek v plné záři)
+  s vlastním linorytovým letákem k tisku; řetěz na letáku jde rozsvítit (`?svit=1`). Stará adresa
+  `/zapal-stanek/` přesměruje.
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages a stdio MCP server s nástroji `cenik`,
   `kalkulace`, `dorovnat` a `matice`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
-  vysvětlení, interaktivitě, API a MCP; build odmítne mezeru.
+  vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
+  důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
+  záznam funkce). Tabulka jde filtrovat podle názvu, stavu buněk a sloupce a filtr žije
+  v adrese (`/projekt/?q=matice&stav=na&sloupec=api`), zpět a vpřed ho obnoví.
 
 ## Ceník
 
@@ -39,7 +43,7 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
 | **Svařákový someliér** · Adventní speciál | 450 Kč / degustace | Slavnostně zhodnotíme vůni hřebíčku, pevnou strukturu a dlouhý dozvuk kelímku. |
 | **Mikulášská reklamace** · Adventní speciál | 500 Kč / výstup | Čert přijde reklamovat uhlí. Účtenku samozřejmě sežral. |
 | **Živý betlém bez scénáře** · Adventní speciál | 700 Kč / výstup | Tři králové se přou, kdo měl vzít myrhu. Jeden nakonec přinese bramborák. |
-| **Zapal stánek** · Noční prémie | 999 Kč / stánek | Noční prémiová služba. Pod rouškou noci rozsvítíme vánoční řetěz. Stánek zůstává. |
+| **Rozsvícení s pompou** · Noční prémie | 999 Kč / stánek | Noční prémie. Fanfáry, odpočítávání a slavnostní rozsvícení vánočního řetězu na vašem stánku. Celé náměstí tleská. |
 
 ### Klid (7×)
 
@@ -116,9 +120,9 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Objednávka | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ |
 | Dorovnání 50:50 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ |
 | Přetahovaná | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · |
-| Zapal stánek | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rozsvícení s pompou | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | JSON API a MCP | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
-| Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | · | ✓ | ✓ |
+| Matice existence | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->
