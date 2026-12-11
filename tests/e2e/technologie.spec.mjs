@@ -120,6 +120,13 @@ test('every .ai rule is a row on /pravidla/, and the filter lives in the URL', a
   await expectShown(() => true);
   for (const id of ids) await expect(page.locator(`tr[data-rule="${id}"]`)).toHaveCount(1);
   await expect(page).not.toHaveURL(/puvod=|trida=/);
+  // Who enforces a rule: its commands, yarn verify for a project rule, a titled dash for text.
+  for (const r of rules) {
+    const cell = page.locator(`tr[data-rule="${r.id}"] td`).last();
+    if (r.enforcedBy.length) await expect(cell).toHaveText(r.enforcedBy.join(', '));
+    else await expect(cell.locator('[data-no-enforcer]')).toHaveAttribute('title', /Normativní/);
+  }
+  expect(rules.filter((r) => r.origin === 'project').every((r) => r.enforcedBy.length)).toBe(true);
 
   await page.locator('[data-rules-origin="project"]').click();
   await expect(page).toHaveURL(/puvod=project/);
@@ -164,8 +171,14 @@ test('the balance stepper ends at the order balanceOrder gives', async ({ page, 
   await expect(stepper.locator('[data-step-list] [aria-current="step"]')).toHaveCount(1);
   await expect(page).toHaveURL(new RegExp(`krok=${steps}`));
 
-  // Play again from the end restarts; a second click stops it.
-  await stepper.locator('[data-step-play]').click();
+  // Play again from the end restarts at step 0 (read in the click's own task, before the
+  // first 500 ms tick can move it on); a second click stops it.
+  const restart = await stepper.evaluate((el) => {
+    el.querySelector('[data-step-play]').click();
+    return { step: el.dataset.step, krok: new URLSearchParams(window.location.search).get('krok') };
+  });
+  expect(restart.step).toBe('0');
+  expect(restart.krok ?? '0').toBe('0');
   await stepper.locator('[data-step-play]').click();
   await expect(stepper.locator('[data-step-play]')).toHaveText('Přehrát');
 

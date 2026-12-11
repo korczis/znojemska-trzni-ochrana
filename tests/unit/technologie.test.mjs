@@ -47,6 +47,15 @@ test('every active rule file under .ai/repo/rules is listed once, with its front
     assert.ok(r.href.startsWith(BLOB), r.href);
     assert.ok(read(r.href.slice(BLOB.length)).includes(`id: ${r.id}`), r.id);
   }
+  // Who enforces each rule: its header's commands, else yarn verify for a project rule, else
+  // nothing (normative text, a dash on the page).
+  for (const r of rules) {
+    const meta = ruleMeta(read(r.href.slice(BLOB.length)));
+    if (meta.enforced_by.length) assert.deepEqual(r.enforcedBy, meta.enforced_by, r.id);
+    else if (r.origin === 'project') assert.deepEqual(r.enforcedBy, ['yarn verify'], r.id);
+    else assert.deepEqual(r.enforcedBy, [], r.id);
+  }
+  assert.ok(rules.some((r) => r.origin !== 'project' && !r.enforcedBy.length));
   const origins = new Set(rules.map((r) => r.origin));
   assert.deepEqual([...origins], ['majordomus', 'fleet', 'project']);
 });
@@ -156,11 +165,17 @@ test('the balance steps are balanceOrder heard step by step, for every start', (
       }
     }
   }
-  const start = balanceStart(cenik);
-  assert.equal(balanceSteps(cenik, { [start.id]: start.qty }).steps.length - 1, start.steps);
+  // The start, found independently: by brute force over quote.mjs, every service one to five
+  // times, the one whose balanced order adds the most units (the first such on a tie).
+  let best = null;
   for (const s of cenik.services) {
-    assert.ok(balanceSteps(cenik, { [s.id]: 1 }).steps.length - 1 <= start.steps);
+    for (const qty of [1, 2, 3, 4, 5]) {
+      const final = balanceOrder(cenik, { [s.id]: qty });
+      const added = Object.values(final).reduce((a, b) => a + b, 0) - qty;
+      if (!best || added > best.steps) best = { id: s.id, qty, steps: added };
+    }
   }
+  assert.deepEqual(balanceStart(cenik), best);
 });
 
 test('insertion sort over compareServices ends at the order sortServices gives', () => {
@@ -257,6 +272,31 @@ function spawnRun(args) {
     child.on('close', (code) => done({ code, out }));
   });
 }
+
+test('checkLinks gives up on a site that never answers, the catalogue included', async (t) => {
+  const sockets = new Set();
+  const server = createServer(() => {}); // accepts, never answers
+  server.on('connection', (s) => sockets.add(s));
+  await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+  t.after(() => {
+    for (const s of sockets) s.destroy();
+    server.close();
+  });
+  const local = `http://127.0.0.1:${server.address().port}/`;
+  const tech = buildTechnologie(ROOT);
+  const silent = {
+    ...tech,
+    majordomus: { ...tech.majordomus, site: local, repo: `${local}m` },
+    algoglyph: { ...tech.algoglyph, site: local, repo: `${local}a` },
+    prismatic: { ...tech.prismatic, site: `${local}p`, repos: [] },
+  };
+  const began = Date.now();
+  const results = await checkLinks(silent, fetch, 150);
+  assert.ok(Date.now() - began < 5000, 'every request timed out quickly');
+  assert.ok(results.length > 0 && results.every((r) => !r.ok));
+  for (const r of results.filter((x) => x.url.startsWith(local))) assert.equal(r.status, 0);
+  assert.ok(results.filter((r) => r.url.includes('#/p/')).every((r) => r.status === 'missing'));
+});
 
 test('the CLI prints the data and checks the links (0 all good, 1 a broken one)', async (t) => {
   const printed = run('scripts/technologie.mjs', ['--root', ROOT]);

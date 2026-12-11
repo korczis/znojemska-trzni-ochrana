@@ -16,13 +16,16 @@ and fleet pack under `.ai/repo/rules/vendor/`; `majordomus rules list` shows the
 
 - `just setup` (yarn install, which also points `core.hooksPath` at `.githooks`, plus Chromium);
   `just dev` serves on http://127.0.0.1:1111/; `just verify` is the gate; `yarn format` fixes lint.
+- `just links` checks every outside link of /technologie/ (network; the Verify production job
+  runs it after each deploy, so `just verify` stays offline).
 - Zola must match `.zola-version`; `verify.sh` and the pre-commit hook refuse any other version.
 - `static/api/`, `static/revision.txt`, `static/css/app.css` and `public/` are build output
   (gitignored): run `yarn build` after changing `data/`, styles or templates.
 - One unit test: `node --test tests/unit/quote.test.mjs` (add `--test-name-pattern '<name>'`).
 - One e2e spec: `yarn build && yarn playwright test tests/e2e/order.spec.mjs -g '<title>'`.
-  Playwright serves the built `public/` under `/znojemska-trzni-ochrana/` on port 4317, so a
-  stale build tests stale code. Against production: `BASE_URL=<pages url> yarn test:e2e`.
+  Playwright serves the built `public/` under `/znojemska-trzni-ochrana/` on a port derived
+  from the checkout's path (`playwright.config.mjs`, `E2E_PORT` overrides), so worktrees run
+  side by side; a stale build tests stale code. Against production: `BASE_URL=<pages url> yarn test:e2e`.
 - E2e specs import `test`/`expect` from `tests/e2e/fixtures.mjs` (not `@playwright/test`):
   the fixture records browser coverage, and `cenik(request)` gives prices from the API, so
   tests never hard-code numbers.

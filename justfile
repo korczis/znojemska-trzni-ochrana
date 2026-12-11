@@ -24,6 +24,10 @@ verify:
 readme:
     yarn readme
 
+# Check every outside link of /technologie/ (needs the network; the Verify production job runs it).
+links:
+    yarn links
+
 # Format the code.
 format:
     yarn format

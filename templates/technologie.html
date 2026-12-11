@@ -186,7 +186,7 @@
             </th>
             <td class="px-4 py-3 align-top"><span class="{{ badge }} {% if r.class == 'blocking' %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300{% else %}bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300{% endif %}">{% if r.class == "blocking" %}blokující{% else %}doporučující{% endif %}</span></td>
             <td class="hidden px-4 py-3 align-top sm:table-cell">{% if r.origin == "majordomus" %}Majordomus{% elif r.origin == "fleet" %}Flotila{% else %}Projekt{% endif %}</td>
-            <td class="hidden px-4 py-3 font-mono text-xs align-top md:table-cell">{{ r.enforcedBy | join(sep=", ") }}</td>
+            <td class="hidden px-4 py-3 font-mono text-xs align-top md:table-cell">{% if r.enforcedBy | length > 0 %}{{ r.enforcedBy | join(sep=", ") }}{% else %}<span title="Normativní text: pravidlo neuvádí příkaz, který by ho vynucoval" data-no-enforcer>—<span class="sr-only"> normativní text, žádný příkaz ho nevynucuje</span></span>{% endif %}</td>
           </tr>
           {%- endfor %}
         </tbody>
@@ -291,7 +291,7 @@
   <div class="max-w-3xl p-8 mx-auto text-center {{ card }}">
     <h2 id="platform-h" class="text-xl font-bold text-gray-900 dark:text-white">Prismatic Platform</h2>
     <p class="mt-3 text-gray-600 dark:text-gray-300">{{ p.platform }}</p>
-    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Repozitář platformy je soukromý, proto na něj stránka neodkazuje.</p>
+    <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">Platforma se vyvíjí v soukromém repozitáři, proto na ni stránka neodkazuje.</p>
   </div>
 </section>
 <section class="mt-16" aria-labelledby="repos-h">

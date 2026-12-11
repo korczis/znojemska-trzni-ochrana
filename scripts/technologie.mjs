@@ -64,7 +64,13 @@ export function rulesInForce(root) {
         class: meta.class,
         statement: meta.statement,
         origin,
-        enforcedBy: meta.enforced_by,
+        // The header's commands; a project rule without them is enforced by scripts/verify.sh
+        // (each one names its check there); any other rule without them is normative text.
+        enforcedBy: meta.enforced_by.length
+          ? meta.enforced_by
+          : origin === 'project'
+            ? ['yarn verify']
+            : [],
         policyKey: meta.policy_key,
         href: `${BLOB}${file}`,
       })),
@@ -251,12 +257,14 @@ export function externalLinks(t) {
 
 // Every outside fact, checked: the URL answers (a private repository answers 404), and every
 // plate is live in Algoglyph's catalogue under the title the page shows.
-export async function checkLinks(t, fetcher = fetch) {
+// Every request, the catalogue's body included, gives up after timeoutMs: a site that never
+// answers fails the check instead of hanging the production stage.
+export async function checkLinks(t, fetcher = fetch, timeoutMs = 15_000) {
   const results = [];
   for (const url of externalLinks(t)) {
     let status = 0;
     try {
-      status = (await fetcher(url, { signal: AbortSignal.timeout(20_000) })).status;
+      status = (await fetcher(url, { signal: AbortSignal.timeout(timeoutMs) })).status;
     } catch {
       status = 0;
     }
@@ -264,7 +272,9 @@ export async function checkLinks(t, fetcher = fetch) {
   }
   let entries = [];
   try {
-    entries = (await (await fetcher(`${t.algoglyph.site}catalogue.json`)).json()).entries;
+    const signal = AbortSignal.timeout(timeoutMs);
+    entries = (await (await fetcher(`${t.algoglyph.site}catalogue.json`, { signal })).json())
+      .entries;
   } catch {
     entries = [];
   }

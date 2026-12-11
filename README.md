@@ -36,7 +36,8 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   `/sluzby/bordel/`, `/sluzby/klid/`, `/sluzby/balicky/` a podle druhu `/sluzby/druh/<druh>/`).
   Stránku generuje prebuild z ceníku (`scripts/pages.mjs`): linorytová ilustrace z knihovny
   motivů (`motifs` v `data/services.toml`, `scripts/illustrate.mjs`), sociální karta 1200x630
-  PNG vykreslená při buildu (resvg), JSON-LD Service s nabídkou v Kč, Organization
+  PNG vykreslená při buildu (resvg s přibaleným písmem DejaVu Sans z `fonts/`, bez systémových
+  písem, takže lokálně i v CI stejně), JSON-LD Service s nabídkou v Kč, Organization
   a BreadcrumbList, protějšek z druhé strany zrcadlově vedle sebe, žebříček cen (ECharts),
   kalkulačka přes `quote.mjs`, záložky, FAQ, obsah textu a objednávka `?o=<id>:<n>`.
   Rejstřík jde hledat (`/sluzby/?q=svarak`).
@@ -62,8 +63,9 @@ Recese, ne nabídka. Platba pouze imaginární kartou.
   krokem na skutečném ceníku, `?start=&ks=&krok=`) a rodina Prismatic. Seznamy (všechna pravidla
   s filtrem `?q=&puvod=&trida=`, brány, hooky, desky, veřejné repozitáře) odvozuje
   `scripts/technologie.mjs` z `.ai/`, `.githooks/` a `data/technologie.toml` do
-  `/api/v1/technologie.json`; `node scripts/technologie.mjs --check-links` ověří každý vnější
-  odkaz, že každá deska Algoglyphu je živá a každý repozitář veřejný.
+  `/api/v1/technologie.json`; `just links` (`yarn links`, tedy `node scripts/technologie.mjs
+  --check-links`, každý dotaz s limitem 15 s) ověří každý vnější odkaz, že každá deska
+  Algoglyphu je živá a každý repozitář veřejný. Běží v jobu Verify production po každém nasazení.
 
 ## Ceník
 
@@ -125,6 +127,7 @@ just verify            # build, odvozené soubory, matice, unit + e2e testy, cov
 just readme            # přegeneruje tabulky a graf v README
 just mcp               # stdio MCP server
 just deployed          # servíruje produkce origin/main?
+just links             # odpovídá každý vnější odkaz /technologie/? (síť)
 ```
 
 Gate (`scripts/verify.sh`, CI i lokálně):

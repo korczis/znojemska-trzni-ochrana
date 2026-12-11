@@ -1,7 +1,7 @@
 // @feature matice
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   COLUMNS,
@@ -165,4 +165,21 @@ test('the docs link lands on the hand-written line, never in a generated region'
   const written = readFileSync(path, 'utf8').split('\n')[line - 1];
   assert.ok(written.includes('Objednávka') && !written.startsWith('<!--'), written);
   assert.ok(line > 4, `line ${line} is past the planted region`);
+});
+
+// The matrix judges the templates; this judges what was built from them. A marker inside a
+// branch the page never takes (an {% if %} of another page) shows in the template and in no
+// page: every feature's own built page must carry its explained and interactive markers.
+// scripts/verify.sh builds the site before the unit tests run.
+test('every feature page, as built, carries its explained and interactive markers', () => {
+  const site = join(ROOT, 'public');
+  assert.ok(existsSync(site), 'public/ is missing: build the site first (yarn build)');
+  for (const f of readToml(ROOT, 'data/features.toml').feature) {
+    const path = f.page.split('#')[0];
+    const html = readFileSync(join(site, path, 'index.html'), 'utf8');
+    assert.ok(html.includes(`data-explains="${f.id}"`), `${f.id}: explained on ${path}`);
+    if (!f.interactive_reason) {
+      assert.ok(html.includes(`data-interactive="${f.id}"`), `${f.id}: interactive on ${path}`);
+    }
+  }
 });
