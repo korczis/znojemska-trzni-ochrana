@@ -33,7 +33,7 @@ and fleet pack under `.ai/repo/rules/vendor/`; `majordomus rules list` shows the
   run the whole gate to check coverage. An exemption goes in `data/coverage-exemptions.toml`
   (none exist yet) with a written reason.
 
-<!-- majordomus:begin 4fe564d9100b 294efe4fb028e737 -->
+<!-- majordomus:begin 10376570e068 294efe4fb028e737 -->
 # AGENTS.md
 
 This file is a bootstrap, not the rulebook. Read `README.md` for what this

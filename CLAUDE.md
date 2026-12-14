@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Read [AGENTS.md](AGENTS.md): it is the whole contract for every worker, Claude included.
 
-<!-- majordomus:begin 4fe564d9100b f2d9a1017395dba3 -->
+<!-- majordomus:begin 10376570e068 f2d9a1017395dba3 -->
 # CLAUDE.md
 
 Claude Code bootstrap. The repository's provider-neutral AI context lives under
