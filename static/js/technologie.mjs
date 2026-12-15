@@ -83,7 +83,7 @@ function balanceModel(root, cenik, params) {
       return `${side(s.light)} byl lehčí o ${formatKc(s.gap)}. ${rule}: ${pick}. ${verdict(s.quote)}`;
     },
     item: (s) =>
-      `${s.step}. +1 ${esc(s.pick.name)} <span class="text-gray-500 dark:text-gray-400">` +
+      `${s.step}. +1 ${esc(s.pick.name)} <span class="text-body">` +
       `(${side(s.pick.side)}) → bordel ${pct(s.quote)} %</span>`,
     list: (steps) => steps.slice(1),
     current: (s, k) => s.step === k,
@@ -142,7 +142,7 @@ function sortModel(cenik) {
     item: (id) => {
       const s = byId.get(id);
       const kind = cenik.labels.kinds[s.kind];
-      return `${esc(s.name)} <span class="text-gray-500 dark:text-gray-400">· ${kind} · ${formatKc(s.price)}</span>`;
+      return `${esc(s.name)} <span class="text-body">· ${kind} · ${formatKc(s.price)}</span>`;
     },
     list: (steps, k) => {
       shown = steps[k];
@@ -195,9 +195,7 @@ function initStepper(root) {
   };
   const row = (item) => {
     const on = model.current(item, k);
-    const tone = on
-      ? 'border-primary-600 bg-primary-50 dark:bg-gray-700'
-      : 'border-gray-200 dark:border-gray-700';
+    const tone = on ? 'border-primary-600 bg-primary-50 dark:bg-gray-700' : 'border-default-medium';
     const current = on ? ' aria-current="step"' : '';
     return `<li class="px-3 py-2 border rounded-lg ${tone}"${current}>${model.item(item)}</li>`;
   };

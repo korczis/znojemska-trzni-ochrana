@@ -1,6 +1,6 @@
 +++
 title = "Prismatic: rodina projektů, ze které web čerpá"
-description = "Jakou roli hraje Prismatic ve webu Znojemské tržní ochrany: Majordomus vzešel z rodiny Prismatic, pravidla flotily platí pro všechny její weby. Veřejné repozitáře a odkazy."
+description = "Jakou roli hraje Prismatic ve webu Znojemské tržní ochrany: Majordomus vzešel z rodiny Prismatic, pravidla flotily platí pro všechny její weby. Veřejné repozitáře."
 template = "technologie.html"
 
 [extra]

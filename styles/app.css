@@ -1,4 +1,7 @@
 @import 'tailwindcss' source(none);
+/* Flowbite 4's semantic design tokens (bg-neutral-primary*, text-heading, text-body, border-default*,
+   rounded-base, bg-brand*, text-fg-brand), each with its dark value under .dark. */
+@import 'flowbite/src/themes/default';
 
 @source '../templates';
 @source '../content';
@@ -11,7 +14,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Flowbite Pro theme: primary is the Pro default blue (it also means klid), red means bordel,
-   gray is the only neutral, the system stack (no font CDN). */
+   the neutrals are Flowbite's tokens over the Tailwind v3 grays (their contrast on the light and
+   dark surfaces is measured, WCAG AA), the system stack (no font CDN). */
 @theme {
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
@@ -23,17 +27,85 @@
   --color-primary-700: #1d4ed8;
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Brand text and links on the dark surfaces keep WCAG AA (blue-400 on gray-800). */
+.dark {
+  --color-fg-brand: var(--color-primary-400);
+  --color-fg-brand-strong: var(--color-primary-300);
+}
+
+@layer base {
+  /* Mobile first: a 16 px base that a phone never scales down. */
+  html {
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Below md the small step of the type scale is the 16 px base, and every control that is not a
+     link inside running text is a 44 x 44 px tap target (WCAG 2.5.5). From md up the scale and
+     the controls are the desktop ones. */
+  @media (width < 48rem) {
+    :root {
+      --text-sm: 1rem;
+      --text-sm--line-height: 1.5;
+    }
+    :where(button, [role='button'], summary, select, input:not([type='hidden'])),
+    :where(a[href]):not(:where(p, dd, td, th, blockquote, figcaption, .prose) a) {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+    /* A link of inline content becomes a box that can be 44 px high; a link that holds blocks
+       (a card) keeps its own layout. */
+    :where(a[href]):not(:where(p, dd, td, th, blockquote, figcaption, .prose) a):not(
+        :has(> :is(div, p, ul, ol, dl, table, figure, picture, img, section, article, header,
+            footer, h1, h2, h3, h4, h5, h6, .block, .flex, .grid))
+      ) {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+}
+
+/* A hidden Flowbite tooltip takes no box: Popper clamps it to the viewport's edge, and with
+   wider fonts (Linux) its fractional width widened the page by a pixel. show() removes
+   `invisible` before Popper measures it. */
+[role='tooltip'].invisible {
+  display: none;
+}
+
+/* Alpine: an element it has not set up yet stays hidden, so nothing flashes. */
+[x-cloak] {
+  display: none !important;
 }
 
 @layer components {
   .side-dot-bordel { @apply bg-red-600 dark:bg-red-500; }
   .side-dot-klid { @apply bg-primary-600 dark:bg-primary-500; }
   .qty-btn {
-    @apply inline-flex items-center justify-center w-7 h-7 text-sm font-medium text-gray-900 bg-white
-      border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-primary-300
-      dark:bg-gray-800 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700
-      dark:focus:ring-primary-800;
+    @apply inline-flex items-center justify-center w-7 h-7 text-sm font-medium text-heading
+      bg-neutral-primary-medium border border-default-strong rounded-base hover:bg-neutral-tertiary-medium
+      focus:ring-4 focus:ring-brand-medium max-md:w-11 max-md:h-11;
   }
   .frame-max {
     @apply fixed inset-0 z-50 m-0 overflow-auto rounded-none p-4 sm:p-6;
@@ -41,10 +113,10 @@
   .frame-max [data-chart-box] { height: calc(100vh - 9rem); }
   [data-verdict='rovnovaha'] { @apply text-green-700 dark:text-green-400; }
   [data-verdict='bordel'] { @apply text-red-700 dark:text-red-400; }
-  [data-verdict='klid'] { @apply text-primary-700 dark:text-primary-400; }
+  [data-verdict='klid'] { @apply text-fg-brand; }
   /* The side switcher (?strana=): the chosen side stands out, the other steps back (on a
      phone it steps out of the way entirely). */
-  [data-side].strana-on { @apply ring-2 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-900; }
+  [data-side].strana-on { @apply ring-2 ring-offset-2 ring-offset-neutral-secondary-soft; }
   [data-side='bordel'].strana-on { @apply ring-red-500; }
   [data-side='klid'].strana-on { @apply ring-primary-500; }
   /* The side not chosen recedes without losing text contrast (WCAG AA): grey, not faded. */

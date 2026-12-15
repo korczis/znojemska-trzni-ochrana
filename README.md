@@ -51,7 +51,7 @@ poptávka, žádná platba na webu.
   Rejstřík jde hledat (`/sluzby/?q=svarak`).
 - **JSON API a MCP**: statické JSON s OpenAPI na Pages (včetně `/api/v1/sluzby/<id>.json`)
   a stdio MCP server s nástroji `cenik`, `kalkulace`, `dorovnat`, `matice`, `sluzba`,
-  `vitrina` a `technologie`.
+  `vitrina`, `stranky` a `technologie`.
 - **Matice existence**: každá funkce proti testům, dokumentaci, gate, stránce, produkci,
   vysvětlení, interaktivitě, API a MCP; build odmítne mezeru. Každá buňka je odkaz na svůj
   důkaz (test, řádek README, gate, stránka, endpoint, nástroj MCP; mezera a důvod vedou na
@@ -64,6 +64,18 @@ poptávka, žádná platba na webu.
   a stránkami, UX toky s předvyplněným stavem v adrese, design tokeny bordel a klid v zrcadle
   (světlý i tmavý) a každá knihovna z `package.json` plus Zola a node:test s funkcemi, které
   kód opravdu používá. Strojově `/api/v1/vitrina.json` a MCP nástroj `vitrina`.
+- **Standard webu: SEO, mobil a přístupnost** (sekce
+  [Standard](https://korczis.github.io/znojemska-trzni-ochrana/vitrina/#standard) výkladní skříně):
+  jedna vrstva cest (`scripts/routes.mjs`, `/api/v1/routes.json`, MCP nástroj `stranky`) dává
+  každé stránce titulek 10 až 65 znaků, popis 50 až 170, kanonickou adresu, OpenGraph a Twitter,
+  JSON-LD s BreadcrumbList a viditelnou drobečkovou navigaci; z ní je i `/llms.txt`, vedle
+  `sitemap.xml` a `robots.txt` od Zoly. Vzhled stojí na sémantických tokenech Flowbite 4
+  (`text-heading`, `text-body`, `bg-neutral-*`, `border-default*`, `bg-brand`), Alpine.js
+  z `node_modules` drží stav přepínače motivu (`$store.theme`) a inspektoru cest (`?stranka=`).
+  Mobile first: pod šířkou 768 px je malý stupeň písma 16 px a každý ovládací prvek mimo
+  běžný text má 44 × 44 px. `tests/e2e/standard.spec.mjs` projde každou stránku, na kterou web
+  odkazuje, a hlídá hlavičku, jeden h1, kotvy, žádné posouvání do strany, cíle 44 px a písmo
+  16 px na 390 px a axe WCAG 2.2 AA ve světlém i tmavém režimu na 390 i 1280 px.
 - **Technologie**: sekce `/technologie/` s podstránkami o tom, co pro web dělají
   [Majordomus](https://majordomus.dev/) (pravidla `.ai/`, dokončovací kontrakt, brána
   `scripts/deployed.mjs`, hooky, worktree a mesh, projekce `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`),
@@ -173,6 +185,7 @@ claude mcp add znojemska-trzni-ochrana -- node "$PWD/mcp/server.mjs"
 | Stránky služeb | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Výkladní skříň | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Technologie | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Standard webu: SEO, mobil a přístupnost | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ✓ důkaz · · nevztahuje se (s důvodem) · ✗ mezera. Mezer: 0.
 <!-- generated:end matrix -->

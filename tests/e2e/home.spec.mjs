@@ -86,7 +86,7 @@ test.describe('desktop 1440', () => {
       await expect(row.locator('[data-price-link]')).toHaveAttribute('href', href);
       await expect(row.locator('[data-kind-link]')).toHaveAttribute(
         'href',
-        new RegExp(`/sluzby/#${s.kind}$`),
+        new RegExp(`/sluzby/druh/${s.kind}/$`),
       );
     }
     for (const side of ['bordel', 'klid']) {

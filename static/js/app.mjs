@@ -31,10 +31,10 @@ function lineRow(line) {
   const name = esc(line.name);
   const dot = `inline-block w-2 h-2 mr-1 rounded-full side-dot-${line.side}`;
   const unit = `${formatKc(line.price)} / ${esc(line.unit)}`;
-  return `<tr class="border-b border-gray-200 dark:border-gray-700" data-line="${id}">
-    <th scope="row" class="py-2 pr-2 font-medium text-gray-900 dark:text-white">
+  return `<tr class="border-b border-default-medium" data-line="${id}">
+    <th scope="row" class="py-2 pr-2 font-medium text-heading">
       <span class="${dot}"></span>${name}
-      <span class="block text-xs font-normal text-gray-500 dark:text-gray-400">${unit}</span>
+      <span class="block text-xs font-normal text-body">${unit}</span>
     </th>
     <td class="py-2 whitespace-nowrap">
       <button type="button" data-dec="${id}" aria-label="Ubrat ${name}" class="qty-btn">−</button>

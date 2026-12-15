@@ -318,7 +318,14 @@ export function themeTokens(root, ctx) {
   const css = read(root, 'styles/app.css');
   const theme = /@theme \{([\s\S]*?)\n\}/.exec(css)[1];
   const own = vars(theme);
-  const base = vars(read(root, 'node_modules/tailwindcss/theme.css'));
+  // Tailwind's theme, then Flowbite 4's (styles/app.css imports it), then the site's own.
+  const flowbite = /@theme \{([\s\S]*?)\n\}/.exec(
+    read(root, 'node_modules/flowbite/src/themes/default.css'),
+  );
+  const base = {
+    ...vars(read(root, 'node_modules/tailwindcss/theme.css')),
+    ...vars(flowbite?.[1] ?? ''),
+  };
   const lines = css.split('\n');
   const where = (name, docs) => {
     const i = own[name] ? lines.findIndex((l) => l.includes(`--${name}:`)) : -1;
@@ -371,9 +378,11 @@ export function themeTokens(root, ctx) {
       source: ctx.link.at(u.file, u.line),
     };
   });
-  const radiusUsed = used(/\brounded-(xs|sm|md|lg|xl|2xl|3xl)\b/g);
+  const radiusUsed = used(/\brounded-(xs|sm|md|base|lg|xl|2xl|3xl)\b/g);
+  // Tailwind gives radii in rem, Flowbite in px: compare them in px.
+  const px = (v) => parseFloat(v) * (v.endsWith('rem') ? 16 : 1);
   const radius = [...radiusUsed.keys()]
-    .sort((a, b) => parseFloat(base[`radius-${a}`]) - parseFloat(base[`radius-${b}`]))
+    .sort((a, b) => px(base[`radius-${a}`]) - px(base[`radius-${b}`]))
     .map((r) => ({
       ...token(`radius-${r}`, `${TW}/border-radius`),
       class: `rounded-${r}`,

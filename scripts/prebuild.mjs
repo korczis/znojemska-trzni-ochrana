@@ -5,6 +5,9 @@
 //   static/api/v1/technologie.json  the /technologie/ section (scripts/technologie.mjs)
 //   static/api/v1/vitrina.json  the showcase: pages, components, flows, tokens, libraries
 //                       (written last, so it sees every page a generator above has written)
+//   static/api/v1/routes.json   every page's title, description, name and breadcrumb trail
+//                       (scripts/routes.mjs; base.html renders the head from it)
+//   static/llms.txt     the same pages for language models (llmstxt.org)
 //   static/revision.txt the commit this build is of (GITHUB_SHA in CI, else git HEAD)
 //   the service pages (scripts/pages.mjs): content/sluzby/**, static/api/v1/sluzby{,/<id>}.json,
 //   static/ilustrace/<id>.svg and the social cards static/og/*.png (1200x630)
@@ -18,10 +21,12 @@ import { card, illustration, png } from './illustrate.mjs';
 import { cards, contentFiles, serviceIndex, servicePages } from './pages.mjs';
 import { computeVitrina } from './vitrina.mjs';
 import { buildTechnologie } from './technologie.mjs';
+import { llms, routes } from './routes.mjs';
 import { TOOLS } from '../mcp/tools.mjs';
 
 const VENDOR = {
   'flowbite.min.js': 'node_modules/flowbite/dist/flowbite.min.js',
+  'alpine.esm.js': 'node_modules/alpinejs/dist/module.esm.min.js',
   'echarts.min.js': 'node_modules/echarts/dist/echarts.min.js',
 };
 
@@ -71,6 +76,9 @@ const matrix = computeMatrix(root);
 write(root, 'static/api/v1/matrix.json', matrix);
 const vitrina = computeVitrina(root, matrix);
 write(root, 'static/api/v1/vitrina.json', vitrina);
+const pageRoutes = routes(root);
+write(root, 'static/api/v1/routes.json', pageRoutes);
+write(root, 'static/llms.txt', llms(pageRoutes, root));
 const sha =
   process.env.GITHUB_SHA ||
   execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();

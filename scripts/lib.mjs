@@ -157,6 +157,20 @@ export function openapi(cenik, baseUrl) {
           },
         },
       },
+      '/api/v1/routes.json': {
+        get: {
+          operationId: 'routes',
+          summary: 'Každá stránka webu: titulek, popis, krátký název a drobečková navigace',
+          responses: { 200: { description: 'Odvozeno z content/ (scripts/routes.mjs)' } },
+        },
+      },
+      '/llms.txt': {
+        get: {
+          operationId: 'llms',
+          summary: 'Totéž pro jazykové modely (llmstxt.org)',
+          responses: { 200: { description: 'Markdown odvozený z /api/v1/routes.json' } },
+        },
+      },
       '/api/v1/mcp-tools.json': {
         get: {
           operationId: 'mcpTools',

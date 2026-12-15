@@ -1,4 +1,5 @@
 // @feature api-mcp
+// @feature standard-webu
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ROOT, run } from './helpers.mjs';
@@ -42,6 +43,9 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
     call(14, 'sluzba', { id: 'neznama' }),
     call(15, 'vitrina', { sekce: 'flows' }),
     call(16, 'vitrina', {}),
+    call(17, 'stranky', {}),
+    call(18, 'stranky', { cesta: '/sluzby/' }),
+    call(19, 'stranky', { cesta: '/neni/' }),
   ]);
   const by = Object.fromEntries(answers.map((a) => [a.id, a]));
   assert.equal(by[1].result.serverInfo.name, 'znojemska-trzni-ochrana');
@@ -65,5 +69,8 @@ test('the MCP server speaks JSON-RPC over stdio', () => {
   assert.match(by[14].result.content[0].text, /neznámá služba: neznama/);
   assert.deepEqual(Object.keys(by[15].result.structuredContent), ['flows']);
   assert.equal(by[16].result.structuredContent.pages.path, '/');
-  assert.equal(answers.length, 17, 'the notification and the blank line get no answer');
+  assert.equal(by[17].result.structuredContent['/'].crumbs.length, 0);
+  assert.equal(by[18].result.structuredContent.crumbs.at(-1).path, '/sluzby/');
+  assert.match(by[19].result.content[0].text, /neznámá stránka: \/neni\//);
+  assert.equal(answers.length, 20, 'the notification and the blank line get no answer');
 });
