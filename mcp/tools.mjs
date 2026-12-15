@@ -1,6 +1,6 @@
 // The MCP tools: the price list, a quote for an order, balancing an order to 50:50, the
-// existence matrix, the page of one service, the showcase and the /technologie/ section
-// (Majordomus, Algoglyph, Prismatic). Each tool is a pure function of its arguments and the
+// existence matrix, the page of one service, the showcase, every page of the route layer and the
+// /technologie/ section (Majordomus, Algoglyph, Prismatic). Each tool is a pure function of its arguments and the
 // repository data.
 import { balanceOrder, formatOrder, quote } from '../static/js/quote.mjs';
 import { loadCenik, readToml } from '../scripts/lib.mjs';
@@ -94,6 +94,25 @@ export const TOOLS = [
       const { computeVitrina } = await import('../scripts/vitrina.mjs');
       const v = computeVitrina(root);
       return args.sekce ? { [args.sekce]: v[args.sekce] } : v;
+    },
+  },
+  {
+    name: 'stranky',
+    description:
+      'Každá stránka webu z vrstvy cest: titulek, popis, kanonická adresa a drobečková navigace; ' +
+      's cestou (např. /sluzby/) jen ta jedna.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        cesta: { type: 'string', description: 'Cesta stránky, např. /sluzby/bordel/' },
+      },
+    },
+    run: async (args, root) => {
+      const { routes } = await import('../scripts/routes.mjs');
+      const all = routes(root);
+      if (!args.cesta) return all;
+      if (!all[args.cesta]) throw new Error(`neznámá stránka: ${args.cesta}`);
+      return all[args.cesta];
     },
   },
   {

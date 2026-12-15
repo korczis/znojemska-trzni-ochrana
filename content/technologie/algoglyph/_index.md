@@ -1,6 +1,6 @@
 +++
 title = "Algoglyph: algoritmy webu nakreslené tak, aby se daly číst"
-description = "Jakou roli hraje Algoglyph ve webu Znojemské tržní ochrany: vysvětluje dorovnání 50:50 a řazení ceníku, krok za krokem na skutečném ceníku, s odkazy na živé desky Algoglyphu."
+description = "Jakou roli hraje Algoglyph ve webu Znojemské tržní ochrany: vysvětluje dorovnání 50:50 a řazení ceníku krok za krokem na skutečném ceníku, s odkazy na živé desky."
 template = "technologie-section.html"
 
 [extra]

@@ -111,3 +111,13 @@ page = "/technologie/majordomus/pravidla/"
 interactive = true
 api = "/api/v1/technologie.json"
 mcp = "technologie"
+
+[[feature]]
+id = "standard-webu"
+name = "Standard webu: SEO, mobil a přístupnost"
+tests = ["tests/unit/routes.test.mjs", "tests/unit/mcp.test.mjs", "tests/e2e/standard.spec.mjs"]
+gate = "test:e2e"
+page = "/vitrina/#standard"
+interactive = true
+api = "/api/v1/routes.json"
+mcp = "stranky"

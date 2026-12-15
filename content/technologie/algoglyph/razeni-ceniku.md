@@ -1,6 +1,6 @@
 +++
 title = "Řazení ceníku krok za krokem: odvozené pořadí služeb"
-description = "Jak web Znojemské tržní ochrany řadí ceník: klasika, adventní speciály podle ceny, noční prémie nakonec, shoda podle id. Řazení vkládáním krok za krokem na skutečném ceníku."
+description = "Jak web Znojemské tržní ochrany řadí ceník: klasika, adventní speciály podle ceny, noční prémie nakonec, shoda podle id. Řazení vkládáním krok za krokem."
 template = "technologie.html"
 
 [extra]

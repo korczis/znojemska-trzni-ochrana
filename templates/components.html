@@ -4,34 +4,34 @@
 {%- set red = side == "bordel" -%}
 {#- Klid mirrors bordel on wide screens: text to the seam, the + button on the outside. -#}
 {%- set mirror = not red -%}
-<div class="bg-white border border-gray-200 rounded-lg shadow-sm transition dark:bg-gray-800 dark:border-gray-700" data-side="{{ side }}">
-  <div class="flex items-center justify-between p-4 border-b border-gray-200 sm:p-6 dark:border-gray-700{% if mirror %} lg:flex-row-reverse lg:text-right{% endif %}">
+<div class="bg-neutral-primary-medium border border-default-medium rounded-lg shadow-sm transition" data-side="{{ side }}">
+  <div class="flex items-center justify-between p-4 border-b border-default-medium sm:p-6{% if mirror %} lg:flex-row-reverse lg:text-right{% endif %}">
     <div>
       <h3 class="text-2xl font-bold">
-        <a href="{{ bp }}sluzby/{{ side }}/" class="inline-flex items-center rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500{% if mirror %} lg:flex-row-reverse{% endif %}" data-side-heading>
+        <a href="{{ bp }}sluzby/{{ side }}/" class="inline-flex items-center rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand{% if mirror %} lg:flex-row-reverse{% endif %}" data-side-heading>
           <span class="inline-block w-3 h-3 mx-2 ms-0 rounded-full side-dot-{{ side }}{% if mirror %} lg:ms-2 lg:me-0{% endif %}"></span>{{ label.label }}</a>
       </h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400">{{ label.lead }}</p>
+      <p class="text-sm text-body">{{ label.lead }}</p>
     </div>
-    <a href="{{ bp }}sluzby/{{ side }}/" data-tooltip-target="pocet-{{ side }}" class="text-sm font-medium px-2.5 py-0.5 rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if red %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300{% else %}bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-300{% endif %}" data-side-count>{{ cenik.counts[side] }}×</a>
+    <a href="{{ bp }}sluzby/{{ side }}/" data-tooltip-target="pocet-{{ side }}" class="text-sm font-medium px-2.5 py-0.5 rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand {% if red %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300{% else %}bg-brand-soft text-fg-brand-strong{% endif %}" data-side-count>{{ cenik.counts[side] }}×</a>
     <div id="pocet-{{ side }}" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm font-medium text-white transition-opacity duration-300 bg-gray-900 rounded-lg shadow-xs opacity-0 tooltip dark:bg-gray-700">
       {{ cenik.counts[side] }} služeb, stejně jako na druhé straně
       <div class="tooltip-arrow" data-popper-arrow></div>
     </div>
   </div>
-  <ul class="divide-y divide-gray-200 dark:divide-gray-700" aria-label="Služby: {{ label.label }}">
+  <ul class="divide-y divide-default-medium" aria-label="Služby: {{ label.label }}">
     {%- for s in cenik.sides[side] %}
     <li class="flex items-start gap-3 p-4 sm:px-6{% if mirror %} lg:flex-row-reverse lg:text-right{% endif %} {% if s.kind == 'noc' %}bg-gray-900 text-gray-300 dark:bg-black last:rounded-b-lg{% endif %}" data-service="{{ s.id }}">
       <div class="flex-1 min-w-0">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1{% if mirror %} lg:flex-row-reverse{% endif %}">
-          <a href="{{ bp }}sluzby/{{ s.id }}/" data-service-link class="font-semibold rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if s.kind == 'noc' %}text-white{% else %}text-gray-900 dark:text-white{% endif %}">{{ s.name }}</a>
-          <a href="{{ bp }}sluzby/#{{ s.kind }}" data-kind-link class="text-xs font-medium px-2 py-0.5 rounded-sm whitespace-nowrap hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if s.kind == 'klasika' %}bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300{% elif s.kind == 'noc' %}bg-yellow-300 text-gray-900{% else %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300{% endif %}">{{ cenik.labels.kinds[s.kind] }}</a>
+          <a href="{{ bp }}sluzby/{{ s.id }}/" data-service-link class="font-semibold rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand {% if s.kind == 'noc' %}text-white{% else %}text-heading{% endif %}">{{ s.name }}</a>
+          <a href="{{ bp }}sluzby/druh/{{ s.kind }}/" data-kind-link class="text-xs font-medium px-2 py-0.5 rounded-sm whitespace-nowrap hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand {% if s.kind == 'klasika' %}bg-neutral-tertiary-medium text-heading{% elif s.kind == 'noc' %}bg-yellow-300 text-gray-900{% else %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300{% endif %}">{{ cenik.labels.kinds[s.kind] }}</a>
         </div>
-        <p class="mt-1 text-sm {% if s.kind == 'noc' %}text-gray-300{% else %}text-gray-500 dark:text-gray-400{% endif %}">{{ s.description }}</p>
-        <p class="mt-1 text-sm tabular-nums"><a href="{{ bp }}sluzby/{{ s.id }}/" data-price-link class="font-semibold rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if s.kind == 'noc' %}text-white{% else %}text-gray-900 dark:text-white{% endif %}">{{ s.price }}&nbsp;Kč</a> / {{ s.unit }}</p>
+        <p class="mt-1 text-sm {% if s.kind == 'noc' %}text-gray-300{% else %}text-body{% endif %}">{{ s.description }}</p>
+        <p class="mt-1 text-sm tabular-nums"><a href="{{ bp }}sluzby/{{ s.id }}/" data-price-link class="font-semibold rounded-sm hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand {% if s.kind == 'noc' %}text-white{% else %}text-heading{% endif %}">{{ s.price }}&nbsp;Kč</a> / {{ s.unit }}</p>
       </div>
       <button type="button" data-add="{{ s.id }}" aria-label="Přidat {{ s.name }} do poptávky"
-        class="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-white rounded-lg shrink-0 focus:ring-4 {% if red %}bg-red-700 hover:bg-red-800 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900{% else %}bg-primary-700 hover:bg-primary-800 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800{% endif %}">+<span data-count class="tabular-nums"></span></button>
+        class="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-white rounded-lg shrink-0 focus:ring-4 {% if red %}bg-red-700 hover:bg-red-800 focus:ring-red-300 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900{% else %}bg-brand hover:bg-brand-strong focus:ring-brand-medium{% endif %}">+<span data-count class="tabular-nums"></span></button>
     </li>
     {%- endfor %}
   </ul>
@@ -41,34 +41,34 @@
 {#- The side switcher: both sides, bordel or klid; static/js/landing.mjs keeps it in ?strana=. -#}
 {% component side_switch(cenik, scroll: bool) %}
 <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Strana trhu">
-  <button type="button" data-strana=""{% if scroll %} data-strana-scroll{% endif %} aria-pressed="true" class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-s-lg hover:bg-gray-100 focus:z-10 focus:ring-2 focus:ring-primary-500 aria-pressed:bg-gray-900 aria-pressed:text-white dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:aria-pressed:bg-white dark:aria-pressed:text-gray-900">Obě strany</button>
-  <button type="button" data-strana="bordel"{% if scroll %} data-strana-scroll{% endif %} aria-pressed="false" class="px-4 py-2 text-sm font-medium text-red-700 bg-white border-t border-b border-gray-200 hover:bg-red-50 focus:z-10 focus:ring-2 focus:ring-red-500 aria-pressed:bg-red-700 aria-pressed:text-white dark:bg-gray-800 dark:border-gray-700 dark:text-red-400 dark:hover:bg-gray-700 dark:aria-pressed:bg-red-600 dark:aria-pressed:text-white">{{ cenik.labels.sides.bordel.label }}</button>
-  <button type="button" data-strana="klid"{% if scroll %} data-strana-scroll{% endif %} aria-pressed="false" class="px-4 py-2 text-sm font-medium text-primary-700 bg-white border border-gray-200 rounded-e-lg hover:bg-primary-50 focus:z-10 focus:ring-2 focus:ring-primary-500 aria-pressed:bg-primary-700 aria-pressed:text-white dark:bg-gray-800 dark:border-gray-700 dark:text-primary-400 dark:hover:bg-gray-700 dark:aria-pressed:bg-primary-600 dark:aria-pressed:text-white">{{ cenik.labels.sides.klid.label }}</button>
+  <button type="button" data-strana=""{% if scroll %} data-strana-scroll{% endif %} aria-pressed="true" class="px-4 py-2 text-sm font-medium text-heading bg-neutral-primary-medium border border-default-medium rounded-s-lg hover:bg-neutral-tertiary-medium focus:z-10 focus:ring-2 focus:ring-brand aria-pressed:bg-gray-900 aria-pressed:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-gray-900">Obě strany</button>
+  <button type="button" data-strana="bordel"{% if scroll %} data-strana-scroll{% endif %} aria-pressed="false" class="px-4 py-2 text-sm font-medium text-red-700 bg-neutral-primary-medium border-t border-b border-default-medium hover:bg-red-50 focus:z-10 focus:ring-2 focus:ring-red-500 aria-pressed:bg-red-700 aria-pressed:text-white dark:text-red-400 dark:hover:bg-gray-700 dark:aria-pressed:bg-red-600 dark:aria-pressed:text-white">{{ cenik.labels.sides.bordel.label }}</button>
+  <button type="button" data-strana="klid"{% if scroll %} data-strana-scroll{% endif %} aria-pressed="false" class="px-4 py-2 text-sm font-medium text-fg-brand bg-neutral-primary-medium border border-default-medium rounded-e-lg hover:bg-primary-50 focus:z-10 focus:ring-2 focus:ring-brand aria-pressed:bg-brand aria-pressed:text-white dark:hover:bg-gray-700 dark:aria-pressed:text-white">{{ cenik.labels.sides.klid.label }}</button>
 </div>
 {% endcomponent %}
 
 {#- One service as a card (Pro related-articles / card blocks, adapted): the whole card is the
     link to its page (stretched link), the side and kind chips stay links of their own above it. -#}
 {% component service_card(p, bp: string) %}
-<article class="relative flex flex-col h-full overflow-hidden transition bg-white border border-gray-200 shadow-sm group rounded-2xl hover:shadow-md motion-safe:hover:-translate-y-0.5 focus-within:ring-4 focus-within:ring-primary-300 dark:bg-gray-800 dark:border-gray-700 dark:focus-within:ring-primary-800" data-card="{{ p.id }}" data-name="{{ p.name }} {{ p.description }}">
+<article class="relative flex flex-col h-full overflow-hidden transition bg-neutral-primary-medium border border-default-medium shadow-sm group rounded-2xl hover:shadow-md motion-safe:hover:-translate-y-0.5 focus-within:ring-4 focus-within:ring-brand-medium" data-card="{{ p.id }}" data-name="{{ p.name }} {{ p.description }}">
   <img src="{{ bp }}{{ p.illustration }}" alt="{{ p.alt }}" width="400" height="300" loading="lazy" class="w-full h-auto aspect-[4/3]">
   <div class="flex flex-col flex-1 p-5">
     <div class="relative z-10 flex flex-wrap gap-2 mb-3">
       {{ <side_chip p={p} bp={bp} /> }}
       {%- if p.kindLabel != p.sideLabel %}
-      <a href="{{ bp }}{{ p.kindPath }}" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:bg-gray-700 dark:text-gray-300">{{ p.kindLabel }}</a>
+      <a href="{{ bp }}{{ p.kindPath }}" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-neutral-tertiary-medium text-heading hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">{{ p.kindLabel }}</a>
       {%- endif %}
     </div>
-    <h3 class="text-lg font-bold leading-snug text-gray-900 dark:text-white">
+    <h3 class="text-lg font-bold leading-snug text-heading">
       <a href="{{ bp }}{{ p.path }}" class="focus:outline-none after:absolute after:inset-0" data-card-link>{{ p.name }}</a>
     </h3>
-    <p class="mt-2 text-sm text-gray-500 line-clamp-3 dark:text-gray-400">{{ p.description }}</p>
-    <p class="pt-4 mt-auto font-semibold text-gray-900 tabular-nums dark:text-white">{{ p.priceLine }}</p>
+    <p class="mt-2 text-sm text-body line-clamp-3">{{ p.description }}</p>
+    <p class="pt-4 mt-auto font-semibold text-heading tabular-nums">{{ p.priceLine }}</p>
   </div>
 </article>
 {% endcomponent %}
 
 {#- The side of a service as a chip that leads to the side's page. -#}
 {% component side_chip(p, bp: string) %}
-<a href="{{ bp }}{{ p.sidePath }}" data-side-chip="{{ p.side }}" class="relative z-10 text-xs font-medium px-2.5 py-0.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 {% if p.side == 'bordel' %}bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900 dark:text-red-300{% elif p.side == 'klid' %}bg-primary-100 text-primary-800 hover:bg-primary-200 dark:bg-primary-900 dark:text-primary-300{% else %}bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-300{% endif %}">{{ p.sideLabel }}</a>
+<a href="{{ bp }}{{ p.sidePath }}" data-side-chip="{{ p.side }}" class="relative z-10 text-xs font-medium px-2.5 py-0.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand {% if p.side == 'bordel' %}bg-red-100 text-red-800 hover:bg-red-200 dark:bg-red-900 dark:text-red-300{% elif p.side == 'klid' %}bg-brand-soft text-fg-brand-strong hover:bg-primary-200{% else %}bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-300{% endif %}">{{ p.sideLabel }}</a>
 {% endcomponent %}

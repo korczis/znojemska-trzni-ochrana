@@ -3,30 +3,32 @@
 {%- set revision = load_data(path="static/revision.txt", format="plain") | trim -%}
 {%- set bp = config.extra.base_path -%}
 {%- set social = load_data(path="static/api/v1/sluzby.json") -%}
-{#- A page sets og_title, og_description, og_type, og_image (a path under the site) and
-    og_image_alt in its vars block; every other page gets the site's defaults. -#}
+{#- The head comes from the route layer (static/api/v1/routes.json, scripts/routes.mjs): the
+    title, the description and the breadcrumb trail of every page. A page sets og_type, og_image
+    (a path under the site) and og_image_alt in its vars block, and own_breadcrumbs = true when it
+    renders its own trail and BreadcrumbList; every other page gets the site's defaults. -#}
 {%- block vars %}{% endblock vars -%}
-{%- if og_title is defined %}{% set seo_title = og_title -%}
-{%- elif page is defined and page.title != config.title %}{% set seo_title = page.title ~ " · " ~ config.title -%}
-{%- elif section is defined and section.title and section.title != config.title and section.path != "/" %}{% set seo_title = section.title ~ " · " ~ config.title -%}
-{%- else %}{% set seo_title = config.title %}{% endif -%}
-{%- if og_description is defined %}{% set seo_description = og_description -%}
-{%- elif page is defined and page.description %}{% set seo_description = page.description -%}
-{%- elif section is defined and section.description %}{% set seo_description = section.description -%}
-{%- else %}{% set seo_description = config.description %}{% endif -%}
+{%- set routes = load_data(path="static/api/v1/routes.json") -%}
+{%- set here = current_path | default(value="") -%}
+{%- if here and routes[here] is defined %}{% set route = routes[here] -%}
+{%- else %}{% set route = {"title": og_title | default(value=config.title), "ogTitle": og_title | default(value=config.title), "description": config.description, "crumbs": [], "url": config.base_url, "name": ""} %}{% endif -%}
+{%- set seo_title = route.title -%}
+{%- set seo_description = route.description -%}
 {%- set seo_url = current_url | default(value=config.base_url) -%}
 {%- set seo_image = config.base_url ~ og_image | default(value=social.social.image) -%}
 {%- set seo_image_alt = og_image_alt | default(value=social.social.alt) -%}
+{%- set crumbs = route.crumbs -%}
+{%- set own_crumbs = own_breadcrumbs | default(value=false) -%}
 <html lang="cs">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <title>{{ seo_title }}</title>
+  <meta name="description" content="{{ seo_description }}">
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:type" content="{{ og_type | default(value="website") }}">
-  <meta property="og:title" content="{{ seo_title }}">
+  <meta property="og:title" content="{{ route.ogTitle }}">
   <meta property="og:description" content="{{ seo_description }}">
   <meta property="og:url" content="{{ seo_url }}">
   <meta property="og:image" content="{{ seo_image }}">
@@ -36,64 +38,79 @@
   <meta property="og:image:height" content="{{ social.social.height }}">
   <meta property="og:image:alt" content="{{ seo_image_alt }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ seo_title }}">
+  <meta name="twitter:title" content="{{ route.ogTitle }}">
   <meta name="twitter:description" content="{{ seo_description }}">
   <meta name="twitter:image" content="{{ seo_image }}">
   <meta name="twitter:image:alt" content="{{ seo_image_alt }}">
-  <meta name="theme-color" content="#111827">
+  <meta name="theme-color" content="#1d4ed8">
   {% if current_url %}<link rel="canonical" href="{{ current_url }}">{% endif %}
   <link rel="icon" href="{{ bp }}favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ bp }}css/app.css">
   <script>
-    // Flowbite anti-flash: the remembered theme, else the system one, before the first paint.
-    if (localStorage.getItem('color-theme') === 'dark'
-      || (!('color-theme' in localStorage) && matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    // Flowbite anti-flash: the remembered theme, else the system one, before the first paint
+    // (storage a browser blocks counts as nothing remembered).
+    var remembered = null;
+    try { remembered = localStorage.getItem('color-theme'); } catch (e) {}
+    document.documentElement.classList.toggle('dark', remembered === 'dark'
+      || (remembered === null && matchMedia('(prefers-color-scheme: dark)').matches));
   </script>
   <script type="module" src="{{ bp }}js/site.mjs"></script>
+  {%- if crumbs and not own_crumbs %}
+  <script type="application/ld+json" id="ld-page">
+  {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": {{ route.url | json_encode() | safe }}, "url": {{ route.url | json_encode() | safe }},
+     "name": {{ seo_title | json_encode() | safe }}, "description": {{ seo_description | json_encode() | safe }}, "inLanguage": "cs",
+     "isPartOf": {"@type": "WebSite", "name": {{ config.title | json_encode() | safe }}, "url": {{ config.base_url | json_encode() | safe }}}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+      {%- for c in crumbs %}
+      {"@type": "ListItem", "position": {{ loop.index }}, "name": {{ c.name | json_encode() | safe }}, "item": {{ c.url | json_encode() | safe }}}{% if not loop.last %},{% endif %}
+      {%- endfor %}
+    ]}
+  ]}
+  </script>
+  {%- endif %}
   {% block head %}{% endblock head %}
 </head>
-<body id="top" class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white antialiased">
-  {%- set here = current_path | default(value="/") -%}
+<body id="top" class="bg-neutral-secondary-soft text-heading antialiased">
+  <a href="#main" class="sr-only z-50 rounded-base bg-brand font-medium text-white focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:px-4 focus:py-3">Přeskočit na obsah</a>
   {%- set links = [
     ["", "Ceník"], ["sluzby/", "Služby"], ["#objednavka", "Poptávka"],
     ["rozsviceni-s-pompou/", "Rozsvícení s pompou"],
     ["technologie/", "Technologie"], ["projekt/", "Projekt"]
   ] -%}
-  <nav class="fixed top-0 z-30 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
-    <div class="flex flex-wrap items-center justify-between max-w-screen-xl p-4 mx-auto">
-      <a href="{{ bp }}" class="flex items-center min-w-0 space-x-3">
-        <svg class="w-8 h-8" viewBox="0 0 32 32" aria-hidden="true">
+  {#- Pro marketing navbar: fixed, translucent, collapses under md behind a 44 px button. -#}
+  <nav class="fixed top-0 z-30 w-full border-b border-default-medium bg-neutral-primary-medium/90 backdrop-blur-md" aria-label="Hlavní navigace">
+    <div class="flex flex-wrap items-center justify-between max-w-screen-xl gap-x-6 px-4 py-3.5 mx-auto">
+      <a href="{{ bp }}" class="flex items-center min-w-0 gap-2.5 min-h-11 rounded-base focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M16 2 4 6v9c0 7.5 5.2 13 12 15 6.8-2 12-7.5 12-15V6z" class="fill-gray-900 dark:fill-white"/>
           <path d="M16 6v20c-4.6-1.8-8-5.8-8-11V9z" class="fill-red-600"/>
           <path d="M16 6v20c4.6-1.8 8-5.8 8-11V9z" class="fill-primary-600"/>
         </svg>
-        <span class="self-center text-lg font-semibold whitespace-nowrap sm:hidden dark:text-white" aria-hidden="true">Tržní ochrana</span>
-        <span class="self-center hidden text-xl font-semibold whitespace-nowrap sm:inline dark:text-white">{{ config.title }}</span>
+        <span class="text-lg font-bold tracking-tight whitespace-nowrap text-heading sm:hidden" aria-hidden="true">Tržní ochrana</span>
+        <span class="hidden text-xl font-bold tracking-tight whitespace-nowrap text-heading sm:inline">{{ config.title }}</span>
         <span class="sr-only sm:hidden">{{ config.title }}</span>
       </a>
       <div class="flex items-center gap-1 shrink-0 md:order-2">
-        <button id="theme-toggle" type="button" aria-label="Přepnout tmavý režim" aria-pressed="false"
-          class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
-          <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
-          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+        <button id="theme-toggle" type="button" x-data aria-label="Přepnout tmavý režim" aria-pressed="false"
+          :aria-pressed="String($store.theme.dark)" @click="$store.theme.toggle()"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-base text-body hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
+          <svg id="theme-toggle-dark-icon" class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+          <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 dark:block" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
         </button>
         <button data-collapse-toggle="navbar-main" type="button" aria-controls="navbar-main" aria-expanded="false"
-          class="inline-flex items-center justify-center w-10 h-10 p-2 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
+          class="inline-flex items-center justify-center w-11 h-11 rounded-base text-body md:hidden hover:bg-neutral-tertiary-medium hover:text-heading focus:outline-none focus:ring-4 focus:ring-neutral-tertiary">
           <span class="sr-only">Otevřít menu</span>
-          <svg class="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg>
+          <svg class="w-6 h-6" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/></svg>
         </button>
       </div>
       <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-main">
-        <ul class="flex flex-col p-4 mt-4 font-medium border border-gray-100 rounded-lg bg-gray-50 md:p-0 md:space-x-8 md:flex-row md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-800 dark:border-gray-700">
+        <ul class="flex flex-col gap-1 py-3 mt-2 font-medium border-t border-default-medium md:flex-row md:items-center md:gap-6 md:py-0 md:mt-0 md:border-0">
           {%- for link in links %}
           {%- set active = ("/" ~ link[0]) == here or (link[0] in ["sluzby/", "technologie/"] and ("/" ~ link[0]) in here) %}
           <li>
             <a href="{{ bp }}{{ link[0] }}"{% if active %} aria-current="page"{% endif %}
-              class="block px-3 py-2 rounded-sm md:p-0 {% if active %}text-white bg-primary-700 md:bg-transparent md:text-primary-700 md:dark:text-primary-500{% else %}text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-primary-700 dark:text-white md:dark:hover:text-primary-500 dark:hover:bg-gray-700 md:dark:hover:bg-transparent{% endif %}">{{ link[1] }}</a>
+              class="flex items-center px-3 py-2 text-base min-h-11 rounded-base text-heading hover:bg-neutral-tertiary-medium aria-[current=page]:text-fg-brand md:px-0 md:hover:bg-transparent md:hover:text-fg-brand">{{ link[1] }}</a>
           </li>
           {%- endfor %}
         </ul>
@@ -101,22 +118,48 @@
     </div>
   </nav>
 
-  <main class="max-w-screen-xl px-4 pt-24 pb-8 mx-auto">
+  <main id="main" class="max-w-screen-xl px-4 pt-24 pb-8 mx-auto">
+    {%- if crumbs and not own_crumbs %}
+    {#- Pro breadcrumb, the visible twin of the BreadcrumbList above (same trail). -#}
+    <nav class="flex mb-4" aria-label="Breadcrumb" data-crumbs>
+      <ol class="inline-flex flex-wrap items-center min-w-0 gap-x-1.5">
+        {%- for c in crumbs %}
+        <li class="inline-flex items-center min-w-0 gap-1.5"{% if loop.last %} aria-current="page"{% endif %}>
+          {%- if not loop.first %}<svg class="w-4 h-4 shrink-0 text-body-subtle rtl:rotate-180" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>{% endif %}
+          {%- if loop.last %}<span class="text-sm font-medium truncate text-body-subtle" data-breadcrumb>{{ c.name }}</span>
+          {%- else %}<a href="{{ config.extra.site_root }}{{ c.path }}" class="inline-flex items-center gap-1.5 text-sm font-medium min-h-11 text-body hover:text-fg-brand" data-breadcrumb>{% if loop.first %}<svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m4 12 8-8 8 8M6 10v10h4v-6h4v6h4V10"/></svg>{% endif %}{{ c.name }}</a>{% endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
     {% block content %}{% endblock content %}
   </main>
 
-  {#- The fat footer: every service, the specials, the project and the technologies, all
-      derived from the price list. Pro footer-sections block, adapted. -#}
-  {%- set flink = "text-gray-500 hover:text-gray-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 rounded-sm dark:text-gray-400 dark:hover:text-white" -%}
-  <footer class="bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700" data-footer>
+  {#- The fat footer (Pro sitemap footer, adapted): the brand and what it is, then every service,
+      the specials, the project and the technologies, all derived from the price list. -#}
+  {%- set flink = "inline-flex items-center min-h-11 text-body hover:text-heading hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm md:min-h-0" -%}
+  <footer class="border-t bg-neutral-primary-medium border-default-medium" data-footer>
     <div class="max-w-screen-xl px-4 py-10 mx-auto lg:py-14">
-      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[16rem_1fr]">
+        <div class="max-w-sm">
+          <a href="{{ bp }}" class="inline-flex items-center gap-2.5 min-h-11 rounded-base focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-medium">
+            <svg class="w-8 h-8" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 2 4 6v9c0 7.5 5.2 13 12 15 6.8-2 12-7.5 12-15V6z" class="fill-gray-900 dark:fill-white"/>
+              <path d="M16 6v20c-4.6-1.8-8-5.8-8-11V9z" class="fill-red-600"/>
+              <path d="M16 6v20c4.6-1.8 8-5.8 8-11V9z" class="fill-primary-600"/>
+            </svg>
+            <span class="text-xl font-bold tracking-tight text-heading">{{ config.title }}</span>
+          </a>
+          <p class="mt-4 text-base text-body">{{ config.description }}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 xl:grid-cols-5">
         {%- for side in ["bordel", "klid"] %}
         <nav aria-label="{{ cenik.labels.sides[side].label }}" data-footer-column="{{ side }}">
-          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">
-            <a href="{{ bp }}sluzby/{{ side }}/" class="{{ flink }} !text-gray-900 dark:!text-white">{{ cenik.labels.sides[side].label }}</a>
+          <h2 class="mb-4 text-sm font-semibold tracking-wide uppercase text-heading">
+            <a href="{{ bp }}sluzby/{{ side }}/" class="{{ flink }} !text-heading">{{ cenik.labels.sides[side].label }}</a>
           </h2>
-          <ul class="space-y-3 text-sm">
+          <ul class="space-y-1 text-sm md:space-y-3">
             {%- for s in cenik.sides[side] %}
             <li><a href="{{ bp }}sluzby/{{ s.id }}/" class="{{ flink }}">{{ s.name }}</a></li>
             {%- endfor %}
@@ -124,8 +167,8 @@
         </nav>
         {%- endfor %}
         <nav aria-label="Speciály" data-footer-column="specialy">
-          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Speciály</h2>
-          <ul class="space-y-3 text-sm">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide uppercase text-heading">Speciály</h2>
+          <ul class="space-y-1 text-sm md:space-y-3">
             {%- for b in cenik.bundles %}
             <li><a href="{{ bp }}sluzby/{{ b.id }}/" class="{{ flink }}">{{ b.name }}</a></li>
             {%- endfor %}
@@ -135,29 +178,31 @@
           </ul>
         </nav>
         <nav aria-label="Projekt" data-footer-column="projekt">
-          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Projekt</h2>
-          <ul class="space-y-3 text-sm">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide uppercase text-heading">Projekt</h2>
+          <ul class="space-y-1 text-sm md:space-y-3">
             <li><a href="{{ bp }}api/" class="{{ flink }}">API a MCP</a></li>
             <li><a href="{{ bp }}vitrina/" class="{{ flink }}">Výkladní skříň</a></li>
             <li><a href="{{ bp }}projekt/" class="{{ flink }}">Matice existence</a></li>
             <li><a href="{{ config.extra.repo }}" class="{{ flink }}">GitHub</a></li>
             <li><a href="{{ bp }}sitemap.xml" class="{{ flink }}">Mapa webu</a></li>
+            <li><a href="{{ bp }}llms.txt" class="{{ flink }}">llms.txt</a></li>
           </ul>
         </nav>
         <nav aria-label="Technologie" data-footer-column="technologie">
-          <h2 class="mb-4 text-sm font-semibold tracking-wide text-gray-900 uppercase dark:text-white">Technologie</h2>
-          <ul class="space-y-3 text-sm">
+          <h2 class="mb-4 text-sm font-semibold tracking-wide uppercase text-heading">Technologie</h2>
+          <ul class="space-y-1 text-sm md:space-y-3">
             <li><a href="{{ bp }}technologie/" class="{{ flink }}">Přehled</a></li>
             <li><a href="{{ bp }}technologie/majordomus/" class="{{ flink }}">Majordomus</a></li>
             <li><a href="{{ bp }}technologie/algoglyph/" class="{{ flink }}">Algoglyph</a></li>
             <li><a href="{{ bp }}technologie/prismatic/" class="{{ flink }}">Prismatic</a></li>
           </ul>
         </nav>
+        </div>
       </div>
-      <hr class="my-8 border-gray-200 dark:border-gray-700">
+      <hr class="my-8 border-default-medium">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-gray-500 dark:text-gray-400">
-          <span class="font-semibold text-gray-900 dark:text-white">{{ cenik.meta.motto }}</span>
+        <p class="text-sm text-body">
+          <span class="font-semibold text-heading">{{ cenik.meta.motto }}</span>
           {{ cenik.meta.disclaimer }}
         </p>
         <div class="flex items-center gap-4 text-sm">

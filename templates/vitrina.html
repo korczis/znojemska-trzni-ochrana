@@ -1,54 +1,53 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }}: jak je web postavený · {{ config.title }}{% endblock title %}
-{% block description %}{{ page.description }}{% endblock description %}
 
 {% block content %}
 {%- set v = load_data(path="static/api/v1/vitrina.json") -%}
 {%- set bp = config.extra.base_path -%}
 {%- set root = config.extra.site_root -%}
-{%- set chip = "inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded-sm bg-gray-100 text-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600" -%}
-{%- set eyebrow = "mb-2 text-sm font-semibold tracking-widest uppercase text-primary-700 dark:text-primary-400" -%}
+{%- set summary = "flex items-center gap-1 min-h-11 font-medium cursor-pointer text-heading hover:text-fg-brand marker:text-body" -%}
+{%- set chip = "inline-flex items-center min-h-6 px-2.5 py-0.5 text-xs font-medium rounded-sm bg-neutral-tertiary-medium text-heading hover:bg-neutral-quaternary-medium" -%}
+{%- set eyebrow = "mb-2 text-sm font-semibold tracking-widest uppercase text-fg-brand" -%}
 {%- set h2 = "mb-3 text-3xl font-extrabold tracking-tight sm:text-4xl" -%}
-{%- set lead = "max-w-3xl mb-8 text-lg text-gray-500 dark:text-gray-400" -%}
-{%- set card = "bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700" -%}
+{%- set lead = "max-w-3xl mb-8 text-lg text-body" -%}
+{%- set card = "bg-neutral-primary-medium border border-default-medium rounded-lg shadow-sm" -%}
 
 {#- Hero: one confident statement, the two sides of the vest, the numbers as doors. -#}
 <section class="relative px-4 py-12 mb-8 -mx-4 overflow-hidden text-center sm:py-20 bg-linear-to-r from-red-50 via-white to-primary-50 dark:from-red-950/40 dark:via-gray-900 dark:to-primary-950/40 sm:rounded-lg sm:mx-0" aria-labelledby="vitrina-title">
   <div class="absolute inset-y-0 left-1/2 w-px bg-linear-to-b from-transparent via-gray-300 to-transparent dark:via-gray-600" aria-hidden="true"></div>
   <div class="relative">
-    <a href="#knihovny" class="inline-flex items-center px-3 py-1 mb-6 text-sm font-medium text-gray-700 bg-white border border-gray-200 rounded-full shadow-xs hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700">
+    <a href="#knihovny" class="inline-flex items-center px-3 py-1 mb-6 text-sm font-medium text-body bg-neutral-primary-medium border border-default-medium rounded-full shadow-xs hover:bg-neutral-tertiary-medium">
       {{ v.counts.libraries }} knihoven · {{ v.counts.features }} použitých funkcí · {{ v.counts.tests }} testů &rarr;
     </a>
     <h1 id="vitrina-title" class="mb-4 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl lg:text-7xl">
       {{ page.title }}
-      <span class="block mt-2 text-2xl font-bold sm:text-3xl lg:text-4xl"><span class="text-red-600 dark:text-red-500">symetrie</span> · elegance · <span class="text-primary-700 dark:text-primary-500">funkce</span></span>
+      <span class="block mt-2 text-2xl font-bold sm:text-3xl lg:text-4xl"><span class="text-red-600 dark:text-red-500">symetrie</span> · elegance · <span class="text-fg-brand">funkce</span></span>
     </h1>
-    <p class="max-w-2xl mx-auto mb-8 text-lg text-gray-600 sm:text-xl dark:text-gray-400" data-explains="vitrina">
+    <p class="max-w-2xl mx-auto mb-8 text-lg text-body sm:text-xl" data-explains="vitrina">
       Jak je web postavený, ukázaný na sobě samém. Mapa stránek, komponenty, toky, tokeny
       a knihovny se odvozují při každém buildu z repozitáře, takže nic z toho nezastará.
       Všechno je odkaz: na stránku, na řádek kódu, na dokumentaci.
     </p>
     <div class="flex flex-col justify-center gap-3 mb-10 sm:flex-row">
-      <a href="{{ bp }}#cenik" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-900">Zpět na ceník</a>
-      <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-gray-900 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">Sestavit poptávku</a>
+      <a href="{{ bp }}#cenik" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-white rounded-lg bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium">Zpět na ceník</a>
+      <a href="{{ bp }}#objednavka" class="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-heading bg-neutral-primary-medium border border-default-medium rounded-lg hover:bg-neutral-tertiary-medium focus:ring-4 focus:ring-neutral-tertiary">Sestavit poptávku</a>
     </div>
-    <dl class="grid max-w-5xl grid-cols-2 gap-3 mx-auto sm:grid-cols-3 lg:grid-cols-6">
+    <ul class="grid max-w-5xl grid-cols-2 gap-3 mx-auto sm:grid-cols-3 lg:grid-cols-6">
       {%- for stat in [["#ia", v.counts.nodes, "uzlů mapy"], ["#ui", v.counts.components, "komponent"], ["#ux", v.counts.flows, "UX toků"], ["#design", v.counts.tokens, "tokenů"], ["#knihovny", v.counts.libraries, "knihoven"], [bp ~ "projekt/", v.counts.registry, "funkcí v matici"]] %}
-      <a href="{{ stat[0] }}" class="flex flex-col p-4 {{ card }} hover:border-primary-300 dark:hover:border-primary-700" data-stat>
-        <dt class="order-2 text-sm text-gray-500 dark:text-gray-400">{{ stat[2] }}</dt>
-        <dd class="text-3xl font-extrabold tabular-nums">{{ stat[1] }}</dd>
-      </a>
+      <li><a href="{{ stat[0] }}" class="flex flex-col p-4 {{ card }} hover:border-primary-300 dark:hover:border-primary-700" data-stat>
+        <span class="order-2 text-sm text-body">{{ stat[2] }}</span>
+        <span class="text-3xl font-extrabold tabular-nums">{{ stat[1] }}</span>
+      </a></li>
       {%- endfor %}
-    </dl>
+    </ul>
   </div>
 </section>
 
 {#- The sticky sub-nav: scroll spy marks the section in view. -#}
-<nav aria-label="Sekce výkladní skříně" class="sticky z-20 px-4 py-2 mb-10 -mx-4 border-b border-gray-200 top-[4.5rem] bg-gray-50/90 backdrop-blur dark:bg-gray-900/90 dark:border-gray-700" data-subnav>
+<nav aria-label="Sekce výkladní skříně" class="sticky z-20 px-4 py-2 mb-10 -mx-4 border-b border-default-medium top-[4.5rem] bg-neutral-secondary-soft/90 backdrop-blur" data-subnav>
   <ul class="flex gap-1 overflow-x-auto text-sm font-medium whitespace-nowrap">
-    {%- for s in [["ia", "Informační architektura"], ["ui", "UI"], ["ux", "UX"], ["design", "Design"], ["knihovny", "Knihovny"]] %}
-    <li><a href="#{{ s[0] }}" data-spy class="block px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white aria-[current=true]:bg-primary-700 aria-[current=true]:text-white dark:aria-[current=true]:bg-primary-600 dark:aria-[current=true]:text-white">{{ s[1] }}</a></li>
+    {%- for s in [["ia", "Informační architektura"], ["ui", "UI"], ["ux", "UX"], ["design", "Design"], ["standard", "Standard"], ["knihovny", "Knihovny"]] %}
+    <li><a href="#{{ s[0] }}" data-spy class="block px-3 py-1.5 rounded-lg text-body hover:bg-neutral-tertiary hover:text-heading aria-[current=true]:bg-brand aria-[current=true]:text-white dark:aria-[current=true]:text-white">{{ s[1] }}</a></li>
     {%- endfor %}
   </ul>
 </nav>
@@ -65,19 +64,19 @@
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
       <nav aria-label="Breadcrumb" class="min-w-0">
         <ol class="inline-flex flex-wrap items-center gap-1 text-sm font-medium" data-ia-crumbs>
-          <li><a href="{{ v.pages.url }}" class="text-gray-700 hover:text-primary-700 dark:text-gray-300 dark:hover:text-white">{{ v.pages.name }}</a></li>
+          <li><a href="{{ v.pages.url }}" class="text-body hover:text-fg-brand">{{ v.pages.name }}</a></li>
         </ol>
       </nav>
-      <button type="button" data-frame-max aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700 dark:focus:ring-gray-700">Maximalizovat</button>
+      <button type="button" data-frame-max aria-pressed="false" class="px-3 py-2 text-sm font-medium text-heading bg-neutral-primary-medium border border-default-medium rounded-lg hover:bg-neutral-tertiary-medium focus:ring-4 focus:ring-neutral-tertiary">Maximalizovat</button>
     </div>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div id="ia-chart" data-chart-box class="w-full h-[30rem] sm:h-[34rem] lg:col-span-2" role="img"
         aria-label="Mapa webu: strom stránek, kotev a endpointů API od úvodní stránky."></div>
-      <aside class="p-4 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-900 dark:border-gray-700" aria-live="polite" data-ia-detail>
-        <p class="text-xs font-semibold tracking-widest text-gray-500 uppercase dark:text-gray-400" data-ia-kind>{{ v.pages.kind }}</p>
+      <aside class="p-4 border border-default-medium rounded-lg bg-neutral-secondary-soft" aria-live="polite" data-ia-detail>
+        <p class="text-xs font-semibold tracking-widest text-body uppercase" data-ia-kind>{{ v.pages.kind }}</p>
         <h3 class="mt-1 mb-2 text-xl font-bold" data-ia-name>{{ v.pages.name }}</h3>
-        <p class="mb-4 text-sm text-gray-500 dark:text-gray-400" data-ia-description>{{ v.pages.description }}</p>
-        <a href="{{ v.pages.url }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-white rounded-lg bg-primary-700 hover:bg-primary-800 focus:ring-4 focus:ring-primary-300 dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800" data-ia-open>Otevřít stránku &rarr;</a>
+        <p class="mb-4 text-sm text-body" data-ia-description>{{ v.pages.description }}</p>
+        <a href="{{ v.pages.url }}" class="inline-flex items-center px-3 py-2 text-sm font-medium text-white rounded-lg bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium" data-ia-open>Otevřít stránku &rarr;</a>
         <ul class="mt-4 space-y-1 text-sm" data-ia-children></ul>
       </aside>
     </div>
@@ -86,10 +85,10 @@
   <div class="grid gap-6 mt-8 sm:grid-cols-2 lg:grid-cols-3" data-sitemap>
     {%- for n in v.outline %}
     <div>
-      <a href="{{ n.url }}" class="font-semibold text-gray-900 hover:underline dark:text-white" data-node="{{ n.path }}">{{ n.name }}</a>
-      {%- for r in n.redirects %}<span class="block text-xs text-gray-500 dark:text-gray-400">přesměrování z <a href="{{ r.url }}" class="underline">{{ r.path }}</a></span>{% endfor %}
+      <a href="{{ n.url }}" class="font-semibold text-heading hover:underline" data-node="{{ n.path }}">{{ n.name }}</a>
+      {%- for r in n.redirects %}<span class="block text-xs text-body">přesměrování z <code>{{ r.path }}</code></span>{% endfor %}
       {%- if n.descendants | length > 0 %}
-      <ul class="mt-1 space-y-1 text-sm text-gray-600 dark:text-gray-400">
+      <ul class="mt-1 space-y-1 text-sm text-body">
         {%- for c in n.descendants %}
         <li style="margin-inline-start: {{ (c.depth - 1) }}rem" data-depth="{{ c.depth }}"><a href="{{ c.url }}" class="hover:underline" data-node="{{ c.path }}">{{ c.name }}</a></li>
         {%- endfor %}
@@ -111,43 +110,43 @@
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {%- for c in v.components %}
     <article class="flex flex-col {{ card }}" data-component="{{ c.id }}">
-      <header class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
+      <header class="flex items-center justify-between p-4 border-b border-default-medium">
         <h3 class="font-bold">{{ c.name }}</h3>
-        <a href="{{ c.docs }}" class="text-sm font-medium text-primary-700 hover:underline dark:text-primary-400">Dokumentace &rarr;</a>
+        <a href="{{ c.docs }}" class="text-sm font-medium text-fg-brand hover:underline">Dokumentace &rarr;</a>
       </header>
-      <div class="flex items-center justify-center flex-1 p-4 min-h-32 bg-gray-50 dark:bg-gray-900" data-demo>
+      <div class="flex items-center justify-center flex-1 p-4 min-h-32 bg-neutral-secondary-soft" data-demo>
         {%- if c.id == "navbar" %}
         <div class="w-full">
-          <div class="flex items-center justify-between p-2 bg-white border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700">
+          <div class="flex items-center justify-between p-2 bg-neutral-primary-medium border border-default-medium rounded-lg">
             <span class="text-sm font-semibold">Logo</span>
-            <button data-collapse-toggle="demo-navbar" type="button" aria-controls="demo-navbar" aria-expanded="false" class="p-1.5 text-gray-500 rounded-lg hover:bg-gray-100 focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700"><span class="sr-only">Menu</span><svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg></button>
+            <button data-collapse-toggle="demo-navbar" type="button" aria-controls="demo-navbar" aria-expanded="false" class="p-1.5 text-body rounded-lg hover:bg-neutral-tertiary-medium focus:ring-2 focus:ring-gray-200"><span class="sr-only">Menu</span><svg class="w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg></button>
           </div>
-          <ul id="demo-navbar" class="hidden p-2 mt-1 text-sm bg-white border border-gray-200 rounded-lg dark:bg-gray-800 dark:border-gray-700"><li>Ceník</li><li>Poptávka</li></ul>
+          <ul id="demo-navbar" class="hidden p-2 mt-1 text-sm bg-neutral-primary-medium border border-default-medium rounded-lg"><li>Ceník</li><li>Poptávka</li></ul>
         </div>
         {%- elif c.id == "footer" %}
-        <div class="w-full p-3 text-xs text-gray-500 bg-white border-t border-gray-200 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400">Jedna vesta, dvě strany. · API · GitHub</div>
+        <div class="w-full p-3 text-xs text-body bg-neutral-primary-medium border-t border-default-medium">Jedna vesta, dvě strany. · API · GitHub</div>
         {%- elif c.id == "breadcrumb" %}
-        <ol class="inline-flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400"><li>Ceník</li><li>/</li><li>Bordel</li><li>/</li><li class="text-gray-900 dark:text-white">Služba</li></ol>
+        <ol class="inline-flex items-center gap-1 text-sm text-body"><li>Ceník</li><li>/</li><li>Bordel</li><li>/</li><li class="text-heading">Služba</li></ol>
         {%- elif c.id == "buttons" %}
-        <div class="flex gap-2"><span class="px-4 py-2 text-sm font-medium text-white bg-red-700 rounded-lg">Bordel</span><span class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-primary-700">Klid</span></div>
+        <div class="flex gap-2"><span class="px-4 py-2 text-sm font-medium text-white bg-red-700 rounded-lg">Bordel</span><span class="px-4 py-2 text-sm font-medium text-white rounded-lg bg-brand">Klid</span></div>
         {%- elif c.id == "button-group" %}
-        <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Ukázka skupiny tlačítek"><button type="button" aria-pressed="true" class="px-3 py-2 text-sm font-medium bg-gray-100 border border-gray-200 text-primary-700 rounded-s-lg dark:bg-gray-700 dark:border-gray-600 dark:text-primary-400">Bordel</button><button type="button" aria-pressed="false" class="px-3 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-e-lg dark:bg-gray-800 dark:border-gray-600 dark:text-white">Klid</button></div>
+        <div class="inline-flex rounded-lg shadow-xs" role="group" aria-label="Ukázka skupiny tlačítek"><button type="button" aria-pressed="true" class="px-3 py-2 text-sm font-medium text-white border bg-brand border-default-strong rounded-s-lg">Bordel</button><button type="button" aria-pressed="false" class="px-3 py-2 text-sm font-medium text-heading bg-neutral-primary-medium border border-default-strong rounded-e-lg">Klid</button></div>
         {%- elif c.id == "badge" %}
-        <div class="flex gap-2"><span class="px-2.5 py-0.5 text-xs font-medium rounded-sm bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300">7×</span><span class="px-2.5 py-0.5 text-xs font-medium rounded-sm bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-300">7×</span><span class="px-2.5 py-0.5 text-xs font-medium text-gray-900 bg-yellow-300 rounded-sm">Noční prémie</span></div>
+        <div class="flex gap-2"><span class="px-2.5 py-0.5 text-xs font-medium rounded-sm bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300">7×</span><span class="px-2.5 py-0.5 text-xs font-medium rounded-sm bg-brand-soft text-fg-brand-strong">7×</span><span class="px-2.5 py-0.5 text-xs font-medium text-gray-900 bg-yellow-300 rounded-sm">Noční prémie</span></div>
         {%- elif c.id == "card" %}
-        <div class="w-full max-w-xs p-4 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700"><p class="font-bold">Vánoční dvojka</p><p class="text-sm text-gray-500 dark:text-gray-400">Jedna vesta, dvě strany.</p></div>
+        <div class="w-full max-w-xs p-4 bg-neutral-primary-medium border border-default-medium rounded-lg shadow-sm"><p class="font-bold">Vánoční dvojka</p><p class="text-sm text-body">Jedna vesta, dvě strany.</p></div>
         {%- elif c.id == "table" %}
-        <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400"><thead class="text-xs text-gray-700 uppercase bg-gray-100 dark:bg-gray-700 dark:text-gray-400"><tr><th scope="col" class="px-3 py-2">Strana</th><th scope="col" class="px-3 py-2">Služeb</th></tr></thead><tbody><tr class="border-b border-gray-200 dark:border-gray-700"><td class="px-3 py-2">Bordel</td><td class="px-3 py-2">7</td></tr><tr><td class="px-3 py-2">Klid</td><td class="px-3 py-2">7</td></tr></tbody></table>
+        <table class="w-full text-sm text-left text-body"><thead class="text-xs uppercase text-body bg-neutral-secondary-medium"><tr><th scope="col" class="px-3 py-2">Strana</th><th scope="col" class="px-3 py-2">Služeb</th></tr></thead><tbody><tr class="border-b border-default-medium"><td class="px-3 py-2">Bordel</td><td class="px-3 py-2">7</td></tr><tr><td class="px-3 py-2">Klid</td><td class="px-3 py-2">7</td></tr></tbody></table>
         {%- elif c.id == "progress" %}
-        <div class="flex w-full h-3 overflow-hidden bg-gray-200 rounded-full dark:bg-gray-700" role="img" aria-label="Ukázka: 50 % bordel, 50 % klid"><div class="w-1/2 h-3 bg-red-600 dark:bg-red-500"></div><div class="w-1/2 h-3 bg-primary-600 dark:bg-primary-500"></div></div>
+        <div class="flex w-full h-3 overflow-hidden bg-neutral-quaternary rounded-full" role="img" aria-label="Ukázka: 50 % bordel, 50 % klid"><div class="w-1/2 h-3 bg-red-600 dark:bg-red-500"></div><div class="w-1/2 h-3 bg-primary-600 dark:bg-primary-500"></div></div>
         {%- elif c.id == "search" %}
-        <label class="w-full"><span class="sr-only">Ukázka hledání</span><input type="text" placeholder="Hledat funkci" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></label>
+        <label class="w-full"><span class="sr-only">Ukázka hledání</span><input type="text" placeholder="Hledat funkci" class="block w-full p-2 text-sm text-heading border border-default-strong rounded-lg bg-neutral-secondary-strong"></label>
         {%- elif c.id == "input" %}
-        <label class="w-full"><span class="block mb-1 text-sm font-medium">Odkaz na poptávku</span><input type="text" readonly value="?o=vanocni-bordel:1" class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"></label>
+        <label class="w-full"><span class="block mb-1 text-sm font-medium">Odkaz na poptávku</span><input type="text" readonly value="?o=vanocni-bordel:1" class="block w-full p-2 text-sm text-heading border border-default-strong rounded-lg bg-neutral-secondary-strong"></label>
         {%- elif c.id == "select" %}
-        <label class="w-full"><span class="sr-only">Ukázka výběru</span><select class="block w-full p-2 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white"><option>Všechny sloupce</option><option>tests</option></select></label>
+        <label class="w-full"><span class="sr-only">Ukázka výběru</span><select class="block w-full p-2 text-sm text-heading border border-default-strong rounded-lg bg-neutral-secondary-strong"><option>Všechny sloupce</option><option>tests</option></select></label>
         {%- elif c.id == "dark-mode" %}
-        <button type="button" data-demo-theme class="px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:text-white dark:hover:bg-gray-700">Přepnout světlo a tmu</button>
+        <button type="button" data-demo-theme class="px-4 py-2 text-sm font-medium text-heading bg-neutral-primary-medium border border-default-medium rounded-lg hover:bg-neutral-tertiary-medium">Přepnout světlo a tmu</button>
         {%- elif c.id == "carousel" %}
         <div id="demo-carousel" class="relative w-full" data-carousel="static">
           <div class="relative h-20 overflow-hidden rounded-lg">
@@ -159,23 +158,29 @@
         </div>
         {%- elif c.id == "accordion" %}
         <div id="demo-accordion" data-accordion="collapse" class="w-full text-sm">
-          <h4 id="demo-accordion-h"><button type="button" class="flex justify-between w-full p-2 border border-gray-200 rounded-lg dark:border-gray-700" data-accordion-target="#demo-accordion-b" aria-expanded="false" aria-controls="demo-accordion-b">Platí se kartou?</button></h4>
+          <h4 id="demo-accordion-h"><button type="button" class="flex justify-between w-full p-2 border border-default-medium rounded-lg" data-accordion-target="#demo-accordion-b" aria-expanded="false" aria-controls="demo-accordion-b">Platí se kartou?</button></h4>
           <div id="demo-accordion-b" class="hidden p-2" aria-labelledby="demo-accordion-h">Jen orientační.</div>
         </div>
         {%- elif c.id == "tabs" %}
-        <div class="w-full text-sm"><ul class="flex gap-2 border-b border-gray-200 dark:border-gray-700" data-tabs-toggle="#demo-tabs" role="tablist"><li role="presentation"><button id="demo-tab-a" data-tabs-target="#demo-tab-a-p" type="button" role="tab" aria-controls="demo-tab-a-p" aria-selected="true" class="p-2">Bordel</button></li><li role="presentation"><button id="demo-tab-b" data-tabs-target="#demo-tab-b-p" type="button" role="tab" aria-controls="demo-tab-b-p" aria-selected="false" class="p-2">Klid</button></li></ul><div id="demo-tabs"><div id="demo-tab-a-p" role="tabpanel" aria-labelledby="demo-tab-a" class="p-2">Hlučno.</div><div id="demo-tab-b-p" role="tabpanel" aria-labelledby="demo-tab-b" class="hidden p-2">Ticho.</div></div></div>
+        <div class="w-full text-sm"><ul class="flex gap-2 border-b border-default-medium" data-tabs-toggle="#demo-tabs" role="tablist"><li role="presentation"><button id="demo-tab-a" data-tabs-target="#demo-tab-a-p" type="button" role="tab" aria-controls="demo-tab-a-p" aria-selected="true" class="p-2">Bordel</button></li><li role="presentation"><button id="demo-tab-b" data-tabs-target="#demo-tab-b-p" type="button" role="tab" aria-controls="demo-tab-b-p" aria-selected="false" class="p-2">Klid</button></li></ul><div id="demo-tabs"><div id="demo-tab-a-p" role="tabpanel" aria-labelledby="demo-tab-a" class="p-2">Hlučno.</div><div id="demo-tab-b-p" role="tabpanel" aria-labelledby="demo-tab-b" class="hidden p-2">Ticho.</div></div></div>
         {%- elif c.id == "tooltip" %}
-        <button type="button" data-tooltip-target="demo-tooltip" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-primary-700">Najeďte</button><div id="demo-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm text-white bg-gray-900 rounded-lg opacity-0 tooltip">Jedna vesta, dvě strany.</div>
+        <button type="button" data-tooltip-target="demo-tooltip" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-brand">Najeďte</button><div id="demo-tooltip" role="tooltip" class="absolute z-10 invisible inline-block px-3 py-2 text-sm text-white bg-gray-900 rounded-lg opacity-0 tooltip">Jedna vesta, dvě strany.</div>
         {%- elif c.id == "dropdown" %}
-        <div><button type="button" data-dropdown-toggle="demo-dropdown" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-primary-700">Strana</button><div id="demo-dropdown" class="z-10 hidden w-32 text-sm bg-white rounded-lg shadow-sm dark:bg-gray-700"><ul class="p-2"><li>Bordel</li><li>Klid</li></ul></div></div>
+        <div><button type="button" data-dropdown-toggle="demo-dropdown" class="px-3 py-2 text-sm font-medium text-white rounded-lg bg-brand">Strana</button><div id="demo-dropdown" class="z-10 hidden w-32 text-sm bg-neutral-primary-strong rounded-lg shadow-sm"><ul class="p-2"><li>Bordel</li><li>Klid</li></ul></div></div>
         {%- elif c.id == "drawer" or c.id == "modal" %}
-        <p class="text-sm text-gray-500 dark:text-gray-400">Otevírá se nad stránkou; živě na stránkách níže.</p>
+        <p class="text-sm text-body">Otevírá se nad stránkou; živě na stránkách níže.</p>
         {%- endif %}
       </div>
-      <footer class="p-4 space-y-2 text-sm">
-        <p class="flex flex-wrap gap-1"><span class="mr-1 text-gray-500 dark:text-gray-400">Na stránkách:</span>{% for p in c.pages %}<a href="{{ p.url }}" class="{{ chip }}">{{ p.name }}</a>{% endfor %}</p>
-        <p class="flex flex-wrap gap-1"><span class="mr-1 text-gray-500 dark:text-gray-400">Ve zdroji:</span>{% for u in c.uses %}<a href="{{ u.url }}" class="font-mono text-xs underline text-gray-600 dark:text-gray-400">{{ u.file }}:{{ u.line }}</a>{% endfor %}</p>
-      </footer>
+      <div class="p-4 space-y-1 text-sm" data-component-links>
+        <details>
+          <summary class="{{ summary }}">Na stránkách <span class="tabular-nums text-body">({{ c.pages | length }})</span></summary>
+          <ul class="flex flex-wrap gap-2 py-2">{% for p in c.pages %}<li><a href="{{ p.url }}" class="{{ chip }}">{{ p.name }}</a></li>{% endfor %}</ul>
+        </details>
+        <details>
+          <summary class="{{ summary }}">Ve zdroji <span class="tabular-nums text-body">({{ c.uses | length }})</span></summary>
+          <ul class="flex flex-wrap gap-x-3 gap-y-1 py-2">{% for u in c.uses %}<li><a href="{{ u.url }}" class="inline-flex items-center min-h-6 font-mono text-xs underline text-body">{{ u.file }}:{{ u.line }}</a></li>{% endfor %}</ul>
+        </details>
+      </div>
     </article>
     {%- endfor %}
   </div>
@@ -196,9 +201,9 @@
       <ol class="grid gap-3 md:grid-flow-col md:auto-cols-fr">
         {%- for s in f.steps %}
         <li>
-          <a href="{{ s.url }}" class="flex h-full gap-3 p-3 border border-gray-200 rounded-lg hover:border-primary-400 hover:bg-gray-50 dark:border-gray-700 dark:hover:border-primary-600 dark:hover:bg-gray-700" data-step>
+          <a href="{{ s.url }}" class="flex h-full gap-3 p-3 border border-default-medium rounded-lg hover:border-primary-400 hover:bg-neutral-secondary-strong dark:hover:border-primary-600" data-step>
             <span class="flex items-center justify-center w-8 h-8 text-sm font-bold text-white rounded-full shrink-0 {% if loop.index is odd %}bg-red-600 dark:bg-red-500{% else %}bg-primary-600 dark:bg-primary-500{% endif %}">{{ loop.index }}</span>
-            <span><span class="block font-semibold">{{ s.name }}</span><span class="block text-sm text-gray-500 dark:text-gray-400">{{ s.text }}</span><span class="block mt-1 font-mono text-xs break-all text-primary-700 dark:text-primary-400">{{ s.path }}</span></span>
+            <span><span class="block font-semibold">{{ s.name }}</span><span class="block text-sm text-body">{{ s.text }}</span><span class="block mt-1 font-mono text-xs break-all text-fg-brand">{{ s.path }}</span></span>
           </a>
         </li>
         {%- endfor %}
@@ -240,13 +245,13 @@
   <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
     <div class="p-4 sm:p-6 lg:col-span-2 {{ card }}">
       <h3 class="mb-4 text-xl font-bold">Typografie</h3>
-      <ul class="divide-y divide-gray-200 dark:divide-gray-700" data-type-scale>
+      <ul class="divide-y divide-default-medium" data-type-scale>
         {%- for t in v.tokens.type %}
         <li class="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-2">
-          <a href="{{ t.source }}" class="w-20 font-mono text-xs underline text-primary-700 dark:text-primary-400">{{ t.class }}</a>
-          <a href="{{ t.url }}" class="w-16 font-mono text-xs text-gray-500 hover:underline dark:text-gray-400">{{ t.value }}</a>
+          <a href="{{ t.source }}" class="w-20 font-mono text-xs underline text-fg-brand">{{ t.class }}</a>
+          <a href="{{ t.url }}" class="w-16 font-mono text-xs text-body hover:underline">{{ t.value }}</a>
           <span class="min-w-0 font-semibold truncate" style="font-size: {{ t.value }}; line-height: 1.2">Jedna vesta, dvě strany</span>
-          <span class="ml-auto text-xs text-gray-500 tabular-nums dark:text-gray-400">{{ t.count }}×</span>
+          <span class="ml-auto text-xs text-body tabular-nums">{{ t.count }}×</span>
         </li>
         {%- endfor %}
       </ul>
@@ -254,20 +259,89 @@
     <div class="space-y-4">
       <div class="p-4 sm:p-6 {{ card }}">
         <h3 class="mb-3 text-xl font-bold">Písmo a rytmus</h3>
-        <p class="text-sm"><a href="{{ v.tokens.font.url }}" class="underline">--{{ v.tokens.font.name }}</a></p>
-        <p class="mb-3 font-mono text-xs text-gray-500 break-words dark:text-gray-400">{{ v.tokens.font.value }}</p>
-        <p class="text-sm"><a href="{{ v.tokens.spacing.url }}" class="underline">--{{ v.tokens.spacing.name }}</a>: <span class="font-mono">{{ v.tokens.spacing.value }}</span></p>
+        <p class="text-sm"><a href="{{ v.tokens.font.url }}" class="underline max-md:inline-flex max-md:items-center max-md:min-h-11">--{{ v.tokens.font.name }}</a></p>
+        <p class="mb-3 font-mono text-xs text-body break-words">{{ v.tokens.font.value }}</p>
+        <p class="text-sm"><a href="{{ v.tokens.spacing.url }}" class="underline max-md:inline-flex max-md:items-center max-md:min-h-11">--{{ v.tokens.spacing.name }}</a>: <span class="font-mono">{{ v.tokens.spacing.value }}</span></p>
       </div>
       <div class="p-4 sm:p-6 {{ card }}">
         <h3 class="mb-3 text-xl font-bold">Zaoblení</h3>
         <ul class="flex flex-wrap gap-3">
           {%- for r in v.tokens.radius %}
-          <li><a href="{{ r.url }}" class="flex flex-col items-center gap-1 text-xs"><span class="block w-14 h-14 bg-primary-100 border-2 border-primary-600 dark:bg-primary-900" style="border-radius: {{ r.value }}"></span><span class="font-mono">{{ r.class }}</span><span class="text-gray-500 dark:text-gray-400">{{ r.value }} · {{ r.count }}×</span></a></li>
+          <li><a href="{{ r.url }}" class="flex flex-col items-center gap-1 text-xs"><span class="block w-14 h-14 bg-brand-soft border-2 border-primary-600" style="border-radius: {{ r.value }}"></span><span class="font-mono">{{ r.class }}</span><span class="text-body">{{ r.value }} · {{ r.count }}×</span></a></li>
           {%- endfor %}
         </ul>
       </div>
     </div>
   </div>
+</section>
+
+{#- 5. The standard: every page's head, trail and index from one route layer, checked live. -#}
+{%- set routes = load_data(path="static/api/v1/routes.json") -%}
+{%- set home = routes["/"] -%}
+<section id="standard" class="mb-20 scroll-mt-32" data-section>
+  <p class="{{ eyebrow }}">Standard</p>
+  <h2 class="{{ h2 }}">SEO, mobil a přístupnost z jedné vrstvy cest</h2>
+  <p class="{{ lead }}" data-explains="standard-webu">
+    Titulek, popis, kanonická adresa, OpenGraph, JSON-LD s drobečkovou navigací, sitemap a
+    llms.txt má každá stránka z jedné vrstvy cest (<code>scripts/routes.mjs</code>), odvozené
+    z <code>content/</code> při každém buildu. Na telefonu je základ písma 16 px a každý ovládací
+    prvek má 44 × 44 px; kontrast WCAG 2.2 AA platí ve světlém i tmavém režimu. Vyberte stránku
+    a uvidíte, co o ní web říká vyhledávačům.
+  </p>
+  <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="p-4 sm:p-6 lg:col-span-2 {{ card }}" x-data="routeInspector" data-site-root="{{ root }}" data-interactive="standard-webu" data-route-inspector>
+      <label for="route-pick" class="block mb-2 text-sm font-medium text-heading">Stránka</label>
+      <select id="route-pick" x-model="path" @change="remember()" class="block w-full p-2.5 text-sm border rounded-base bg-neutral-secondary-medium border-default-strong text-heading focus:ring-brand focus:border-brand">
+        {%- for path, r in routes %}
+        <option value="{{ path }}">{{ path }} · {{ r.name }}</option>
+        {%- endfor %}
+      </select>
+      <dl class="mt-5 space-y-4 text-sm">
+        <div>
+          <dt class="flex items-center justify-between gap-3 font-medium text-heading">Titulek <span class="font-mono text-body tabular-nums" data-route-title-length x-text="count(route.title) + ' / 65'">{{ home.title | length }} / 65</span></dt>
+          <dd class="mt-1 text-body" data-route-title x-text="route.title">{{ home.title }}</dd>
+        </div>
+        <div>
+          <dt class="flex items-center justify-between gap-3 font-medium text-heading">Popis <span class="font-mono text-body tabular-nums" data-route-description-length x-text="count(route.description) + ' / 170'">{{ home.description | length }} / 170</span></dt>
+          <dd class="mt-1 text-body" data-route-description x-text="route.description">{{ home.description }}</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-heading">Kanonická adresa</dt>
+          <dd class="mt-1 font-mono text-xs break-all text-body" data-route-url x-text="route.url">{{ home.url }}</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-heading">Drobečková navigace (BreadcrumbList)</dt>
+          <dd class="mt-1">
+            <ol class="flex flex-wrap items-center gap-x-2 text-body" data-route-crumbs>
+              <template x-for="(c, i) in route.crumbs" :key="c.url">
+                <li class="inline-flex items-center gap-2"><span x-show="i > 0" aria-hidden="true">/</span><a :href="link(c.path)" class="font-medium underline text-fg-brand" x-text="c.name"></a></li>
+              </template>
+              <li x-show="!route.crumbs.length">Úvodní stránka: bez drobečků</li>
+            </ol>
+          </dd>
+        </div>
+      </dl>
+      <a :href="link(route.path)" href="{{ root }}/" class="inline-flex items-center px-4 py-2 mt-5 text-sm font-medium text-white rounded-base bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium" data-route-open>Otevřít stránku &rarr;</a>
+    </div>
+    <aside class="p-4 sm:p-6 {{ card }}">
+      <h3 class="mb-3 text-xl font-bold">Co platí pro každou stránku</h3>
+      <ul class="space-y-2 text-sm text-body list-disc ps-5">
+        <li>titulek 10 až 65 znaků, popis 50 až 170, jeden nadpis h1</li>
+        <li>kanonická adresa, OpenGraph a Twitter, JSON-LD s BreadcrumbList</li>
+        <li>16 px písmo a 44 × 44 px cíle na šířce 390 px, žádné posouvání do strany</li>
+        <li>WCAG 2.2 AA (axe) ve světlém i tmavém režimu, bez chyb v konzoli</li>
+        <li>Flowbite 4 tokeny, Alpine.js z vlastního serveru</li>
+      </ul>
+      <ul class="mt-4 space-y-1 text-sm font-medium">
+        <li><a href="{{ bp }}api/v1/routes.json" class="underline text-fg-brand">/api/v1/routes.json</a></li>
+        <li><a href="{{ bp }}llms.txt" class="underline text-fg-brand">/llms.txt</a></li>
+        <li><a href="{{ bp }}sitemap.xml" class="underline text-fg-brand">/sitemap.xml</a></li>
+        <li><a href="{{ bp }}robots.txt" class="underline text-fg-brand">/robots.txt</a></li>
+      </ul>
+      <p class="mt-4 text-sm text-body">Hlídá to <code>tests/e2e/standard.spec.mjs</code> nad každou stránkou, kterou web odkazuje, a MCP nástroj <code>stranky</code> vrací totéž.</p>
+    </aside>
+  </div>
+  <script type="application/json" id="routes-data">{{ routes | json_encode() | safe }}</script>
 </section>
 
 {#- 5. Libraries: what each does here and which of its features the code uses. -#}
@@ -277,29 +351,32 @@
   <p class="{{ lead }}">
     Každá závislost z <code>package.json</code>, k tomu Zola a node:test. Funkce knihoven najde sken
     kódu; každá vede na řádek, kde ji web používá, a na stránky, kde je vidět.
-    {%- if v.technologie %} Podrobněji: <a href="{{ v.technologie.url }}" class="font-medium underline text-primary-700 dark:text-primary-400" data-technologie>Jak je to postavené &rarr;</a>{% endif %}
+    {%- if v.technologie %} Podrobněji: <a href="{{ v.technologie.url }}" class="font-medium underline text-fg-brand" data-technologie>Jak je to postavené &rarr;</a>{% endif %}
   </p>
-  <div class="divide-y divide-gray-200 {{ card }} dark:divide-gray-700">
+  <div class="divide-y divide-default-medium {{ card }}">
     {%- for lib in v.libraries %}
     <article class="grid grid-cols-1 gap-3 p-4 sm:p-6 lg:grid-cols-12" data-library="{{ lib.name }}">
       <div class="lg:col-span-3">
         <h3 class="text-lg font-bold"><a href="{{ lib.homepage }}" class="hover:underline">{{ lib.name }}</a></h3>
-        <a href="{{ lib.versionUrl }}" class="font-mono text-xs text-gray-500 hover:underline dark:text-gray-400">{{ lib.version }}</a>
-        {%- if lib.dev %}<span class="ms-1 px-2 py-0.5 text-xs font-medium rounded-sm bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">build</span>{% endif %}
+        <a href="{{ lib.versionUrl }}" class="font-mono text-xs text-body hover:underline">{{ lib.version }}</a>
+        {%- if lib.dev %}<span class="ms-1 px-2 py-0.5 text-xs font-medium rounded-sm bg-neutral-tertiary-medium text-heading">build</span>{% endif %}
       </div>
-      <p class="text-sm text-gray-600 lg:col-span-4 dark:text-gray-400">{{ lib.role }}</p>
-      <ul class="flex flex-wrap content-start gap-2 lg:col-span-5">
+      <p class="text-sm text-body lg:col-span-4">{{ lib.role }}</p>
+      <details class="lg:col-span-5" data-library-features>
+        <summary class="{{ summary }}">Funkce v kódu <span class="tabular-nums text-body">({{ lib.features | length }})</span></summary>
+        <ul class="flex flex-wrap content-start gap-2 py-2">
         {%- for f in lib.features %}
-        <li class="inline-flex items-center overflow-hidden text-xs font-medium border border-gray-200 rounded-sm dark:border-gray-600" data-feature-use>
-          <a href="{{ f.uses[0].url }}" title="{{ f.uses[0].file }}:{{ f.uses[0].line }}" class="px-2 py-1 hover:bg-gray-100 dark:hover:bg-gray-700">{{ f.name }}</a>
-          {%- for p in f.pages %}<a href="{{ p.url }}" title="{{ p.name }}" class="px-1.5 py-1 border-s border-gray-200 text-primary-700 hover:bg-primary-50 dark:border-gray-600 dark:text-primary-400 dark:hover:bg-gray-700">{{ loop.index }}</a>{% endfor %}
+        <li class="inline-flex items-center overflow-hidden text-xs font-medium border border-default-strong rounded-sm" data-feature-use>
+          <a href="{{ f.uses[0].url }}" title="{{ f.uses[0].file }}:{{ f.uses[0].line }}" class="inline-flex items-center min-h-6 px-2 py-1 hover:bg-neutral-tertiary-medium">{{ f.name }}</a>
+          {%- for p in f.pages %}<a href="{{ p.url }}" title="{{ p.name }}" class="inline-flex items-center justify-center min-w-6 min-h-6 px-1.5 py-1 border-s border-default-strong text-fg-brand hover:bg-brand-softer">{{ loop.index }}</a>{% endfor %}
         </li>
         {%- endfor %}
-      </ul>
+        </ul>
+      </details>
     </article>
     {%- endfor %}
   </div>
-  <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Čísla za funkcí vedou na stránky, kde je funkce vidět. Strojově: <a class="underline" href="{{ bp }}api/v1/vitrina.json">/api/v1/vitrina.json</a> a MCP nástroj <code>vitrina</code>.</p>
+  <p class="mt-3 text-xs text-body">Čísla za funkcí vedou na stránky, kde je funkce vidět. Strojově: <a class="underline" href="{{ bp }}api/v1/vitrina.json">/api/v1/vitrina.json</a> a MCP nástroj <code>vitrina</code>.</p>
 </section>
 
 {#- The close: back to what the site is for. -#}

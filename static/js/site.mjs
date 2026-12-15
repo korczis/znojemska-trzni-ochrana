@@ -1,5 +1,7 @@
-// Every page: the three-state-free Flowbite theme toggle (light/dark, remembered), and on the
+// Every page: Alpine.js (self-hosted from node_modules by prebuild) with the theme store behind
+// the navbar's toggle (light/dark, remembered under Flowbite's localStorage key), and on the
 // leaflet page the chain of lights and the print button. State that matters lives in the URL.
+import Alpine from './vendor/alpine.esm.js';
 
 export function mergeQuery(changes) {
   const params = new URLSearchParams(window.location.search);
@@ -33,20 +35,27 @@ export function isDark() {
   return document.documentElement.classList.contains('dark');
 }
 
-function initTheme() {
-  const button = document.getElementById('theme-toggle');
-  const sync = () => {
-    document.getElementById('theme-toggle-dark-icon').classList.toggle('hidden', isDark());
-    document.getElementById('theme-toggle-light-icon').classList.toggle('hidden', !isDark());
-    button.setAttribute('aria-pressed', String(isDark()));
+// $store.theme: `dark` follows html.dark (set before the first paint by base.html), toggle()
+// flips it, remembers the choice and tells the charts (theme-change) to redraw.
+export function themeStore() {
+  return {
+    dark: isDark(),
+    toggle() {
+      this.dark = !this.dark;
+      document.documentElement.classList.toggle('dark', this.dark);
+      window.localStorage.setItem('color-theme', this.dark ? 'dark' : 'light');
+      document.dispatchEvent(new CustomEvent('theme-change'));
+    },
   };
-  sync();
-  button.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    window.localStorage.setItem('color-theme', isDark() ? 'dark' : 'light');
-    sync();
-    document.dispatchEvent(new CustomEvent('theme-change'));
-  });
+}
+
+// Alpine starts when the document is parsed and every module has run (modules are deferred and
+// DOMContentLoaded follows them), so a page module can register its Alpine.data components on
+// alpine:init first.
+function initAlpine() {
+  Alpine.store('theme', themeStore());
+  window.Alpine = Alpine;
+  document.addEventListener('DOMContentLoaded', () => Alpine.start());
 }
 
 function initChain() {
@@ -67,5 +76,5 @@ function initChain() {
   document.querySelector('[data-print]').addEventListener('click', () => window.print());
 }
 
-initTheme();
+initAlpine();
 initChain();

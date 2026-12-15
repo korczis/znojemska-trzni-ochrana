@@ -1,7 +1,8 @@
 // The showcase (/vitrina/). The site map as an ECharts tree: a click on a branch re-roots the
 // tree there (the address keeps it as ?uzel=, back and forward restore it), a click on a leaf or
 // on the current root opens its page. The frame maximizes (?max=1, Escape restores). The sub-nav
-// marks the section in view, and the dark-mode demo drives the real theme toggle.
+// marks the section in view, the dark-mode demo drives the real theme toggle, and the standard
+// section inspects any page of the route layer (Alpine, ?stranka=).
 import { ecInit, frame } from './viz.mjs';
 import { isDark, mergeQuery } from './site.mjs';
 
@@ -111,8 +112,8 @@ function renderDetail() {
   $('[data-ia-crumbs]').innerHTML = trail
     .map((n, i) =>
       i === trail.length - 1
-        ? `<li><span aria-current="page" class="text-gray-500 dark:text-gray-400">${esc(n.name)}</span></li>`
-        : `<li><button type="button" data-crumb="${esc(n.path)}" class="text-gray-700 hover:text-primary-700 dark:text-gray-300 dark:hover:text-white">${esc(n.name)}</button><span class="mx-1 text-gray-400" aria-hidden="true">/</span></li>`,
+        ? `<li><span aria-current="page" class="text-body">${esc(n.name)}</span></li>`
+        : `<li><button type="button" data-crumb="${esc(n.path)}" class="text-body hover:text-fg-brand">${esc(n.name)}</button><span class="mx-1 text-gray-400" aria-hidden="true">/</span></li>`,
     )
     .join('');
 }
@@ -179,3 +180,26 @@ setTimeout(() => {
   document.documentElement.dataset.ia = 'ready';
 }, 30);
 setTimeout(() => state.chart?.resize(), 300);
+
+// The standard section: an Alpine component over the route layer (static/api/v1/routes.json,
+// embedded as #routes-data). The page picked is kept in the address as ?stranka=.
+export function routeInspector(routes, search, root) {
+  const picked = new URLSearchParams(search).get('stranka');
+  return {
+    path: routes[picked] ? picked : '/',
+    get route() {
+      return routes[this.path];
+    },
+    count: (text) => [...text].length,
+    link: (path) => `${root}${path}`,
+    remember() {
+      mergeQuery({ stranka: this.path === '/' ? '' : this.path });
+    },
+  };
+}
+
+document.addEventListener('alpine:init', () => {
+  const routes = JSON.parse($('#routes-data').textContent);
+  const root = $('[data-route-inspector]').dataset.siteRoot;
+  window.Alpine.data('routeInspector', () => routeInspector(routes, window.location.search, root));
+});

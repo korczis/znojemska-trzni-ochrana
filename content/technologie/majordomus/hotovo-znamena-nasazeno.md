@@ -1,6 +1,6 @@
 +++
 title = "Hotovo znamená nasazeno: dokončovací kontrakt a brána produkce"
-description = "Jak Majordomus rozhoduje, že je změna webu Znojemské tržní ochrany hotová: dokončovací kontrakt, brány CI, scripts/deployed.mjs s kódy 0, 10, 12 a ověření produkce v Playwrightu."
+description = "Jak Majordomus pozná, že je změna webu hotová: dokončovací kontrakt, brány CI, scripts/deployed.mjs s kódy 0, 10, 12 a ověření produkce v Playwrightu."
 template = "technologie.html"
 
 [extra]
