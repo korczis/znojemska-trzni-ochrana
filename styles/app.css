@@ -75,11 +75,23 @@
       min-height: 2.75rem;
       min-width: 2.75rem;
     }
-    :where(a[href]):not(:where(p, dd, td, th, blockquote, figcaption, .prose) a) {
+    /* A link of inline content becomes a box that can be 44 px high; a link that holds blocks
+       (a card) keeps its own layout. */
+    :where(a[href]):not(:where(p, dd, td, th, blockquote, figcaption, .prose) a):not(
+        :has(> :is(div, p, ul, ol, dl, table, figure, picture, img, section, article, header,
+            footer, h1, h2, h3, h4, h5, h6, .block, .flex, .grid))
+      ) {
       display: inline-flex;
       align-items: center;
     }
   }
+}
+
+/* A hidden Flowbite tooltip takes no box: Popper clamps it to the viewport's edge, and with
+   wider fonts (Linux) its fractional width widened the page by a pixel. show() removes
+   `invisible` before Popper measures it. */
+[role='tooltip'].invisible {
+  display: none;
 }
 
 /* Alpine: an element it has not set up yet stays hidden, so nothing flashes. */
