@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test, expect } from './fixtures.mjs';
+import { deadAnchors, sitePath } from './anchors.mjs';
 
 const SITE = /^base_url = "([^"]+)"/m.exec(readFileSync('zola.toml', 'utf8'))[1];
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -29,10 +30,8 @@ async function crawl(request, baseURL) {
     const hrefs = [...html.matchAll(/\shref="([^"]*)"/g)].map((m) => m[1].replaceAll('&amp;', '&'));
     pages.set(path, hrefs);
     for (const href of hrefs) {
-      const url = new URL(href, new URL(path, base));
-      if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) continue;
-      const next = url.pathname.slice(base.pathname.length);
-      if (FILES.test(next) || seen.has(next)) continue;
+      const next = sitePath(href, path, base);
+      if (next === null || FILES.test(next) || seen.has(next)) continue;
       seen.add(next);
       queue.push(next);
     }
@@ -111,16 +110,7 @@ test('every linked page has its head, one h1, resolving anchors and no console e
     if (head.h1 !== 1) fail(`${head.h1} h1`);
     if (errors.length) fail(`console: ${errors.join(' | ')}`);
   });
-  const base = new URL(baseURL);
-  for (const [path, hrefs] of pages) {
-    for (const href of hrefs.filter((h) => h.includes('#') && h !== '#top')) {
-      const url = new URL(href, new URL(path, base));
-      const target = url.pathname.slice(base.pathname.length);
-      if (url.origin !== base.origin || !ids.has(target) || !url.hash) continue;
-      const id = decodeURIComponent(url.hash.slice(1));
-      if (!ids.get(target).has(id)) problems.push(`/${path}: ${href} has no target`);
-    }
-  }
+  problems.push(...deadAnchors(pages, ids, new URL(baseURL)));
   expect(problems).toEqual([]);
 });
 
